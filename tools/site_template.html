@@ -667,6 +667,16 @@ body {
 #hubWrongList { margin: .25rem 0; padding-left: 1.2rem; }
 #hubWrongList li + li { margin-top: .3rem; }
 
+/* Optional next exercise and learning resources below the explanation. */
+.skill-followup { margin: .7rem 0 .2rem; }
+.skill-followup a { display: flex; align-items: center; min-height: 44px; padding: .5rem .65rem; border: 1px solid var(--border); border-radius: 9px; color: var(--accent); font-size: .86rem; font-weight: 750; overflow-wrap: anywhere; text-underline-offset: .15em; }
+.skill-followup p { margin: .3rem 0 0; font-size: .78rem; }
+.skill-learn { margin-top: .35rem; font-size: .82rem; }
+.skill-learn summary { cursor: pointer; min-height: 44px; padding: .65rem 0; }
+.skill-learn ul { margin: 0 0 .4rem; padding-left: 1.25rem; }
+.skill-learn a { color: var(--accent); }
+#nextBtn[hidden], .skill-followup[hidden], .skill-learn[hidden] { display: none; }
+
 </style>
 </head>
 <body>
@@ -789,6 +799,14 @@ body {
         <p id="feedbackText"></p>
         <div class="feedback-answer" id="feedbackAnswer"></div>
         <div class="feedback-source" id="feedbackSource"></div>
+        <div class="skill-followup" id="skillFollowup" hidden>
+          <a id="skillFollowupLink"></a>
+          <p id="skillFollowupSkill"></p>
+        </div>
+        <details class="skill-learn" id="skillLearn" hidden>
+          <summary>더 배우기</summary>
+          <ul id="skillResources"></ul>
+        </details>
         <details id="hubWrongNotes" hidden>
           <summary>내가 틀린 수 살펴보기</summary>
           <ul id="hubWrongList"></ul>
@@ -865,6 +883,7 @@ body {
   </script>
 
   <script src="./hub-retry.js"></script>
+  <script src="./skill-followup.js"></script>
   <script>
 const miniPuzzles = __PUZZLES_JSON__;
 window.miniPuzzles = miniPuzzles;
@@ -885,7 +904,7 @@ let hintShown = false;
 let soundEnabled = true;
 let audioCtx = null;
 let dailyIdx = 0;
-let hubReview = null, hubPrevious = null;
+let hubReview = null, hubPrevious = null, skillFollowup = null;
 
 function safeGet(key, fallback) {
   try {
@@ -2135,6 +2154,7 @@ function renderFeedback(p, isCorrect, note) {
   const reveal = isCorrect || wrongTries >= 2;
   if (isCorrect) {
     hubReview?.complete(p);
+    skillFollowup?.show(p);
     const sb = document.getElementById('solutionBtn');
     if (sb) sb.hidden = false;
     setFeedbackBox({
@@ -2198,6 +2218,7 @@ function renderPuzzle() {
   if (prompt) prompt.textContent = p.prompt;
   if (fb) fb.className = 'feedback-box';
   hubReview?.resetNotes();
+  skillFollowup?.reset();
   if (hintBox) {
     hintBox.hidden = !hintShown;
     hintBox.textContent = hintShown ? ('힌트: ' + p.hint) : '';
@@ -2459,7 +2480,28 @@ function endHubReview() {
   if (old >= 0) selectIndex(old);
 }
 
+function selectRelatedPuzzle(p) {
+  // Keep the existing type filter, and widen only difficulty if needed.
+  if (!list.includes(p) && diffFilter !== 'all') {
+    diffFilter = 'all';
+    syncChips();
+    applyFilter();
+  }
+  const position = list.indexOf(p);
+  if (position >= 0) selectIndex(position);
+  else selectGlobal(globalIndex(p));
+  document.getElementById('puzzleTitle')?.focus();
+  document.getElementById('puzzleCard')?.scrollIntoView({block:'start'});
+}
+
 function init() {
+  if (typeof createSkillFollowup === 'function') {
+    skillFollowup = createSkillFollowup({
+      puzzles:miniPuzzles, getList:()=>list, solvedIds,
+      goTo:selectRelatedPuzzle, isReviewing:()=>!!hubReview?.active
+    });
+  }
+
   if (typeof createHubReview === 'function') {
     hubReview = createHubReview({ puzzles:miniPuzzles, startReview:startHubReview, endReview:endHubReview });
     document.getElementById('hubMistakes').hidden = false;
