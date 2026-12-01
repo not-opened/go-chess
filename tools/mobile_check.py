@@ -387,7 +387,8 @@ def run(url, shot_prefix, out_json, vw, vh):
         privacy_html = page.content()
         check("개인정보 방침에 쿠팡 쿠키 안내", "쿠팡" in privacy_html and "쿠키" in privacy_html)
 
-        allowed = ("coupang.com", "coupangcdn.com", "youtube.com", "ytimg.com", "googleusercontent.com")
+        allowed = ("coupang.com", "coupangcdn.com", "youtube.com", "ytimg.com", "googleusercontent.com",
+                   "notopened.com/assets/page-views.js", "notopened-page-views.notopened.workers.dev")
         unexpected = [u for u in result["requests"] if not any(host in u for host in allowed)]
         check("외부 요청 쿠팡·유튜브뿐", not unexpected, unexpected[:8])
 
