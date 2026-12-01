@@ -1256,7 +1256,7 @@ function stonesToMap(p) {
   return m;
 }
 
-/* ---------- 2.5D 보드·기물 에셋 (2026-11-28 하이디 납품) ---------- */
+/* ---------- 2.5D 보드·기물 에셋 (2026-11-28 1차 · 2026-12-01 2차 하이디 납품) ---------- */
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const XLINK_NS = 'http://www.w3.org/1999/xlink';
 const BOARD_ASSET_FILES = {
@@ -1270,7 +1270,25 @@ const BOARD_ASSET_FILES = {
   chessNW: 'assets/chess_knight_white.webp',
   chessKB: 'assets/chess_king_dark.webp',
   chessQB: 'assets/chess_queen_dark.webp',
-  chessNB: 'assets/chess_knight.webp'
+  chessNB: 'assets/chess_knight.webp',
+  /* 2026-12-01 2차 납품 — 체스 잔여 3종(룩·비숍·폰) 백/흑 */
+  chessRW: 'assets/web002_chess_rook_white_2p5d_96x96.webp',
+  chessRB: 'assets/web002_chess_rook_black_2p5d_96x96.webp',
+  chessBW: 'assets/web002_chess_bishop_white_2p5d_96x96.webp',
+  chessBB: 'assets/web002_chess_bishop_black_2p5d_96x96.webp',
+  chessPW: 'assets/web002_chess_pawn_white_2p5d_96x96.webp',
+  chessPB: 'assets/web002_chess_pawn_black_2p5d_96x96.webp',
+  /* 2026-12-01 2차 납품 — 장기 핵심 기물 5종(차·포·마·상·졸/병) 초/한 */
+  jgChoR: 'assets/web002_janggi_cho_chariot_2p5d_96x96.webp',
+  jgChoP: 'assets/web002_janggi_cho_cannon_2p5d_96x96.webp',
+  jgChoM: 'assets/web002_janggi_cho_horse_2p5d_96x96.webp',
+  jgChoE: 'assets/web002_janggi_cho_elephant_2p5d_96x96.webp',
+  jgChoS: 'assets/web002_janggi_cho_soldier_2p5d_96x96.webp',
+  jgHanR: 'assets/web002_janggi_han_chariot_2p5d_96x96.webp',
+  jgHanP: 'assets/web002_janggi_han_cannon_2p5d_96x96.webp',
+  jgHanM: 'assets/web002_janggi_han_horse_2p5d_96x96.webp',
+  jgHanE: 'assets/web002_janggi_han_elephant_2p5d_96x96.webp',
+  jgHanS: 'assets/web002_janggi_han_soldier_2p5d_96x96.webp'
 };
 /* 납품 원본은 96×96. 그림이 실제로 차지하는 중심·폭(w)과 화면에 그릴 폭(size)을 적는다.
    여백이 있어 그대로 넣으면 기물이 작아 보이므로 중심 기준으로 보정해 그린다. */
@@ -1284,10 +1302,39 @@ const BOARD_ART = {
   chessQW: { w: 74, cx: 47.5, cy: 49, size: 32 },
   chessQB: { w: 74, cx: 47.5, cy: 49, size: 32 },
   chessNW: { w: 74, cx: 47.5, cy: 49, size: 32 },
-  chessNB: { w: 74, cx: 47.5, cy: 49, size: 32 }
+  chessNB: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  /* 2차 납품 체스 6종은 1차 메달과 같은 원판·실루엣 규격이라 같은 보정값을 쓴다. */
+  chessRW: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  chessRB: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  chessBW: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  chessBB: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  chessPW: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  chessPB: { w: 74, cx: 47.5, cy: 49, size: 32 },
+  /* 2차 납품 장기 타일은 96px 캔버스 안에서 실그림이 70~84px(중심 50,52)에 놓인다.
+     납품 궁 타일과 같은 크기로 보이도록 같은 배율(size/w)로 그린다. */
+  jgChoR: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgChoP: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgChoM: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgChoE: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgChoS: { w: 96, cx: 50, cy: 52.5, size: 39 },
+  jgHanR: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgHanP: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgHanM: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgHanE: { w: 96, cx: 50, cy: 52, size: 39 },
+  jgHanS: { w: 96, cx: 50, cy: 52.5, size: 39 }
 };
 const BOARD_IMG = {};
 let boardAssetState = 'idle';
+
+/* 기물 종류·진영 → 납품 에셋 키 (2026-12-01 2차 납품 반영). */
+const CHESS_ART_KEY = {
+  KW: 'chessKW', KB: 'chessKB', QW: 'chessQW', QB: 'chessQB', NW: 'chessNW', NB: 'chessNB',
+  RW: 'chessRW', RB: 'chessRB', BW: 'chessBW', BB: 'chessBB', PW: 'chessPW', PB: 'chessPB'
+};
+const JG_ART_KEY = {
+  choR: 'jgChoR', choP: 'jgChoP', choM: 'jgChoM', choE: 'jgChoE', choS: 'jgChoS',
+  hanR: 'jgHanR', hanP: 'jgHanP', hanM: 'jgHanM', hanE: 'jgHanE', hanS: 'jgHanS'
+};
 
 function boardImageEl(key, cx, cy) {
   const url = BOARD_IMG[key];
@@ -1703,11 +1750,9 @@ function chessPieceGroup(svgNS, cx, cy, symbol, side, row, col) {
   g.setAttribute('data-side', side);
   g.setAttribute('data-square', String.fromCharCode(97 + col) + (8 - row));
 
-  /* 납품한 킹·퀸·나이트 메달은 그림을 그대로 쓴다. 룩·비숍·폰은 미납품이라
-     같은 메달 규격(원판·금테·실루엣)으로 SVG 로 그려 옆에 놓아도 이질감이 없게 한다. */
-  const artKey = kind === 'K' ? (side === 'W' ? 'chessKW' : 'chessKB')
-    : (kind === 'Q' ? (side === 'W' ? 'chessQW' : 'chessQB')
-      : (kind === 'N' ? (side === 'W' ? 'chessNW' : 'chessNB') : ''));
+  /* 2026-12-01 2차 납품으로 체스 6종(킹·퀸·나이트·룩·비숍·폰)이 모두 2.5D WebP 메달이 됐다.
+     그림을 아직 받지 못한 환경에서만 같은 메달 규격(원판·금테·실루엣)의 SVG 로 대신 그린다. */
+  const artKey = CHESS_ART_KEY[kind + side] || '';
   const art = artKey ? boardImageEl(artKey, 0, 0) : null;
   if (art) {
     g.appendChild(art);
@@ -2013,7 +2058,7 @@ function janggiLiveMap(p) {
 }
 
 /* ---------- 보드 렌더 (장기) ---------- */
-/* 미납품 장기 기물 — 납품한 궁 타일(팔각 나무판·금테·측면 두께)과 같은 규격으로 그린다. */
+/* 미납품 장기 기물(사) — 납품한 궁 타일(팔각 나무판·금테·측면 두께)과 같은 규격으로 그린다. */
 function janggiTileGroup(svgNS, cx, cy, symbol, side, mover) {
   const g = document.createElementNS(svgNS, 'g');
   g.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
@@ -2080,7 +2125,7 @@ function renderJanggiBoard(p) {
   svg.appendChild(bg);
   const wood = woodLayer(svg, 'jgWoodTile', vbW, vbH, 170, 0.5);
   if (wood) svg.appendChild(wood);
-  /* 납품한 장기 타일과 같은 나무결·금테를 SVG 기물에도 입힌다. */
+  /* 납품한 장기 타일과 같은 나무결·금테를 SVG 기물(사·궁 대체)에도 입힌다. */
   const defs = document.createElementNS(svgNS, 'defs');
   const grad = document.createElementNS(svgNS, 'linearGradient');
   grad.setAttribute('id', 'jgTileFace');
@@ -2180,16 +2225,18 @@ function renderJanggiBoard(p) {
     svg.appendChild(m);
   });
 
-  // 기물 — 궁은 납품 타일(漢·楚) 그림, 나머지는 같은 규격의 SVG 타일
+  // 기물 — 궁(漢·楚)과 차·포·마·상·졸/병은 납품 2.5D 타일 그림, 사(士)만 같은 규격의 SVG 타일로 그린다.
   map.forEach(function (x, k) {
     const parts = k.split(',');
     const r = parseInt(parts[0], 10), c = parseInt(parts[1], 10);
     const cx = pad + c * cell, cy = pad + r * cell;
-    const kingArt = x.kind === 'K'
-      ? boardImageEl(x.side === 'han' ? 'jgHanKing' : 'jgChoKing', cx, cy) : null;
-    if (kingArt) {
-      kingArt.setAttribute('data-jg-piece', '1');
-      svg.appendChild(kingArt);
+    const artKey = x.kind === 'K'
+      ? (x.side === 'han' ? 'jgHanKing' : 'jgChoKing')
+      : (JG_ART_KEY[x.side + x.kind] || '');
+    const pieceArt = artKey ? boardImageEl(artKey, cx, cy) : null;
+    if (pieceArt) {
+      pieceArt.setAttribute('data-jg-piece', '1');
+      svg.appendChild(pieceArt);
       return;
     }
     svg.appendChild(janggiTileGroup(svgNS, cx, cy, x.symbol, x.side, !!x.mover));
