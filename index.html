@@ -844,7 +844,7 @@ body {
       </div>
       <div class="share-row">
         <button type="button" class="btn-share" id="shareBtn">결과 공유하기</button>
-        <button type="button" class="btn-share btn-share-link" id="shareLinkBtn">링크 공유</button>
+        <button type="button" class="btn-share btn-share-link" id="shareLinkBtn">문제 링크 공유</button>
       </div>
     </section>
 
@@ -2733,7 +2733,7 @@ function shareDailyResult() {
   const text = '[notopened 한 수] ' + info.label + ' 오늘의 한 수 — ' + typeName(p) + ' ' + typeNo(p) + '번 해결!'
     + '\n연속 ' + days + '일 · ' + t.icon + ' ' + t.name
     + '\n하루 한 수로 두뇌를 깨우세요. #notopened #바둑 #체스 #장기';
-  shareResultText({ title: 'notopened 오늘의 한 수', text: text, url: SITE_URL });
+  shareResultText({ title: 'notopened 오늘의 한 수', text: text, url: puzzleLink(p) });
 }
 
 function toggleHint() {
@@ -2885,7 +2885,7 @@ function init() {
   const shareBtn = document.getElementById('shareBtn');
   if (shareBtn) shareBtn.addEventListener('click', shareResult);
   const shareLinkBtn = document.getElementById('shareLinkBtn');
-  if (shareLinkBtn) shareLinkBtn.addEventListener('click', function () { shareResultText(resultSharePayload()); });
+  if (shareLinkBtn) shareLinkBtn.addEventListener('click', sharePuzzleLink);
   const info = kstDateKey();
   dailyIdx = info.dayNumber % miniPuzzles.length;
   list = miniPuzzles.slice();
@@ -3003,14 +3003,21 @@ function copyShareQuiet(value) {
   } catch (e) { /* ignore */ }
 }
 
-function shareResultText(pack) {
+function sharePuzzleLink() {
+  const p = current();
+  if (!p) return;
+  const title = typeName(p) + ' ' + typeNo(p) + '번 도전';
+  shareResultText({ title: title, text: title + ' · 같은 문제를 직접 풀어보세요.', url: puzzleLink(p) }, '문제 링크');
+}
+
+function shareResultText(pack, label) {
   const combined = pack.text + '\n' + pack.url;
   function done(ok) {
-    showToast(ok ? '결과와 링크를 복사했습니다.' : '공유 문구를 길게 눌러 복사해 주세요.');
+    showToast(ok ? (label ? label + '를 복사했습니다.' : '결과와 링크를 복사했습니다.') : '공유 문구를 길게 눌러 복사해 주세요.');
   }
   if (navigator.share) {
     navigator.share({ title: pack.title, text: pack.text, url: pack.url }).then(function () {
-      showToast('결과를 공유했습니다.');
+      showToast((label || '결과') + '를 공유했습니다.');
     }).catch(function (err) {
       if (err && err.name === 'AbortError') return;
       copyText(combined).then(done);
