@@ -602,6 +602,32 @@ body {
 }
 
 .affiliate-section { margin-bottom: 16px; }
+
+/* 상시 노출 가이드/FAQ와 결과 하단 재생목록 */
+.guide-notes, #puzzleCard .yt-playlist {
+  background: var(--card-bg, #1e293b);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 16px 18px;
+  margin: 16px 0 0;
+  text-align: left;
+}
+.guide-notes h2, #puzzleCard .yt-playlist h3 { margin: 0 0 8px; font-size: 1.02rem; line-height: 1.35; }
+.guide-notes h3 { margin: 14px 0 6px; font-size: 0.94rem; }
+.guide-notes p, .guide-notes li { font-size: 0.875rem; line-height: 1.6; color: var(--text-muted); }
+.guide-notes p { margin: 0 0 9px; }
+.guide-notes ul { margin: 0 0 9px; padding-left: 1.1em; }
+.guide-notes li { margin: 0 0 6px; }
+.guide-notes strong { color: var(--text-main, #f8fafc); }
+#puzzleCard .yt-playlist p { font-size: 0.875rem; line-height: 1.55; color: var(--text-muted); margin: 0 0 10px; }
+.yt-playlist-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.yt-playlist-links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 8px 13px; border: 1px solid var(--border); border-radius: 10px;
+  background: #0f172a; color: var(--accent);
+  font-size: 0.875rem; font-weight: 700; text-decoration: none; line-height: 1.3;
+}
+.yt-playlist-links a:hover, .yt-playlist-links a:focus-visible { border-color: var(--accent); }
 .affiliate-section[hidden] { display: none; }
 
 .coupang-wrap {
@@ -610,9 +636,12 @@ body {
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid var(--border);
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
 }
 
-.coupang-slot { transform-origin: top left; }
+.coupang-slot { margin-left: auto; margin-right: auto; transform-origin: top left; }
 
 .affiliate-note {
   font-size: 0.69rem;
@@ -718,6 +747,7 @@ body {
 #puzzleCard{scroll-margin-top:8px}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<link rel="stylesheet" href="/go-chess/trust-footer.css">
 </head>
 <body>
   <main class="container">
@@ -728,7 +758,8 @@ body {
       </svg>
       <span class="brand-name">notopened</span>
     </a>
-    <a id="top-fortune-consult" class="yt-banner" href="/fortune/consult/" style="border-color:#ad9860;background:linear-gradient(135deg,#3b3428,#1e293b);color:#fff0c7;min-height:44px"><span aria-hidden="true">✉</span><span>무료 운세·꿈풀이 상담 신청</span><span aria-hidden="true">→</span></a>
+    <!-- 상단: 바둑 유튜브 재생목록 -->
+    <a id="top-go-playlist" class="yt-banner" href="https://www.youtube.com/watch?v=5gRgH1OUVu4&amp;list=PLY7qET3F1Q2o" target="_blank" rel="noopener noreferrer" aria-label="유튜브 AI가 만든 바둑 교실 재생목록 (새 탭)"><span aria-hidden="true">📺</span><span class="yt-text">AI가 만든 바둑 교실 — 입문부터 정석까지</span><span class="yt-arrow" aria-hidden="true">→</span></a>
     <a class="yt-banner" href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer" aria-label="notopened 공식 유튜브 새 창으로 열기">
       <span class="yt-play" aria-hidden="true">▶</span>
       <span class="yt-text">notopened 공식 유튜브 — 매일 30초 쇼츠 보러가기</span>
@@ -846,6 +877,16 @@ body {
         <button type="button" class="btn-share" id="shareBtn">결과 공유하기</button>
         <button type="button" class="btn-share btn-share-link" id="shareLinkBtn">문제 링크 공유</button>
       </div>
+
+      <!-- 결과 화면 하단: 유튜브 바둑 재생목록 -->
+      <section class="yt-playlist" aria-labelledby="goYtPlaylistTitle">
+        <h3 id="goYtPlaylistTitle">🎬 이 수가 궁금하면 영상으로</h3>
+        <p>같은 포석과 사활을 영상으로 이어 보세요.</p>
+        <div class="yt-playlist-links">
+          <a href="https://www.youtube.com/watch?v=5gRgH1OUVu4&amp;list=PLY7qET3F1Q2o" target="_blank" rel="noopener noreferrer">📺 AI가 만든 바둑 교실</a>
+          <a href="https://www.youtube.com/watch?v=MDWsE3srFWQ&amp;list=PLUYJ_61ZAxAM" target="_blank" rel="noopener noreferrer">🧩 바둑 퀴즈</a>
+        </div>
+      </section>
     </section>
 
     <details class="hub-disclosure" id="hubOptions">
@@ -912,11 +953,21 @@ body {
       </div>
     </nav>
 
+    <!-- 상시 노출 에디토리얼: 이용 가이드 · 종목별 룰 · FAQ (Thin Content 보강) -->
+    <section class="guide-notes" aria-labelledby="goGuideTitle">
+      <h2 id="goGuideTitle">바둑·체스·장기 한 수 퍼즐 이용 가이드</h2>
+      <p>이곳의 문제는 실제 대국에서 갈림길이 되는 ‘한 수’만 뽑아 만든 45문항입니다. 바둑 15문항은 사활과 끊기, 체스 15문항은 체크메이트와 더블 어택, 장기 15문항은 외통수와 궁 노리기를 다룹니다. 보드에서 정답이라고 생각하는 자리를 탭하면 정오답과 함께 왜 그 자리인지 짧은 해설이 나옵니다.</p>
+      <p>처음이라면 힌트 보기를 먼저 눌러 보세요. 힌트는 정답을 바로 알려주지 않고 무엇을 먼저 봐야 하는지만 짚어 줍니다. 틀린 문제는 오답 목록에 남아 나중에 모아 풀 수 있고, 오늘의 한 수를 하루에 하나씩 풀면 연속 일수와 칭호가 쌓입니다.</p>
+      <h3>종목별로 먼저 알아 둘 규칙</h3>
+      <ul>
+        <li><strong>바둑</strong> — 돌의 활로가 모두 막히면 잡힙니다. 상대 돌을 잡는 자리와 내 돌이 잡히지 않는 자리를 함께 봐야 합니다.</li>
+        <li><strong>체스</strong> — 킹이 공격받는 상태가 체크, 피할 수 없으면 체크메이트입니다. 체크메이트로 가는 첫 수를 찾는 문제가 많습니다.</li>
+        <li><strong>장기</strong> — 궁을 피할 수 없게 만드는 것이 외통수입니다. 마와 상의 길을 막는 자리가 열쇠일 때가 많습니다.</li>
+      </ul>
+      <p>풀이 기록은 브라우저에만 저장되고 서버로 보내지 않습니다. 회원가입도 없습니다.</p>
+    </section>
+
     <footer class="portal-footer">
-      <nav class="footer-links" aria-label="사이트 안내">
-        <a class="footer-link" href="https://www.youtube.com/@notopened" rel="noopener">유튜브</a>
-        <a class="footer-link" href="./privacy.html">개인정보처리방침</a>
-      </nav>
       <p>&copy; 2026 notopened. 개인정보를 수집하지 않습니다.</p>
     </footer>
   </main>
@@ -3254,5 +3305,18 @@ if (typeof window !== 'undefined') {
   window.addEventListener('DOMContentLoaded', init);
 }
   </script>
+<!-- notopened 표준 신뢰 푸터 (4종) -->
+<footer class="trust-footer" aria-label="사이트 신뢰 안내">
+  <nav aria-label="사이트 안내">
+    <a href="/about/">소개</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/contact/">문의</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="공식 채널">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">유튜브 @notopened</a>
+    <a href="https://blog.naver.com/penta309" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+  </nav>
+</footer>
 </body>
 </html>
