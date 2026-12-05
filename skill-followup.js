@@ -20,8 +20,14 @@ function createSkillFollowup({puzzles, getList, solvedIds, goTo, isReviewing}) {
     ['궁성 가운데로 지켜 주는 차를 보내 외통 만들기',['janggi-04','janggi-07']],
     ['차와 포가 한 줄에서 동시에 장군 걸기',['janggi-09','janggi-15']]
   ];
+  // Internal practice pages first, then the matching YouTube playlist when the
+  // channel actually covers that game (only 바둑 so far). Links open in a new tab.
   const guides = {
-    go: [['./go-practice/','바둑 공격·수비 10수']],
+    go: [
+      ['./go-practice/','바둑 공격·수비 10수'],
+      ['https://www.youtube.com/watch?v=5gRgH1OUVu4&list=PLY7qET3F1Q2o','🎬 영상 · AI가 만든 바둑 교실 — 입문부터 정석까지'],
+      ['https://www.youtube.com/watch?v=MDWsE3srFWQ&list=PLUYJ_61ZAxAM','🎬 영상 · 바둑 퀴즈 — 3초 컷']
+    ],
     chess: [['./chess-practice/','체스 공격·수비 10수']],
     janggi: [['./janggi-beginner/','장기 입문 5수'],['./janggi-defense/','장군을 피하는 5수']]
   };
@@ -52,6 +58,7 @@ function createSkillFollowup({puzzles, getList, solvedIds, goTo, isReviewing}) {
       const item = document.createElement('li');
       const a = document.createElement('a');
       a.href=href;
+      if (/^https?:/i.test(href)) { a.target='_blank'; a.rel='noopener noreferrer'; }
       a.textContent=label;
       item.append(a);
       resources.append(item);
