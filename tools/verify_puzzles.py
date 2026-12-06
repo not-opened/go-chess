@@ -363,11 +363,11 @@ def main():
     else:
         puzzles = load_from_index(os.path.join(ROOT, "index.html"))
 
-    assert len(puzzles) == 45, f"문항 수 {len(puzzles)} (45 기대)"
+    assert len(puzzles) == 57, f"문항 수 {len(puzzles)} (57 기대)"
     ids = [p["id"] for p in puzzles]
     assert len(set(ids)) == len(ids), "중복 id"
     for typ, label in (("go", "바둑"), ("chess", "체스"), ("janggi", "장기")):
-        assert sum(1 for p in puzzles if p["type"] == typ) == 15, f"{label} 15문항 아님"
+        assert sum(1 for p in puzzles if p["type"] == typ) == 19, f"{label} 19문항 아님"
     for p in puzzles:
         assert p["difficulty"] in ("입문", "중급", "고급"), f"{p['id']}: 난이도 {p['difficulty']}"
         for key in ("title", "prompt", "hint", "explanation", "source", "answerText"):
