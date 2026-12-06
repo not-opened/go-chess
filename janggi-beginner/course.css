@@ -70,3 +70,11 @@ footer { color: var(--muted); font-size: .82rem; margin-top: 16px; }
 .mistake-notes summary { color: var(--green); font-weight: 700; padding: .3rem 0; cursor: pointer; }
 .mistake-notes ul { margin: .35rem 0; padding-left: 1.15rem; }
 .mistake-notes li + li { margin-top: .3rem; }
+
+/* static guide block: always-visible text below the interactive course */
+.static-guide { margin-top: 18px; }
+.static-guide h2 { margin: 0 0 .45rem; font-size: clamp(1.05rem, 3.4vw, 1.3rem); }
+.static-guide h2 + p { margin-top: 0; }
+.static-guide dl { margin: .5rem 0 .8rem; }
+.static-guide dt { font-weight: 750; margin-top: .55rem; }
+.static-guide dd { margin: .1rem 0 0; color: var(--muted); }
