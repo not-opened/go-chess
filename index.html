@@ -438,6 +438,28 @@ body {
   margin-bottom: 10px;
 }
 .hint-box[hidden] { display: none; }
+.hint-lead { margin: 0 0 8px; font-weight: 800; }
+.hint-watch { margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; color: #fde68a; }
+.hint-steps { margin: 5px 0 0; padding-left: 1.15em; }
+.hint-steps li { margin: 3px 0; font-size: 0.79rem; line-height: 1.5; color: #fef3c7; }
+.hint-steps li::marker { color: #fbbf24; font-weight: 800; }
+
+/* 정답 뒤 다음 놀이 동선 */
+.next-routes { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.next-routes[hidden] { display: none; }
+.next-routes h3 { margin: 0 0 8px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.02em; color: var(--text-muted); }
+.next-routes .route-grid { display: grid; gap: 6px; }
+.next-routes button {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 46px; padding: 9px 11px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface); color: var(--text-main);
+  font-family: inherit; font-size: 0.84rem; font-weight: 700; text-align: left; cursor: pointer;
+}
+.next-routes button:hover, .next-routes button:focus-visible { border-color: var(--accent); }
+.next-routes .route-label { min-width: 0; }
+.next-routes .route-meta { flex: 0 0 auto; font-size: 0.71rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+@media (min-width: 520px) { .next-routes .route-grid { grid-template-columns: 1fr 1fr; } }
 
 .feedback-box {
   display: none;
@@ -999,6 +1021,10 @@ body {
         <button type="button" class="btn-share" id="shareBtn">결과 공유하기</button>
         <button type="button" class="btn-share btn-share-link" id="shareLinkBtn">문제 링크 공유</button>
       </div>
+      <div class="next-routes" id="nextRoutes" hidden>
+        <h3>다음 동선</h3>
+        <div class="route-grid" id="routeGrid"></div>
+      </div>
       </div><!-- /play-panel -->
       </div><!-- /play-layout -->
 
@@ -1082,7 +1108,7 @@ body {
     <section class="guide-notes" aria-labelledby="goGuideTitle">
       <h2 id="goGuideTitle">바둑·체스·장기 한 수 퍼즐 이용 가이드</h2>
       <p>이곳의 문제는 실제 대국에서 갈림길이 되는 ‘한 수’만 뽑아 만든 57문항입니다. 바둑 19문항은 사활과 끊기, 체스 19문항은 체크메이트와 더블 어택, 장기 19문항은 외통수와 궁 노리기를 다룹니다. 보드에서 정답이라고 생각하는 자리를 탭하면 정오답과 함께 왜 그 자리인지 짧은 해설이 나옵니다.</p>
-      <p>처음이라면 힌트 보기를 먼저 눌러 보세요. 힌트는 정답을 바로 알려주지 않고 무엇을 먼저 봐야 하는지만 짚어 줍니다. 틀린 문제는 오답 목록에 남아 나중에 모아 풀 수 있고, 오늘의 한 수를 하루에 하나씩 풀면 연속 일수와 칭호가 쌓입니다.</p>
+      <p>처음이라면 힌트 보기를 먼저 눌러 보세요. 힌트는 정답을 바로 알려주지 않고, 바둑·체스·장기 각 종목에서 무엇을 먼저 볼지 세 단계로 짚어 줍니다. 정답을 맞히면 같은 종목의 다음 한 수와 다른 종목의 입문 한 수로 이어지는 ‘다음 동선’이 나타나, 한 판을 끝내고 어디로 갈지 고민하지 않아도 됩니다. 틀린 문제는 오답 목록에 남아 나중에 모아 풀 수 있고, 오늘의 한 수를 하루에 하나씩 풀면 연속 일수와 칭호가 쌓입니다.</p>
       <h3>종목별로 먼저 알아 둘 규칙</h3>
       <ul>
         <li><strong>바둑</strong> — 돌의 활로가 모두 막히면 잡힙니다. 상대 돌을 잡는 자리와 내 돌이 잡히지 않는 자리를 함께 봐야 합니다.</li>
@@ -1205,6 +1231,107 @@ function typeName(p) {
   if (p.type === 'go') return '바둑';
   if (p.type === 'chess') return '체스';
   return '장기';
+}
+
+/* 종목별로 먼저 볼 것: 힌트와 함께 보여 주는 관찰 순서 */
+const SPORT_WATCH = {
+  go: [
+    '상대 돌과 내 돌의 활로를 하나씩 세어 봅니다.',
+    '활로가 하나만 남은 돌, 두 곳을 동시에 노리는 자리를 찾습니다.',
+    '두려는 자리에서 내 돌의 활로가 0이 되지 않는지 확인합니다.'
+  ],
+  chess: [
+    '흑 킹이 어느 칸으로 피할 수 있는지 먼저 봅니다.',
+    '체크가 되면서 그 말을 잡히지 않게 지키는 수를 고릅니다.',
+    '체크와 함께 다른 기물을 노리면 더 강한 수가 됩니다.'
+  ],
+  janggi: [
+    '초 궁의 도피로를 궁성 안 대각선까지 함께 셉니다.',
+    '도피로를 막는 수와 공격하는 말을 잡는 수를 나눠 봅니다.',
+    '내 궁이 장군이 되지 않는지 마지막으로 확인합니다.'
+  ]
+};
+
+function renderHint(p) {
+  const box = document.getElementById('hintBox');
+  if (!box) return;
+  if (!hintShown || !p) {
+    box.hidden = true;
+    box.replaceChildren();
+    return;
+  }
+  const lead = document.createElement('p');
+  lead.className = 'hint-lead';
+  lead.textContent = '힌트: ' + p.hint;
+  const kicker = document.createElement('p');
+  kicker.className = 'hint-watch';
+  kicker.textContent = typeName(p) + '에서 먼저 볼 것';
+  const ol = document.createElement('ol');
+  ol.className = 'hint-steps';
+  (SPORT_WATCH[p.type] || []).forEach(function (step) {
+    const li = document.createElement('li');
+    li.textContent = step;
+    ol.appendChild(li);
+  });
+  box.replaceChildren(lead, kicker, ol);
+  box.hidden = false;
+}
+
+/* 정답 뒤 다음 놀이 동선 */
+function nextRouteTargets(p) {
+  const solved = new Set(solvedIds());
+  const same = miniPuzzles.filter(function (x) { return x.type === p.type && x.id !== p.id; });
+  const sameNext = same.filter(function (x) { return !solved.has(x.id); })[0] || same[0] || null;
+  const otherTypes = ['go', 'chess', 'janggi'].filter(function (t) { return t !== p.type; });
+  let other = null;
+  for (const t of otherTypes) {
+    const easy = miniPuzzles.filter(function (x) { return x.type === t && x.difficulty === '입문' && !solved.has(x.id); });
+    if (easy.length) { other = easy[0]; break; }
+  }
+  if (!other) {
+    for (const t of otherTypes) {
+      const rest = miniPuzzles.filter(function (x) { return x.type === t && !solved.has(x.id); });
+      if (rest.length) { other = rest[0]; break; }
+    }
+  }
+  if (!other) other = miniPuzzles.filter(function (x) { return x.type === otherTypes[0]; })[0] || null;
+  return { sameNext: sameNext, other: other };
+}
+
+function routeButton(label, target) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  const name = document.createElement('span');
+  name.className = 'route-label';
+  name.textContent = label;
+  const meta = document.createElement('span');
+  meta.className = 'route-meta';
+  meta.textContent = typeName(target) + ' ' + typeNo(target) + '번 · ' + target.difficulty;
+  btn.appendChild(name);
+  btn.appendChild(meta);
+  btn.addEventListener('click', function () {
+    selectGlobal(globalIndex(target));
+    const title = document.getElementById('puzzleTitle');
+    if (title && title.focus) title.focus();
+  });
+  return btn;
+}
+
+function renderNextRoutes(p) {
+  const wrap = document.getElementById('nextRoutes');
+  const grid = document.getElementById('routeGrid');
+  if (!wrap || !grid) return;
+  if (!p || (hubReview && hubReview.active)) {
+    wrap.hidden = true;
+    grid.replaceChildren();
+    return;
+  }
+  const routes = nextRouteTargets(p);
+  const buttons = [];
+  if (routes.sameNext) buttons.push(routeButton('➡️ 같은 종목 다음 한 수', routes.sameNext));
+  if (routes.other) buttons.push(routeButton('🧭 다른 종목 입문 한 수', routes.other));
+  grid.replaceChildren(...buttons);
+  wrap.hidden = !buttons.length;
 }
 
 function renderDaily() {
@@ -2678,6 +2805,7 @@ function renderFeedback(p, isCorrect, note) {
     const rc = document.getElementById('rankCard');
     if (rc) rc.hidden = true;
   }
+  renderNextRoutes(isCorrect ? p : null);
   if (isCorrect) {
     hubReview?.complete(p);
     skillFollowup?.show(p);
@@ -2749,13 +2877,13 @@ function renderPuzzle() {
   hubReview?.resetNotes();
   skillFollowup?.reset();
   if (hintBox) {
-    hintBox.hidden = !hintShown;
-    hintBox.textContent = hintShown ? ('힌트: ' + p.hint) : '';
+    renderHint(p);
   }
   if (hintBtn) {
     hintBtn.textContent = hintShown ? '🙈 힌트 숨기기' : '💡 힌트 보기';
     hintBtn.setAttribute('aria-expanded', hintShown ? 'true' : 'false');
   }
+  renderNextRoutes(null);
   if (card) card.classList.toggle('is-daily', miniPuzzles.indexOf(p) === dailyIdx);
   if (!(hubReview && hubReview.active)) safeSet(STORE_LAST, p.id);
   const solutionBtn = document.getElementById('solutionBtn');
@@ -2946,12 +3074,8 @@ function toggleHint() {
   hintShown = !hintShown;
   const p = current();
   setTacticVisible(hintShown || !!(played && !played.isCorrect), p);
-  const box = document.getElementById('hintBox');
+  renderHint(p);
   const btn = document.getElementById('hintBtn');
-  if (box) {
-    box.hidden = !hintShown;
-    box.textContent = hintShown ? ('힌트: ' + p.hint) : '';
-  }
   if (btn) {
     btn.textContent = hintShown ? '🙈 힌트 숨기기' : '💡 힌트 보기';
     btn.setAttribute('aria-expanded', hintShown ? 'true' : 'false');
