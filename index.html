@@ -867,6 +867,57 @@ body {
   .container { max-width: 1160px; }
   .board-wrap { max-width: 580px; }
 }
+
+/* ---------- 종목별 랭크 보드 + 업적 배지 (2026-12-08) ---------- */
+.rank-board {
+  margin: 2px auto 14px; max-width: 680px; padding: 13px 14px 12px; border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.88));
+}
+.rank-board[hidden] { display: none; }
+.rank-board-head { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.rank-board-emblem { flex: 0 0 auto; width: 30px; height: 30px; }
+.rank-board-title { margin: 0; font-size: 0.9rem; line-height: 1.3; color: #e0f2fe; }
+.rank-board-sub { margin: 2px 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--text-muted); }
+.rank-board-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.rank-board-item { margin: 0; }
+.rank-board-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px;
+  width: 100%; min-height: 46px; padding: 8px 11px; border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.55);
+  font: inherit; color: #e2e8f0; text-align: left; cursor: pointer;
+}
+.rank-board-row:hover, .rank-board-row:focus-visible { border-color: rgba(56, 189, 248, 0.7); background: rgba(56, 189, 248, 0.12); }
+.rank-board-row.is-current { border-color: rgba(56, 189, 248, 0.75); background: rgba(56, 189, 248, 0.14); }
+.rank-board-icon { font-size: 1.05rem; line-height: 1; }
+.rank-board-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rank-board-name { font-size: 0.82rem; font-weight: 800; color: #e0f2fe; }
+.rank-board-gauge { height: 4px; margin-top: 3px; border-radius: 99px; background: rgba(15, 23, 42, 0.9); overflow: hidden; }
+.rank-board-gauge i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #818cf8); }
+.rank-board-next { font-size: 0.68rem; line-height: 1.35; color: var(--text-muted); }
+.rank-board-count { font-size: 0.7rem; font-weight: 800; color: #7dd3fc; white-space: nowrap; }
+.rank-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.rank-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 5px; border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(15, 23, 42, 0.6);
+  font-size: 0.66rem; line-height: 1.3; color: #cbd5e1;
+}
+.rank-badge img { display: block; width: 18px; height: 18px; }
+.rank-badge.is-locked { opacity: 0.42; filter: grayscale(1); }
+.rank-badge.is-earned { border-color: rgba(250, 204, 21, 0.55); color: #fde68a; }
+@media (max-width: 420px) {
+  .rank-board { padding: 11px 11px 10px; }
+  .rank-board-name { font-size: 0.79rem; }
+  .rank-board-count { font-size: 0.66rem; }
+}
+@media (min-width: 1000px) {
+  .rank-board { max-width: none; margin: 0 0 14px; }
+  .rank-board-head { margin-bottom: 11px; }
+  .rank-board-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .rank-board-row { min-height: 54px; padding: 9px 12px; }
+  .rank-board-name { font-size: 0.86rem; }
+  .rank-board-next { font-size: 0.71rem; }
+}
 </style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
@@ -908,6 +959,18 @@ body {
       <button type="button" class="filter-chip" data-type="chess">♟️ 체스 19</button>
       <button type="button" class="filter-chip" data-type="janggi">🏮 장기 19</button>
     </nav>
+
+    <section class="rank-board" id="rankBoard" aria-labelledby="rankBoardTitle">
+      <div class="rank-board-head">
+        <img class="rank-board-emblem" id="rankBoardEmblem" src="./assets/web_quiz_badge_explorer_glass_128x128.png" alt="" width="30" height="30" loading="lazy" decoding="async">
+        <div>
+          <h2 class="rank-board-title" id="rankBoardTitle">종목별 랭크 한눈에</h2>
+          <p class="rank-board-sub" id="rankBoardSub">어디가 약한지 보고, 종목을 누르면 그 종목의 다음 한 수로 바로 갑니다.</p>
+        </div>
+      </div>
+      <ul class="rank-board-list" id="rankBoardList"></ul>
+      <div class="rank-badges" id="rankBadges" aria-label="업적 배지"></div>
+    </section>
 
     <details class="hub-disclosure" id="hubPractice">
       <summary>연습 코스 보기</summary>
@@ -1214,6 +1277,126 @@ function renderProgress() {
     bar.setAttribute('aria-valuemax', String(miniPuzzles.length));
     bar.setAttribute('aria-valuenow', String(Math.min(ids.length, miniPuzzles.length)));
   }
+  renderRankBoard();
+}
+
+/* ---------- 종목별 랭크 보드 (2026-12-08) ---------- */
+const RANK_BOARD_TYPES = [
+  { type: 'go', icon: '⚫', name: '바둑' },
+  { type: 'chess', icon: '♟️', name: '체스' },
+  { type: 'janggi', icon: '🏮', name: '장기' }
+];
+
+function renderRankBoard() {
+  const listEl = document.getElementById('rankBoardList');
+  if (!listEl) return;
+  const info = kstDateKey();
+  const days = effectiveStreak(loadStreak(), info);
+  let explored = 0;
+  const items = RANK_BOARD_TYPES.map(function (t) {
+    const st = rankProgress(t.type);
+    if (st.solved > 0) explored += 1;
+    const li = document.createElement('li');
+    li.className = 'rank-board-item';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rank-board-row' + (typeFilter === t.type ? ' is-current' : '');
+    btn.setAttribute('data-board-type', t.type);
+    btn.setAttribute('aria-label', t.name + ' ' + st.cur.name + ', ' + st.solved + '문제 해결. 눌러서 이어 풀기');
+
+    const icon = document.createElement('span');
+    icon.className = 'rank-board-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = t.icon;
+
+    const main = document.createElement('span');
+    main.className = 'rank-board-main';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'rank-board-name';
+    nameEl.textContent = t.name + ' · ' + st.cur.name.replace(t.name + ' ', '');
+    const gauge = document.createElement('span');
+    gauge.className = 'rank-board-gauge';
+    const fill = document.createElement('i');
+    fill.style.width = st.pct + '%';
+    gauge.appendChild(fill);
+    const nextEl = document.createElement('span');
+    nextEl.className = 'rank-board-next';
+    nextEl.textContent = st.next
+      ? (st.next.min - st.solved) + '문제 더 풀면 ' + st.next.icon + ' ' + st.next.name
+      : '최고 랭크 · 다른 종목도 확인해 보세요';
+    main.append(nameEl, gauge, nextEl);
+
+    const count = document.createElement('span');
+    count.className = 'rank-board-count';
+    count.textContent = st.solved + ' / ' + st.total;
+
+    btn.append(icon, main, count);
+    li.appendChild(btn);
+    return li;
+  });
+  listEl.replaceChildren.apply(listEl, items);
+  renderRankBoardBadges(explored, days);
+}
+
+function renderRankBoardBadges(explored, days) {
+  const wrap = document.getElementById('rankBadges');
+  if (!wrap) return;
+  const defs = [
+    {
+      key: 'explorer',
+      src: './assets/web_quiz_badge_explorer_glass_128x128.png',
+      label: '탐험가',
+      done: explored >= 3,
+      detail: explored >= 3 ? '세 종목 모두 한 수씩' : '세 종목 1문제씩 (' + explored + '/3)'
+    },
+    {
+      key: 'streak',
+      src: './assets/web_quiz_badge_streak_glass_128x128.png',
+      label: '연속 불꽃',
+      done: days >= 3,
+      detail: days >= 3 ? '연속 ' + days + '일' : '3일 연속 (' + Math.min(days, 3) + '/3일)'
+    }
+  ];
+  const badges = defs.map(function (d) {
+    const span = document.createElement('span');
+    span.className = 'rank-badge ' + (d.done ? 'is-earned' : 'is-locked');
+    span.setAttribute('data-badge', d.key);
+    span.setAttribute('aria-label', d.label + ' 배지 ' + (d.done ? '획득 · ' : '잠김 · ') + d.detail);
+    const img = document.createElement('img');
+    img.src = d.src;
+    img.alt = '';
+    img.width = 18;
+    img.height = 18;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const text = document.createElement('span');
+    text.textContent = d.label + ' · ' + d.detail;
+    span.append(img, text);
+    return span;
+  });
+  wrap.replaceChildren.apply(wrap, badges);
+}
+
+function startTypeBoard(type) {
+  if (!RANK_BOARD_TYPES.some(function (t) { return t.type === type; })) return;
+  if (hubReview && hubReview.active) { hubReview.leave(false); hubPrevious = null; }
+  typeFilter = type;
+  diffFilter = 'all';
+  syncChips();
+  list = miniPuzzles.filter(function (p) { return p.type === type; });
+  const solved = new Set(solvedIds());
+  const nextIdx = list.findIndex(function (p) { return !solved.has(p.id); });
+  idx = nextIdx >= 0 ? nextIdx : 0;
+  played = null;
+  wrongTries = 0;
+  janggiSel = null;
+  janggiTargets = [];
+  hintShown = false;
+  renderAll();
+  const card = document.getElementById('puzzleCard');
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const title = document.getElementById('puzzleTitle');
+  if (title && title.focus) title.focus({ preventScroll: true });
 }
 
 /* ---------- 날짜(한국 시간) 기반 오늘의 한 수 ---------- */
@@ -1437,6 +1620,7 @@ function renderStreak(info) {
   stat.innerHTML = '연속 <b>' + days + '일</b> · 오늘의 한 수 <b>' + solvedDays + '개</b> 해결' + nextText + tomorrowText;
   const shareBtn = document.getElementById('streakShareBtn');
   if (shareBtn) shareBtn.hidden = !doneToday;
+  renderRankBoard();
 }
 
 /* ---------- 필터/목록 ---------- */
@@ -3317,6 +3501,12 @@ function init() {
   if (streakShareBtn) streakShareBtn.addEventListener('click', shareDailyResult);
   const rankChallenge = document.getElementById('rankChallenge');
   if (rankChallenge) rankChallenge.addEventListener('click', shareChallenge);
+  const rankBoardList = document.getElementById('rankBoardList');
+  if (rankBoardList) rankBoardList.addEventListener('click', function (event) {
+    const btn = event.target.closest('[data-board-type]');
+    if (!btn) return;
+    startTypeBoard(btn.getAttribute('data-board-type'));
+  });
   const fbRetryBtn = document.getElementById('fbRetryBtn');
   if (fbRetryBtn) fbRetryBtn.addEventListener('click', retryPuzzle);
   const fbHintBtn = document.getElementById('fbHintBtn');
