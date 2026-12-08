@@ -229,6 +229,18 @@ body {
   white-space: nowrap;
 }
 .streak-badge.up { border-color: rgba(34, 197, 94, 0.7); background: rgba(34,197,94,0.16); color: #86efac; }
+/* 2026-12-09 7차: 하이디 2.5D 유리 streak 배지를 연속·오늘의 한 수 영역에 반영 */
+.streak-badge-art {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  opacity: 0.5;
+  filter: saturate(0.45);
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+.streak-badge-art.is-earned { opacity: 1; filter: none; }
+.streak-row.is-hot .streak-badge-art { transform: scale(1.08); filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.6)); }
+@media (prefers-reduced-motion: reduce) { .streak-badge-art { transition: none; } }
 .streak-stat {
   font-size: 0.72rem;
   color: var(--text-muted);
@@ -277,6 +289,12 @@ body {
 }
 
 .filter-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.filter-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.filter-chip:active { transform: scale(0.96); }
+.filter-chip .chip-count { font-size: 0.68rem; font-weight: 700; opacity: 0.8; margin-left: 3px; font-variant-numeric: tabular-nums; }
+.filter-status { margin: 2px 0 0; min-height: 1.15em; font-size: 0.72rem; line-height: 1.4; color: var(--text-muted); }
+.filter-status[hidden] { display: none; }
+.filter-status:empty { display: none; }
 
 .filter-label {
   font-size: 0.72rem;
@@ -516,10 +534,60 @@ body {
 }
 
 .feedback-answer {
-  margin-top: 8px;
-  font-size: 0.76rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  min-width: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
   color: var(--accent);
   font-weight: 700;
+}
+.feedback-answer[hidden] { display: none; }
+.feedback-answer .ans-kicker {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+.feedback-answer .ans-step {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  max-width: 100%;
+  padding: 3px 9px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.feedback-answer .ans-piece {
+  padding: 3px 9px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 8px;
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde68a;
+  white-space: nowrap;
+}
+.feedback-answer .ans-arrow { color: var(--accent); font-weight: 800; }
+.feedback-answer .ans-san {
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  color: #bae6fd;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .feedback-source { margin-top: 6px; font-size: 0.72rem; color: var(--text-muted); }
@@ -965,6 +1033,12 @@ body {
   .btn-share, .btn-share-link { white-space: normal; font-size: 0.82rem; }
   .feedback-meta { gap: 4px; }
   .fb-pill { font-size: 0.66rem; padding: 3px 8px; }
+  /* 7차: 360px에서도 정답 수 칩이 한 줄에 읽히도록 크기·줄바꿈 정리 */
+  .feedback-answer { gap: 5px; font-size: 0.86rem; }
+  .feedback-answer .ans-kicker { font-size: 0.62rem; padding: 2px 6px; }
+  .feedback-answer .ans-step, .feedback-answer .ans-piece { padding: 4px 8px; }
+  .filter-chip { font-size: 0.8rem; }
+  .filter-status { font-size: 0.7rem; }
 }
 
 /* 673~768 폴더블: 보드는 줄이고 해설·버튼을 오른쪽으로 */
@@ -1028,6 +1102,7 @@ body {
       <button type="button" class="filter-chip" data-type="chess">♟️ 체스 19</button>
       <button type="button" class="filter-chip" data-type="janggi">🏮 장기 19</button>
     </nav>
+    <p class="filter-status" id="filterStatus" role="status" aria-live="polite"></p>
 
     <section class="rank-board" id="rankBoard" aria-labelledby="rankBoardTitle">
       <div class="rank-board-head">
@@ -1199,6 +1274,7 @@ body {
 
     <div class="puzzle-tabs" id="puzzleTabs" role="tablist" aria-label="문제 선택"></div>
       <div class="streak-row" id="streakRow" aria-live="polite">
+        <img class="streak-badge-art" id="streakBadgeArt" src="./assets/web_quiz_badge_streak_glass_128x128.png" alt="" width="26" height="26" loading="lazy" decoding="async">
         <span class="streak-badge" id="streakBadge">🌱 입문자</span>
         <span class="streak-stat" id="streakStat">연속 0일 · 오늘의 한 수 0개 해결</span>
         <button type="button" class="streak-share" id="streakShareBtn" hidden>📤 오늘 기록 공유</button>
@@ -1690,6 +1766,12 @@ function renderStreak(info) {
   const solvedDays = (doneMap && typeof doneMap === 'object') ? Object.keys(doneMap).length : 0;
   badge.textContent = t.icon + ' ' + t.name;
   badge.classList.toggle('up', days >= 3);
+  const art = document.getElementById('streakBadgeArt');
+  if (art) {
+    art.classList.toggle('is-earned', days >= 1);
+    art.title = days >= 1 ? '연속 ' + days + '일 배지' : '오늘의 한 수를 풀면 불이 켜집니다';
+    if (art.parentElement) art.parentElement.classList.toggle('is-hot', days >= 3);
+  }
   const next = nextTitle(days);
   const nextText = days === 0
     ? ' · 오늘의 한 수를 풀면 입문자 배지'
@@ -1747,7 +1829,66 @@ function syncChips() {
     b.setAttribute('aria-pressed', String(selected));
   });
   document.querySelectorAll('#diffFilters .filter-chip').forEach(function (b) {
-    b.classList.toggle('active', b.getAttribute('data-diff') === diffFilter);
+    const selected = b.getAttribute('data-diff') === diffFilter;
+    b.classList.toggle('active', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  });
+}
+
+/* 2026-12-09 7차: 난이도·종목 필터 전환을 터치·키보드 모두에서 같은 피드백으로.
+   칩 상태(aria-pressed) + 결과 문제 수 낭독 + 방향키 이동을 한 함수로 묶었습니다. */
+function announceFilterCount() {
+  const el = document.getElementById('filterStatus');
+  if (!el) return;
+  const typeLabel = { all: '전체 종목', go: '바둑', chess: '체스', janggi: '장기' }[typeFilter] || '전체 종목';
+  const diffLabel = { all: '전체 난이도', '입문': '입문', '중급': '중급', '고급': '고급' }[diffFilter] || '전체 난이도';
+  const matches = miniPuzzles.filter(function (p) {
+    return (typeFilter === 'all' || p.type === typeFilter) &&
+           (diffFilter === 'all' || p.difficulty === diffFilter);
+  });
+  let msg;
+  if (!matches.length) {
+    msg = '조건에 맞는 문제가 없어 전체 ' + miniPuzzles.length + '문제로 돌아갑니다.';
+  } else {
+    const cur = current();
+    msg = typeLabel + ' · ' + diffLabel + ' ' + matches.length + '문제';
+    if (cur) msg += ' — ' + typeName(cur) + ' ' + typeNo(cur) + '번부터';
+  }
+  el.textContent = msg;
+}
+
+function setTypeFilter(value) {
+  if (hubReview && hubReview.active) hubReview.leave();
+  typeFilter = value || 'all';
+  syncChips();
+  applyFilter();
+  announceFilterCount();
+}
+
+function setDiffFilter(value) {
+  if (hubReview && hubReview.active) hubReview.leave();
+  diffFilter = value || 'all';
+  syncChips();
+  applyFilter();
+  announceFilterCount();
+}
+
+function wireFilterKeyboard(navId) {
+  const nav = document.getElementById(navId);
+  if (!nav) return;
+  nav.addEventListener('keydown', function (event) {
+    const chips = Array.prototype.slice.call(nav.querySelectorAll('.filter-chip'));
+    const i = chips.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next = -1;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (i + 1) % chips.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (i - 1 + chips.length) % chips.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = chips.length - 1;
+    if (next < 0) return;
+    event.preventDefault();
+    chips[next].focus();
+    chips[next].click();
   });
 }
 
@@ -2914,6 +3055,36 @@ function renderBoardOnly() {
   else wrap.appendChild(renderJanggiBoard(p));
 }
 
+/* 정답 수 안내: 기물·좌표·수를 칩으로 나눠 360px에서도 한눈에 읽히게 합니다. */
+function answerHtml(p, rawText) {
+  const text = String(rawText || '').replace(/^정답\s*:\s*/, '').trim();
+  if (!text) return '';
+  const esc = function (s) {
+    return String(s).replace(/[&<>\"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  };
+  let body = '';
+  const type = p ? p.type : '';
+  if (type === 'janggi') {
+    const m = text.match(/^(\S+)\s+(.+?)\s*→\s*(.+)$/);
+    if (m) {
+      body = '<span class="ans-piece">' + esc(m[1]) + '</span>'
+        + '<span class="ans-step">' + esc(m[2]) + '</span>'
+        + '<span class="ans-arrow" aria-hidden="true">→</span>'
+        + '<span class="ans-step">' + esc(m[3]) + '</span>';
+    }
+  } else if (type === 'chess') {
+    const m = text.match(/^(\S+)\s*\(([^)]+)\)$/);
+    if (m) {
+      body = '<span class="ans-step">' + esc(m[1]) + '</span>'
+        + '<span class="ans-san">' + esc(m[2]) + '</span>';
+    }
+  }
+  if (!body) body = '<span class="ans-step">' + esc(text) + '</span>';
+  return '<span class="ans-kicker">정답 수</span>' + body;
+}
+
 function setFeedbackBox(opt) {
   const box = document.getElementById('feedbackBox');
   if (!box) return;
@@ -2931,7 +3102,10 @@ function setFeedbackBox(opt) {
   const text = document.getElementById('feedbackText');
   if (text) text.textContent = opt.text || '';
   const ans = document.getElementById('feedbackAnswer');
-  if (ans) ans.textContent = opt.answer || '';
+  if (ans) {
+    ans.innerHTML = opt.answer ? answerHtml(current(), opt.answer) : '';
+    ans.hidden = !opt.answer;
+  }
   const src = document.getElementById('feedbackSource');
   if (src) src.textContent = opt.source || '';
   const actions = document.getElementById('feedbackActions');
@@ -3670,20 +3844,16 @@ function init() {
   }
   document.querySelectorAll('#typeFilters .filter-chip').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      if (hubReview?.active) hubReview.leave();
-      typeFilter = btn.getAttribute('data-type');
-      syncChips();
-      applyFilter();
+      setTypeFilter(btn.getAttribute('data-type'));
     });
   });
   document.querySelectorAll('#diffFilters .filter-chip').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      if (hubReview?.active) hubReview.leave();
-      diffFilter = btn.getAttribute('data-diff');
-      syncChips();
-      applyFilter();
+      setDiffFilter(btn.getAttribute('data-diff'));
     });
   });
+  wireFilterKeyboard('typeFilters');
+  wireFilterKeyboard('diffFilters');
   document.getElementById('hubOptions').addEventListener('toggle', function () {
     if (this.open) centerActivePuzzleTab();
   });
@@ -3772,6 +3942,20 @@ function refreshFilterCounts() {
     if (labels[t] === undefined) return;
     b.textContent = { all: '전체', go: '바둑', chess: '체스', janggi: '장기' }[t];
     b.setAttribute('aria-label', b.textContent + ' ' + counts[t] + '문제');
+  });
+  /* 7차: 난이도 칩에도 문제 수를 보여 주어 전환 결과를 바로 알 수 있게 */
+  const diffCounts = { all: miniPuzzles.length, '입문': 0, '중급': 0, '고급': 0 };
+  miniPuzzles.forEach(function (p) { diffCounts[p.difficulty] = (diffCounts[p.difficulty] || 0) + 1; });
+  document.querySelectorAll('#diffFilters .filter-chip').forEach(function (b) {
+    const d = b.getAttribute('data-diff');
+    if (diffCounts[d] === undefined) return;
+    const name = { all: '전체', '입문': '입문', '중급': '중급', '고급': '고급' }[d];
+    b.textContent = name;
+    const num = document.createElement('span');
+    num.className = 'chip-count';
+    num.textContent = String(diffCounts[d]);
+    b.appendChild(num);
+    b.setAttribute('aria-label', name + ' ' + diffCounts[d] + '문제');
   });
 }
 
