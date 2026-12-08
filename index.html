@@ -919,6 +919,75 @@ body {
   .rank-board-next { font-size: 0.71rem; }
 }
 </style>
+<style id="result-flow-1209">
+/* ---------- 2026-12-09 새벽 2차: 정답 순간 피드백 · 다음 미해결 문제 · 좁은 화면 배치 ---------- */
+.feedback-meta { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.feedback-meta[hidden] { display: none; }
+.fb-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+  border-radius: 999px; font-size: 0.69rem; font-weight: 800; line-height: 1.35;
+  border: 1px solid var(--border); background: rgba(15, 23, 42, 0.6); color: var(--text-muted);
+}
+.fb-pill.first-try { color: #0f172a; background: #86efac; border-color: #86efac; }
+.fb-pill.retry-try { color: #fde68a; border-color: rgba(253, 230, 138, 0.5); background: rgba(253, 230, 138, 0.12); }
+.fb-pill.tactic { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); }
+.fb-pill.hinted { color: #fca5a5; border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.12); }
+.fb-pill.streak { color: #fde68a; }
+
+.feedback-box.ok { animation: fbRise 0.36s ease-out; }
+@keyframes fbRise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.board-wrap.is-solved .board-svg { box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.65), 0 10px 26px rgba(34, 197, 94, 0.18); }
+
+.feedback-next { display: grid; gap: 6px; margin-top: 11px; }
+.feedback-next[hidden] { display: none; }
+.fb-next-main {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--accent); background: var(--accent); color: #0f172a;
+  font-family: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+}
+.fb-next-main .fb-next-count { font-size: 0.72rem; font-weight: 700; opacity: 0.75; }
+.fb-next-main[disabled] { opacity: 0.55; cursor: default; }
+.fb-next-sub {
+  width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 10px;
+  border: 1px dashed rgba(253, 230, 138, 0.5); background: transparent; color: #fde68a;
+  font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+}
+.fb-next-sub:hover, .fb-next-sub:focus-visible { background: rgba(253, 230, 138, 0.1); }
+
+/* 360px: 해설 안 버튼은 두 줄로 나누고 주 버튼을 먼저 */
+@media (max-width: 430px) {
+  .feedback-actions { flex-wrap: wrap; }
+  .feedback-actions button { flex: 1 1 46%; }
+  .feedback-actions button.fb-primary { flex: 1 1 100%; order: -1; }
+  .share-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .share-row #shareBtn { grid-column: 1 / -1; }
+  .btn-share, .btn-share-link { white-space: normal; font-size: 0.82rem; }
+  .feedback-meta { gap: 4px; }
+  .fb-pill { font-size: 0.66rem; padding: 3px 8px; }
+}
+
+/* 673~768 폴더블: 보드는 줄이고 해설·버튼을 오른쪽으로 */
+@media (min-width: 640px) and (max-width: 699px) {
+  .board-wrap { max-width: 460px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .play-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "board head" "board panel";
+    gap: 4px 18px;
+    align-items: start;
+  }
+  .play-head { grid-area: head; }
+  .play-board { grid-area: board; }
+  .play-panel { grid-area: panel; }
+  .board-wrap { max-width: 100%; margin: 0; }
+  .board-caption { text-align: left; margin-top: 2px; }
+  .action-row, .share-row { max-width: none; }
+  .next-routes .route-grid { grid-template-columns: 1fr; }
+}
+</style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 </head>
@@ -1038,26 +1107,17 @@ body {
       <p class="tactic-line" id="tacticLine" hidden><span class="tactic-kicker">핵심 전술</span><span class="tactic-name" id="tacticName"></span></p>
       <button type="button" class="hint-btn" id="solutionBtn" hidden style="margin-top:6px;">🔁 정답 수로 복기하기</button>
 
-      <div class="rank-card" id="rankCard" hidden>
-        <div class="rank-head">
-          <span class="rank-icon" id="rankIcon" aria-hidden="true">🌱</span>
-          <div class="rank-title-wrap">
-            <span class="rank-kicker" id="rankKicker">바둑 실력 랭크</span>
-            <strong class="rank-name" id="rankName">바둑 입문 · 30급</strong>
-          </div>
-          <span class="rank-count" id="rankCount">0 / 19</span>
-        </div>
-        <div class="rank-track" aria-hidden="true"><i id="rankBar"></i></div>
-        <p class="rank-next" id="rankNext"></p>
-        <button type="button" class="rank-challenge" id="rankChallenge">📨 친구에게 도전장 보내기</button>
-      </div>
-
       <div class="feedback-box" id="feedbackBox" role="region" aria-label="정오답 및 해설">
         <strong id="feedbackStatus"></strong>
+        <p class="feedback-meta" id="feedbackMeta" hidden></p>
         <p class="feedback-why" id="feedbackWhy" hidden></p>
         <p id="feedbackText"></p>
         <div class="feedback-answer" id="feedbackAnswer"></div>
         <div class="feedback-source" id="feedbackSource"></div>
+        <div class="feedback-next" id="feedbackNext" hidden>
+          <button type="button" class="fb-next-main" id="fbNextUnsolved">➡️ 다음 미해결 문제</button>
+          <button type="button" class="fb-next-sub" id="fbRetryThis">🔁 이 문제 한 번 더 두기</button>
+        </div>
         <div class="skill-followup" id="skillFollowup" hidden>
           <a id="skillFollowupLink"></a>
           <p id="skillFollowupSkill"></p>
@@ -1076,6 +1136,20 @@ body {
         </div>
       </div>
 
+      <div class="rank-card" id="rankCard" hidden>
+        <div class="rank-head">
+          <span class="rank-icon" id="rankIcon" aria-hidden="true">🌱</span>
+          <div class="rank-title-wrap">
+            <span class="rank-kicker" id="rankKicker">바둑 실력 랭크</span>
+            <strong class="rank-name" id="rankName">바둑 입문 · 30급</strong>
+          </div>
+          <span class="rank-count" id="rankCount">0 / 19</span>
+        </div>
+        <div class="rank-track" aria-hidden="true"><i id="rankBar"></i></div>
+        <p class="rank-next" id="rankNext"></p>
+        <button type="button" class="rank-challenge" id="rankChallenge">📨 친구에게 도전장 보내기</button>
+      </div>
+
       <div class="action-row">
         <button type="button" class="btn-secondary" id="retryBtn">🔄 다시 도전</button>
         <button type="button" class="btn-primary" id="nextBtn">➡️ 다음 문제</button>
@@ -1083,6 +1157,7 @@ body {
       <div class="share-row">
         <button type="button" class="btn-share" id="shareBtn">결과 공유하기</button>
         <button type="button" class="btn-share btn-share-link" id="shareLinkBtn">문제 링크 공유</button>
+        <button type="button" class="btn-share btn-share-link" id="challengeQuickBtn">📨 도전장 보내기</button>
       </div>
       <div class="next-routes" id="nextRoutes" hidden>
         <h3>다음 동선</h3>
@@ -1510,8 +1585,12 @@ function renderNextRoutes(p) {
     return;
   }
   const routes = nextRouteTargets(p);
+  const nextUnsolved = nextUnsolvedFrom(p);
   const buttons = [];
-  if (routes.sameNext) buttons.push(routeButton('➡️ 같은 종목 다음 한 수', routes.sameNext));
+  if (routes.sameNext) {
+    const sameIsNext = nextUnsolved && routes.sameNext.id === nextUnsolved.id;
+    if (!sameIsNext) buttons.push(routeButton('➡️ 같은 종목 다음 한 수', routes.sameNext));
+  }
   if (routes.other) buttons.push(routeButton('🧭 다른 종목 입문 한 수', routes.other));
   grid.replaceChildren(...buttons);
   wrap.hidden = !buttons.length;
@@ -2983,13 +3062,20 @@ function wrongNoteFor(p, mv) {
 function renderFeedback(p, isCorrect, note) {
   const reveal = isCorrect || wrongTries >= 2;
   setTacticVisible(true, p);
+  const wrap = document.getElementById('boardWrap');
+  if (wrap) wrap.classList.toggle('is-solved', !!isCorrect);
   if (isCorrect) {
     renderRankCard(p);
   } else {
     const rc = document.getElementById('rankCard');
     if (rc) rc.hidden = true;
   }
+  renderFeedbackMeta(p, isCorrect);
+  renderFeedbackNext(p, isCorrect);
   renderNextRoutes(isCorrect ? p : null);
+  setBoardCaption(isCorrect ? 'solved' : 'wrong');
+  const hintBtn = document.getElementById('hintBtn');
+  if (hintBtn) hintBtn.hidden = !!isCorrect;
   if (isCorrect) {
     hubReview?.complete(p);
     skillFollowup?.show(p);
@@ -2997,7 +3083,7 @@ function renderFeedback(p, isCorrect, note) {
     if (sb) sb.hidden = false;
     setFeedbackBox({
       ok: true,
-      status: '✅ 정답입니다! 완벽한 한 수예요.',
+      status: wrongTries === 0 ? '✅ 정답입니다! 첫 시도에 찾았어요.' : '✅ 정답입니다! ' + (wrongTries + 1) + '번째 시도에 찾았어요.',
       note: '',
       text: p.explanation,
       answer: '정답: ' + p.answerText,
@@ -3018,6 +3104,115 @@ function renderFeedback(p, isCorrect, note) {
     actions: true,
     retry: true
   });
+}
+
+/* ---------- 정답 순간 기록 · 다음 미해결 문제 (2026-12-09 새벽 2차) ---------- */
+const STORE_STATS = 'gochess.stats.v1';
+
+function loadStats() {
+  const v = safeGet(STORE_STATS, null);
+  if (!v || typeof v !== 'object') return { solves: 0, firstTry: 0, hints: 0 };
+  return {
+    solves: Number(v.solves) || 0,
+    firstTry: Number(v.firstTry) || 0,
+    hints: Number(v.hints) || 0
+  };
+}
+
+function bumpStats(p, firstTry, hinted) {
+  const s = loadStats();
+  s.solves += 1;
+  if (firstTry) s.firstTry += 1;
+  if (hinted) s.hints += 1;
+  safeSet(STORE_STATS, s);
+  return s;
+}
+
+function unsolvedTargets() {
+  const solved = new Set(solvedIds());
+  return miniPuzzles.filter(function (x) { return !solved.has(x.id); });
+}
+
+function nextUnsolvedFrom(p) {
+  const remaining = unsolvedTargets();
+  if (!remaining.length) return null;
+  const solved = new Set(solvedIds());
+  const pool = (list && list.length) ? list : miniPuzzles;
+  const from = p ? pool.indexOf(p) : -1;
+  for (let k = 1; k <= pool.length; k++) {
+    const cand = pool[(from + k + pool.length) % pool.length];
+    if (cand && !solved.has(cand.id)) return cand;
+  }
+  return remaining[0];
+}
+
+function renderFeedbackMeta(p, isCorrect) {
+  const el = document.getElementById('feedbackMeta');
+  if (!el) return;
+  el.replaceChildren();
+  if (!isCorrect) { el.hidden = true; return; }
+  const firstTry = wrongTries === 0 && !hintShown;
+  const already = solvedIds().indexOf(p.id) !== -1;
+  let stats = loadStats();
+  if (!already) stats = bumpStats(p, firstTry, hintShown);
+  const pills = [];
+  if (firstTry) pills.push({ cls: 'first-try', text: '🎯 첫 시도 정답' });
+  else pills.push({ cls: 'retry-try', text: '🎯 ' + (wrongTries + 1) + '번째 시도에 정답' });
+  if (hintShown) pills.push({ cls: 'hinted', text: '💡 힌트 사용' });
+  if (stats.solves >= 3) pills.push({ cls: 'streak', text: '첫 시도 정답 ' + stats.firstTry + ' / ' + stats.solves });
+  if (miniPuzzles.indexOf(p) === dailyIdx) pills.push({ cls: 'tactic', text: '🔥 오늘의 한 수' });
+  pills.forEach(function (d) {
+    const span = document.createElement('span');
+    span.className = 'fb-pill ' + d.cls;
+    span.textContent = d.text;
+    el.appendChild(span);
+  });
+  el.hidden = !pills.length;
+}
+
+function renderFeedbackNext(p, isCorrect) {
+  const wrap = document.getElementById('feedbackNext');
+  const main = document.getElementById('fbNextUnsolved');
+  const sub = document.getElementById('fbRetryThis');
+  if (!wrap || !main) return;
+  if (!isCorrect) { wrap.hidden = true; return; }
+  const target = nextUnsolvedFrom(p);
+  const left = Math.max(0, unsolvedTargets().length - (solvedIds().indexOf(p.id) === -1 ? 1 : 0));
+  main.replaceChildren();
+  main.disabled = !target;
+  if (!target) {
+    main.textContent = '🎉 ' + miniPuzzles.length + '문제를 모두 해결했습니다';
+  } else {
+    main.appendChild(document.createTextNode('➡️ 다음 미해결 문제 '));
+    const count = document.createElement('span');
+    count.className = 'fb-next-count';
+    count.textContent = typeName(target) + ' ' + typeNo(target) + '번 · 남은 ' + left + '개';
+    main.appendChild(count);
+  }
+  if (sub) sub.hidden = !target;
+  wrap.hidden = false;
+}
+
+function goNextUnsolved() {
+  const target = nextUnsolvedFrom(current());
+  if (!target) { showToast('모든 문제를 해결했습니다. 다른 종목에도 도전해 보세요.'); return; }
+  if (hubReview?.active) hubReview.leave(true, true);
+  if (list.indexOf(target) >= 0) selectIndex(list.indexOf(target));
+  else selectRelatedPuzzle(target);
+  const card = document.getElementById('puzzleCard');
+  if (card && card.scrollIntoView) {
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ }
+  }
+}
+
+function setBoardCaption(mode) {
+  const el = document.getElementById('boardCaption');
+  if (!el) return;
+  el.textContent = mode === 'solved'
+    ? '정답 수가 보드에 표시되어 있습니다. 아래에서 다음 문제로 이어가세요.'
+    : mode === 'wrong'
+      ? '내가 둔 자리를 보드에 표시했습니다. 다시 두거나 힌트를 먼저 보세요.'
+      : '보드의 자리를 탭하거나 클릭해 한 수를 두세요.';
 }
 
 function showIllegalFeedback(note) {
@@ -3058,12 +3253,20 @@ function renderPuzzle() {
   setTacticVisible(false, p);
   const rankCardEl = document.getElementById('rankCard');
   if (rankCardEl) rankCardEl.hidden = true;
+  const metaEl = document.getElementById('feedbackMeta');
+  if (metaEl) { metaEl.hidden = true; metaEl.replaceChildren(); }
+  const nextEl = document.getElementById('feedbackNext');
+  if (nextEl) nextEl.hidden = true;
+  const wrapEl = document.getElementById('boardWrap');
+  if (wrapEl) wrapEl.classList.remove('is-solved');
+  setBoardCaption('idle');
   hubReview?.resetNotes();
   skillFollowup?.reset();
   if (hintBox) {
     renderHint(p);
   }
   if (hintBtn) {
+    hintBtn.hidden = false;
     hintBtn.textContent = hintShown ? '🙈 힌트 숨기기' : '💡 힌트 보기';
     hintBtn.setAttribute('aria-expanded', hintShown ? 'true' : 'false');
   }
@@ -3511,6 +3714,12 @@ function init() {
   if (fbRetryBtn) fbRetryBtn.addEventListener('click', retryPuzzle);
   const fbHintBtn = document.getElementById('fbHintBtn');
   if (fbHintBtn) fbHintBtn.addEventListener('click', function () { if (!hintShown) toggleHint(); });
+  const fbNextUnsolved = document.getElementById('fbNextUnsolved');
+  if (fbNextUnsolved) fbNextUnsolved.addEventListener('click', goNextUnsolved);
+  const fbRetryThis = document.getElementById('fbRetryThis');
+  if (fbRetryThis) fbRetryThis.addEventListener('click', retryPuzzle);
+  const challengeQuickBtn = document.getElementById('challengeQuickBtn');
+  if (challengeQuickBtn) challengeQuickBtn.addEventListener('click', shareChallenge);
   const soundBtn = document.getElementById('soundToggleBtn');
   if (soundBtn) {
     soundBtn.addEventListener('click', function () {
