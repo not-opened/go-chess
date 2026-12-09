@@ -1088,6 +1088,8 @@ body {
 .ps-week-label { flex: 0 0 auto; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
 .ps-week-label b { color: #86efac; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
 .ps-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; max-width: 232px; }
+.ps-week-hint { display: none; margin-left: auto; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+@media (min-width: 700px) { .ps-week-hint { display: inline; } }
 .ps-week-cell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-height: 20px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(148, 163, 184, 0.10); color: #94a3b8; font-size: 0.58rem; font-weight: 800; line-height: 1; user-select: none; }
 .ps-week-cell.lv1 { border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.24); color: #dcfce7; }
 .ps-week-cell.lv2 { border-color: rgba(74, 222, 128, 0.7); background: rgba(74, 222, 128, 0.44); color: #f0fdf4; }
@@ -1180,6 +1182,7 @@ body {
       <div class="ps-week" id="psWeekRow">
         <span class="ps-week-label">최근 7일 <b id="psWeekDays">0일</b> 풀이</span>
         <div class="ps-week-grid" id="psWeekGrid" role="img" aria-label="최근 7일 풀이 기록"></div>
+        <span class="ps-week-hint">칸이 진할수록 그날 더 많이 풀었어요</span>
       </div>
       <button type="button" class="ps-resume" id="psResume">➡️ 이어 풀기 <span class="ps-resume-meta" id="psResumeMeta">바둑 1번 · 남은 57개</span></button>
     </section>
