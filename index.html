@@ -1083,6 +1083,17 @@ body {
 .progress-strip .progress-line { margin: 0; text-align: left; }
 .progress-strip .progress-breakdown { font-size: 0.72rem; }
 .progress-strip .streak-row { margin-top: 9px; }
+/* 2026-12-10 새벽 5차: 최근 7일 풀이 잔디 */
+.ps-week { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
+.ps-week-label { flex: 0 0 auto; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+.ps-week-label b { color: #86efac; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.ps-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; flex: 1 1 auto; max-width: 232px; }
+.ps-week-cell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-height: 20px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(148, 163, 184, 0.10); color: #94a3b8; font-size: 0.58rem; font-weight: 800; line-height: 1; user-select: none; }
+.ps-week-cell.lv1 { border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.24); color: #dcfce7; }
+.ps-week-cell.lv2 { border-color: rgba(74, 222, 128, 0.7); background: rgba(74, 222, 128, 0.44); color: #f0fdf4; }
+.ps-week-cell.lv3 { border-color: rgba(134, 239, 172, 0.9); background: rgba(74, 222, 128, 0.68); color: #052e16; }
+.ps-week-cell.is-today { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5); }
+.ps-week-cell.is-today:not(.lv1):not(.lv2):not(.lv3) { border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; }
 .ps-resume { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 46px; margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); color: #bae6fd; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-align: left; }
 .ps-resume:hover, .ps-resume:focus-visible { background: rgba(56, 189, 248, 0.2); }
 .ps-resume:active { transform: scale(0.995); }
@@ -1091,6 +1102,9 @@ body {
 @media (max-width: 430px) {
   .progress-strip { padding: 11px 12px 12px; }
   .ps-count { font-size: 0.76rem; }
+  .ps-week { gap: 8px; }
+  .ps-week-grid { gap: 3px; max-width: none; }
+  .ps-week-cell { font-size: 0.54rem; min-height: 18px; }
   .ps-resume { flex-wrap: wrap; font-size: 0.82rem; }
   .ps-resume-meta { text-align: left; }
 }
@@ -1162,6 +1176,10 @@ body {
         <span class="streak-badge" id="streakBadge">🌱 입문자</span>
         <span class="streak-stat" id="streakStat">연속 0일 · 오늘의 한 수 0개 해결</span>
         <button type="button" class="streak-share" id="streakShareBtn" hidden>📤 오늘 기록 공유</button>
+      </div>
+      <div class="ps-week" id="psWeekRow">
+        <span class="ps-week-label">최근 7일 <b id="psWeekDays">0일</b> 풀이</span>
+        <div class="ps-week-grid" id="psWeekGrid" role="img" aria-label="최근 7일 풀이 기록"></div>
       </div>
       <button type="button" class="ps-resume" id="psResume">➡️ 이어 풀기 <span class="ps-resume-meta" id="psResumeMeta">바둑 1번 · 남은 57개</span></button>
     </section>
@@ -1408,6 +1426,7 @@ const STORE_DAILY = 'gochess.daily.v2';
 const STORE_STREAK = 'gochess.streak.v1';
 const STORE_LAST = 'gochess.last.v1';
 const STORE_TODAY = 'gochess.today.v1';   /* 오늘 푼 문제 기록(상단 배지용) */
+const STORE_DAYS = 'gochess.days.v1';     /* 날짜별 푼 문제 수(최근 7일 잔디용) */
 
 let typeFilter = 'all';
 let diffFilter = 'all';
@@ -1455,6 +1474,66 @@ function markTodaySolved(id) {
   if (ids.indexOf(id) !== -1) return;
   ids.push(id);
   safeSet(STORE_TODAY, { date: kstDateKey().key, ids: ids.slice(-60) });
+  noteSolveDay(kstDateKey().key, ids.length);
+}
+
+/* ---------- 최근 7일 풀이 잔디 (2026-12-10 새벽 5차) ---------- */
+function loadSolveDays() {
+  const v = safeGet(STORE_DAYS, null);
+  return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+}
+function noteSolveDay(key, count) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+  const map = loadSolveDays();
+  const prev = Number(map[key]) || 0;
+  const next = Math.max(prev, Number(count) || 1);
+  if (next <= prev) return;
+  map[key] = next;
+  const keys = Object.keys(map).sort().slice(-120);
+  const trimmed = {};
+  keys.forEach(function (k) { trimmed[k] = map[k]; });
+  safeSet(STORE_DAYS, trimmed);
+}
+/* 이전 버전의 '오늘의 한 수'·'오늘 푼 문제' 기록을 옮겨 7일 잔디를 채운다. */
+function seedSolveDays() {
+  const map = loadSolveDays();
+  let changed = false;
+  const daily = safeGet(STORE_DAILY, {});
+  if (daily && typeof daily === 'object' && !Array.isArray(daily)) {
+    Object.keys(daily).forEach(function (k) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && !(Number(map[k]) > 0)) { map[k] = 1; changed = true; }
+    });
+  }
+  const today = safeGet(STORE_TODAY, null);
+  if (today && typeof today === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(today.date)) && Array.isArray(today.ids)) {
+    const n = Math.max(1, today.ids.length);
+    if (!(Number(map[today.date]) >= n)) { map[today.date] = n; changed = true; }
+  }
+  if (changed) safeSet(STORE_DAYS, map);
+  return map;
+}
+function renderWeekStrip() {
+  const grid = document.getElementById('psWeekGrid');
+  if (!grid) return;
+  const map = seedSolveDays();
+  const info = kstDateKey();
+  const names = ['일', '월', '화', '수', '목', '금', '토'];
+  let filled = 0;
+  const cells = [];
+  for (let back = 6; back >= 0; back--) {
+    const d = new Date((info.dayNumber - back) * 86400000);
+    const key = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+    const n = Number(map[key]) || 0;
+    if (n > 0) filled += 1;
+    const lv = n >= 3 ? ' lv3' : (n === 2 ? ' lv2' : (n === 1 ? ' lv1' : ''));
+    const isToday = back === 0;
+    const label = (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + names[d.getUTCDay()] + (n ? ' · ' + n + '문제 풀이' : ' · 풀이 없음');
+    cells.push('<span class="ps-week-cell' + lv + (isToday ? ' is-today' : '') + '" title="' + label + '" aria-hidden="true">' + names[d.getUTCDay()] + '</span>');
+  }
+  grid.innerHTML = cells.join('');
+  const countEl = document.getElementById('psWeekDays');
+  if (countEl) countEl.textContent = filled + '일';
+  grid.setAttribute('aria-label', '최근 7일 중 ' + filled + '일 문제를 풀었습니다');
 }
 function renderTodayBadge() {
   const badge = document.getElementById('psTodayBadge');
@@ -1494,6 +1573,7 @@ function renderProgress() {
   }
   renderRankBoard();
   renderResume();
+  renderWeekStrip();
 }
 
 /* ---------- 상단 진행 영역의 '이어 풀기' (2026-12-10 새벽 1차) ---------- */
@@ -1801,6 +1881,7 @@ function markDailyDone(p) {
   const first = !map[info.key];
   map[info.key] = p.id;
   safeSet(STORE_DAILY, map);
+  noteSolveDay(info.key, 1);
   if (first) bumpStreak(info);
   renderDaily();
 }
