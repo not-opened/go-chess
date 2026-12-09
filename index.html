@@ -1884,7 +1884,7 @@ function renderStreak(info) {
     : (next ? ' · 다음 ' + next.icon + ' ' + next.name + '까지 ' + (next.min - days) + '일' : ' · 최고 칭호 달성!');
   const doneToday = !!(doneMap && typeof doneMap === 'object' && doneMap[info.key]);
   const tomorrowText = doneToday ? ' · 내일 0시 새 한 수' : '';
-  stat.innerHTML = '연속 <b>' + days + '일</b> · 오늘의 한 수 <b>' + solvedDays + '개</b> 해결' + nextText + tomorrowText;
+  stat.innerHTML = '연속 <b>' + days + '일</b> · 오늘의 한 수 누적 <b>' + solvedDays + '일</b>' + nextText + tomorrowText;
   const shareBtn = document.getElementById('streakShareBtn');
   if (shareBtn) shareBtn.hidden = !doneToday;
   renderRankBoard();
