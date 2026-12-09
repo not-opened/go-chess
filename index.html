@@ -457,10 +457,14 @@ body {
 }
 .hint-box[hidden] { display: none; }
 .hint-lead { margin: 0 0 8px; font-weight: 800; }
+.hint-label { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; border: 1px solid rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.16); color: #fde68a; font-size: 0.66rem; font-weight: 850; letter-spacing: 0.02em; vertical-align: 1px; }
+.hint-first { margin: 0 0 8px; padding: 7px 9px; border-radius: 8px; background: rgba(15, 23, 42, 0.45); border-left: 3px solid rgba(251, 191, 36, 0.55); font-size: 0.74rem; line-height: 1.5; color: #fde68a; }
+.hint-first b { color: #fef3c7; }
 .hint-watch { margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; color: #fde68a; }
-.hint-steps { margin: 5px 0 0; padding-left: 1.15em; }
-.hint-steps li { margin: 3px 0; font-size: 0.79rem; line-height: 1.5; color: #fef3c7; }
-.hint-steps li::marker { color: #fbbf24; font-weight: 800; }
+.hint-steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: hintstep; }
+.hint-steps li { position: relative; margin: 4px 0; padding-left: 25px; font-size: 0.79rem; line-height: 1.5; color: #fef3c7; counter-increment: hintstep; }
+.feedback-text .exp-lead, #feedbackText .exp-lead { color: #f8fafc; font-weight: 850; }
+.hint-steps li::before { content: counter(hintstep); position: absolute; left: 0; top: 0.05em; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(251, 191, 36, 0.2); border: 1px solid rgba(251, 191, 36, 0.55); color: #fbbf24; font-size: 0.66rem; font-weight: 850; }
 
 /* 정답 뒤 다음 놀이 동선 */
 .next-routes { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
@@ -1062,6 +1066,30 @@ body {
   .next-routes .route-grid { grid-template-columns: 1fr; }
 }
 </style>
+
+<style id="progress-strip-1210">
+/* 2026-12-10 새벽 1차: 연속·진행 요약을 접힌 패널에서 상단 고정 영역으로 끌어올림 */
+.progress-strip { margin: 0 0 12px; padding: 12px 14px 13px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(160deg, rgba(56, 189, 248, 0.10), rgba(15, 23, 42, 0.42)); }
+.ps-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; }
+.ps-title { margin: 0; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 800; }
+.ps-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+.ps-count b { color: #f8fafc; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.progress-strip .progress-bar { margin: 7px 0 4px; max-width: none; }
+.progress-strip .progress-line { margin: 0; text-align: left; }
+.progress-strip .progress-breakdown { font-size: 0.72rem; }
+.progress-strip .streak-row { margin-top: 9px; }
+.ps-resume { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 46px; margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); color: #bae6fd; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-align: left; }
+.ps-resume:hover, .ps-resume:focus-visible { background: rgba(56, 189, 248, 0.2); }
+.ps-resume:active { transform: scale(0.995); }
+.ps-resume[disabled] { opacity: 0.62; cursor: default; transform: none; }
+.ps-resume-meta { flex: 0 1 auto; min-width: 0; font-size: 0.73rem; font-weight: 700; color: #7dd3fc; text-align: right; }
+@media (max-width: 430px) {
+  .progress-strip { padding: 11px 12px 12px; }
+  .ps-count { font-size: 0.76rem; }
+  .ps-resume { flex-wrap: wrap; font-size: 0.82rem; }
+  .ps-resume-meta { text-align: left; }
+}
+</style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 </head>
@@ -1114,6 +1142,22 @@ body {
       </div>
       <ul class="rank-board-list" id="rankBoardList"></ul>
       <div class="rank-badges" id="rankBadges" aria-label="업적 배지"></div>
+    </section>
+
+    <section class="progress-strip" id="progressStrip" aria-labelledby="progressStripTitle">
+      <div class="ps-head">
+        <h2 class="ps-title" id="progressStripTitle">내 진행</h2>
+        <span class="ps-count"><b id="solvedCount">0</b> / <span id="totalCount">57</span> 해결</span>
+      </div>
+      <div class="progress-bar" id="progressBar" role="progressbar" aria-label="전체 문항 풀이 진행률" aria-valuemin="0" aria-valuemax="57" aria-valuenow="0"><i id="progressFill"></i></div>
+      <p class="progress-line progress-breakdown" id="solvedBreakdown"></p>
+      <div class="streak-row" id="streakRow" aria-live="polite">
+        <img class="streak-badge-art" id="streakBadgeArt" src="./assets/web_quiz_badge_streak_glass_128x128.png" alt="" width="26" height="26" loading="lazy" decoding="async">
+        <span class="streak-badge" id="streakBadge">🌱 입문자</span>
+        <span class="streak-stat" id="streakStat">연속 0일 · 오늘의 한 수 0개 해결</span>
+        <button type="button" class="streak-share" id="streakShareBtn" hidden>📤 오늘 기록 공유</button>
+      </div>
+      <button type="button" class="ps-resume" id="psResume">➡️ 이어 풀기 <span class="ps-resume-meta" id="psResumeMeta">바둑 1번 · 남은 57개</span></button>
     </section>
 
     <details class="hub-disclosure" id="hubPractice">
@@ -1262,10 +1306,6 @@ body {
       <button type="button" class="filter-chip" data-diff="고급">고급</button>
     </nav>
 
-    <p class="progress-line">푼 문제 <b id="solvedCount">0</b> / <span id="totalCount">57</span></p>
-    <div class="progress-bar" id="progressBar" role="progressbar" aria-label="전체 문항 풀이 진행률" aria-valuemin="0" aria-valuemax="57" aria-valuenow="0"><i id="progressFill"></i></div>
-    <p class="progress-line progress-breakdown" id="solvedBreakdown"></p>
-
     <section class="hub-mistakes" aria-label="오답 다시 풀기" id="hubMistakes" hidden>
       <button type="button" class="btn-secondary" id="hubWrongStart">오답 다시 풀기</button>
       <button type="button" class="btn-secondary" id="hubWrongExit" hidden>일반 문제로 돌아가기</button>
@@ -1273,12 +1313,6 @@ body {
     </section>
 
     <div class="puzzle-tabs" id="puzzleTabs" role="tablist" aria-label="문제 선택"></div>
-      <div class="streak-row" id="streakRow" aria-live="polite">
-        <img class="streak-badge-art" id="streakBadgeArt" src="./assets/web_quiz_badge_streak_glass_128x128.png" alt="" width="26" height="26" loading="lazy" decoding="async">
-        <span class="streak-badge" id="streakBadge">🌱 입문자</span>
-        <span class="streak-stat" id="streakStat">연속 0일 · 오늘의 한 수 0개 해결</span>
-        <button type="button" class="streak-share" id="streakShareBtn" hidden>📤 오늘 기록 공유</button>
-      </div>
       <a class="hub-back-to-board" href="#puzzleCard">선택한 문제 풀기 ↑</a>
     </details>
 
@@ -1429,6 +1463,30 @@ function renderProgress() {
     bar.setAttribute('aria-valuenow', String(Math.min(ids.length, miniPuzzles.length)));
   }
   renderRankBoard();
+  renderResume();
+}
+
+/* ---------- 상단 진행 영역의 '이어 풀기' (2026-12-10 새벽 1차) ---------- */
+function resumeTarget() {
+  const from = current();
+  return nextUnsolvedFrom(from) || unsolvedTargets()[0] || null;
+}
+
+function renderResume() {
+  const btn = document.getElementById('psResume');
+  const meta = document.getElementById('psResumeMeta');
+  if (!btn || !meta) return;
+  const target = resumeTarget();
+  const left = unsolvedTargets().length;
+  if (!target) {
+    btn.disabled = true;
+    meta.textContent = '모든 ' + miniPuzzles.length + '문제 해결 완료';
+    btn.firstChild.textContent = '🎉 전체 완주 ';
+    return;
+  }
+  btn.disabled = false;
+  btn.firstChild.textContent = '➡️ 이어 풀기 ';
+  meta.textContent = typeName(target) + ' ' + typeNo(target) + '번 · 남은 ' + left + '개';
 }
 
 /* ---------- 종목별 랭크 보드 (2026-12-08) ---------- */
@@ -1586,6 +1644,13 @@ const SPORT_WATCH = {
   ]
 };
 
+/* 종목별로 첫 수를 읽는 순서 — 힌트 맨 위에 한 줄로 붙인다 */
+const SPORT_FIRST = {
+  go: '첫 수는 <b>상대 돌의 활로</b>에서 시작합니다. 활로가 1개면 단수, 두 곳을 동시에 노리면 양단수입니다.',
+  chess: '첫 수는 <b>킹의 도피로</b>에서 시작합니다. 체크 → 도피로 차단 → 메이트 순서로 봅니다.',
+  janggi: '첫 수는 <b>궁성의 도피로</b>에서 시작합니다. 막는 수와 잡는 수를 나눠 보면 남는 수가 좁혀집니다.'
+};
+
 function renderHint(p) {
   const box = document.getElementById('hintBox');
   if (!box) return;
@@ -1596,10 +1661,17 @@ function renderHint(p) {
   }
   const lead = document.createElement('p');
   lead.className = 'hint-lead';
-  lead.textContent = '힌트: ' + p.hint;
+  const label = document.createElement('span');
+  label.className = 'hint-label';
+  label.textContent = '힌트';
+  lead.appendChild(label);
+  lead.appendChild(document.createTextNode(p.hint));
+  const first = document.createElement('p');
+  first.className = 'hint-first';
+  first.innerHTML = SPORT_FIRST[p.type] || '';
   const kicker = document.createElement('p');
   kicker.className = 'hint-watch';
-  kicker.textContent = typeName(p) + '에서 먼저 볼 것';
+  kicker.textContent = typeName(p) + '에서 먼저 볼 것 3단계';
   const ol = document.createElement('ol');
   ol.className = 'hint-steps';
   (SPORT_WATCH[p.type] || []).forEach(function (step) {
@@ -1607,7 +1679,7 @@ function renderHint(p) {
     li.textContent = step;
     ol.appendChild(li);
   });
-  box.replaceChildren(lead, kicker, ol);
+  box.replaceChildren(lead, first, kicker, ol);
   box.hidden = false;
 }
 
@@ -3085,6 +3157,21 @@ function answerHtml(p, rawText) {
   return '<span class="ans-kicker">정답 수</span>' + body;
 }
 
+/* 해설의 첫 문장(정답 요지)을 굵게 떼어 읽기 쉽게 만든다 (2026-12-10 새벽 1차) */
+function renderExplanation(el, raw) {
+  if (!el) return;
+  const text = String(raw || '').trim();
+  el.replaceChildren();
+  if (!text) return;
+  const m = text.match(/^(.{6,90}?[.!?])\s+(.+)$/);
+  if (!m) { el.textContent = text; return; }
+  const lead = document.createElement('strong');
+  lead.className = 'exp-lead';
+  lead.textContent = m[1];
+  el.appendChild(lead);
+  el.appendChild(document.createTextNode(' ' + m[2]));
+}
+
 function setFeedbackBox(opt) {
   const box = document.getElementById('feedbackBox');
   if (!box) return;
@@ -3100,7 +3187,7 @@ function setFeedbackBox(opt) {
     why.textContent = opt.note || '';
   }
   const text = document.getElementById('feedbackText');
-  if (text) text.textContent = opt.text || '';
+  if (text) renderExplanation(text, opt.text || '');
   const ans = document.getElementById('feedbackAnswer');
   if (ans) {
     ans.innerHTML = opt.answer ? answerHtml(current(), opt.answer) : '';
@@ -3455,6 +3542,7 @@ function renderPuzzle() {
 
   renderTabs();
   renderBoardOnly();
+  renderResume();
   syncHash(p);
 }
 
@@ -3872,6 +3960,8 @@ function init() {
   if (solutionBtn) solutionBtn.addEventListener('click', showSolution);
   const streakShareBtn = document.getElementById('streakShareBtn');
   if (streakShareBtn) streakShareBtn.addEventListener('click', shareDailyResult);
+  const psResume = document.getElementById('psResume');
+  if (psResume) psResume.addEventListener('click', goNextUnsolved);
   const rankChallenge = document.getElementById('rankChallenge');
   if (rankChallenge) rankChallenge.addEventListener('click', shareChallenge);
   const rankBoardList = document.getElementById('rankBoardList');
