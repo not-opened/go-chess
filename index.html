@@ -1114,6 +1114,15 @@ body {
 .ps-week-cell.lv3 { border-color: rgba(134, 239, 172, 0.9); background: rgba(74, 222, 128, 0.68); color: #052e16; }
 .ps-week-cell.is-today { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5); }
 .ps-week-cell.is-today:not(.lv1):not(.lv2):not(.lv3) { border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; }
+/* 2026-12-11 새벽 7차: 잔디 칸을 눌러 그날 기록을 보는 터치 UI (title 툴팁은 모바일에서 안 열림) */
+button.ps-week-cell { appearance: none; -webkit-appearance: none; padding: 0; font-family: inherit; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, transform .1s ease; }
+button.ps-week-cell:hover { border-color: rgba(148, 163, 184, 0.7); }
+button.ps-week-cell:active { transform: scale(0.94); }
+button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 1px; }
+.ps-week-cell.is-picked { outline: 2px solid rgba(250, 204, 21, 0.95); outline-offset: 1px; }
+.ps-week-detail { margin: 6px 0 0; font-size: 0.72rem; line-height: 1.45; color: var(--text-muted); font-weight: 700; }
+.ps-week-detail b { color: #f8fafc; font-variant-numeric: tabular-nums; }
+.ps-week-detail .ps-week-empty { color: #7dd3fc; font-weight: 700; }
 .ps-resume { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 46px; margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.12); color: #bae6fd; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-align: left; }
 .ps-resume:hover, .ps-resume:focus-visible { background: rgba(56, 189, 248, 0.2); }
 .ps-resume:active { transform: scale(0.995); }
@@ -1122,9 +1131,10 @@ body {
 @media (max-width: 430px) {
   .progress-strip { padding: 11px 12px 12px; }
   .ps-count { font-size: 0.76rem; }
-  .ps-week { gap: 8px; }
-  .ps-week-grid { gap: 3px; max-width: none; }
+  .ps-week { gap: 8px; flex-wrap: wrap; }
+  .ps-week-grid { gap: 3px; max-width: none; flex: 1 0 100%; }
   .ps-week-cell { font-size: 0.54rem; min-height: 18px; }
+  .ps-week-detail { font-size: 0.7rem; }
   .ps-resume { flex-wrap: wrap; font-size: 0.82rem; }
   .ps-resume-meta { text-align: left; }
 }
@@ -1199,9 +1209,10 @@ body {
       </div>
       <div class="ps-week" id="psWeekRow">
         <span class="ps-week-label">최근 7일 <b id="psWeekDays">0일</b> 풀이</span>
-        <div class="ps-week-grid" id="psWeekGrid" role="img" aria-label="최근 7일 풀이 기록"></div>
+        <div class="ps-week-grid" id="psWeekGrid" role="group" aria-label="최근 7일 풀이 기록. 날짜를 누르면 그날 기록을 볼 수 있어요"></div>
         <span class="ps-week-hint">칸이 진할수록 그날 더 많이 풀었어요</span>
       </div>
+      <p class="ps-week-detail" id="psWeekDetail" role="status" aria-live="polite">오늘 · 아직 풀이 없음</p>
       <button type="button" class="ps-resume" id="psResume">➡️ 이어 풀기 <span class="ps-resume-meta" id="psResumeMeta">바둑 1번 · 남은 57개</span></button>
     </section>
 
@@ -1541,6 +1552,8 @@ function seedSolveDays() {
   if (changed) safeSet(STORE_DAYS, map);
   return map;
 }
+/* 2026-12-11 새벽 7차: 눌러서 고른 날짜(잔디 칸) — 다시 그려도 선택이 유지된다. */
+let weekPicked = '';
 function renderWeekStrip() {
   const grid = document.getElementById('psWeekGrid');
   if (!grid) return;
@@ -1548,21 +1561,49 @@ function renderWeekStrip() {
   const info = kstDateKey();
   const names = ['일', '월', '화', '수', '목', '금', '토'];
   let filled = 0;
-  const cells = [];
+  const days = [];
   for (let back = 6; back >= 0; back--) {
     const d = new Date((info.dayNumber - back) * 86400000);
     const key = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
     const n = Number(map[key]) || 0;
     if (n > 0) filled += 1;
-    const lv = n >= 3 ? ' lv3' : (n === 2 ? ' lv2' : (n === 1 ? ' lv1' : ''));
-    const isToday = back === 0;
-    const label = (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 ' + names[d.getUTCDay()] + (n ? ' · ' + n + '문제 풀이' : ' · 풀이 없음');
-    cells.push('<span class="ps-week-cell' + lv + (isToday ? ' is-today' : '') + '" title="' + label + '" aria-hidden="true">' + names[d.getUTCDay()] + '</span>');
+    days.push({ key: key, n: n, back: back, name: names[d.getUTCDay()], month: d.getUTCMonth() + 1, date: d.getUTCDate() });
   }
-  grid.innerHTML = cells.join('');
+  const today = days[days.length - 1];
+  /* 다른 날을 골라 뒀으면 그대로, 아니면 오늘 기록을 보여 준다. */
+  if (!days.some(function (day) { return day.key === weekPicked; })) weekPicked = today.key;
+  grid.replaceChildren.apply(grid, days.map(function (day) {
+    const lv = day.n >= 3 ? ' lv3' : (day.n === 2 ? ' lv2' : (day.n === 1 ? ' lv1' : ''));
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'ps-week-cell' + lv + (day.back === 0 ? ' is-today' : '') + (day.key === weekPicked ? ' is-picked' : '');
+    cell.textContent = day.name;
+    cell.title = day.month + '월 ' + day.date + '일 ' + day.name + (day.n ? ' · ' + day.n + '문제 풀이' : ' · 풀이 없음');
+    cell.setAttribute('aria-pressed', day.key === weekPicked ? 'true' : 'false');
+    cell.setAttribute('aria-label', (day.back === 0 ? '오늘 ' : day.back + '일 전 ') + '(' + day.name + ') · ' + (day.n ? day.n + '문제 풀이' : '풀이 없음'));
+    cell.addEventListener('click', function () {
+      weekPicked = day.key;
+      renderWeekStrip();
+    });
+    return cell;
+  }));
   const countEl = document.getElementById('psWeekDays');
   if (countEl) countEl.textContent = filled + '일';
-  grid.setAttribute('aria-label', '최근 7일 중 ' + filled + '일 문제를 풀었습니다');
+  grid.setAttribute('aria-label', '최근 7일 중 ' + filled + '일 문제를 풀었습니다. 날짜를 누르면 그날 기록을 볼 수 있어요');
+  const detail = document.getElementById('psWeekDetail');
+  if (detail) {
+    const picked = days.filter(function (day) { return day.key === weekPicked; })[0] || today;
+    const when = picked.back === 0 ? '오늘' : picked.back + '일 전';
+    const label = document.createElement('b');
+    label.textContent = when + '(' + picked.name + ') · ';
+    detail.replaceChildren(label, document.createTextNode(picked.n ? picked.n + '문제 풀이' : '아직 풀이 없음'));
+    if (!picked.n && picked.back === 0) {
+      const tip = document.createElement('span');
+      tip.className = 'ps-week-empty';
+      tip.textContent = ' — 한 수만 풀어도 칸이 채워져요.';
+      detail.append(tip);
+    }
+  }
 }
 function renderTodayBadge() {
   const badge = document.getElementById('psTodayBadge');
