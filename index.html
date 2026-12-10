@@ -483,6 +483,24 @@ body {
 .next-routes .route-meta { flex: 0 0 auto; font-size: 0.71rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
 @media (min-width: 520px) { .next-routes .route-grid { grid-template-columns: 1fr 1fr; } }
 
+/* 2026-12-11 새벽 3차: 정답 직후 다른 코너(/quiz/·/fortune/·/today/)로 이어지는 동선 */
+.cross-corner { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border); }
+.cross-corner[hidden] { display: none; }
+.cross-corner h3 { margin: 0 0 7px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.02em; color: var(--text-muted); }
+.cross-corner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cross-corner-grid a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 54px; padding: 7px 5px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface); color: var(--text-main);
+  font-size: 0.76rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none;
+  word-break: keep-all;
+}
+.cross-corner-grid a span:first-child { font-size: 0.95rem; line-height: 1; }
+.cross-corner-grid a span:last-child { min-width: 0; }
+.cross-corner-grid a:hover, .cross-corner-grid a:focus-visible { border-color: var(--accent); }
+@media (max-width: 359px) { .cross-corner-grid { grid-template-columns: 1fr; } }
+
 .feedback-box {
   display: none;
   padding: 12px;
@@ -1309,6 +1327,14 @@ body {
         <h3>다음 동선</h3>
         <div class="route-grid" id="routeGrid"></div>
       </div>
+      <div class="cross-corner" id="crossCorner" hidden>
+        <h3>한 판 더 말고, 다른 두뇌 놀이</h3>
+        <div class="cross-corner-grid">
+          <a href="https://notopened.com/quiz/"><span aria-hidden="true">🧠</span><span>1일 1상식 퀴즈</span></a>
+          <a href="https://notopened.com/fortune/"><span aria-hidden="true">🔮</span><span>오늘의 운세</span></a>
+          <a href="https://notopened.com/today/"><span aria-hidden="true">📰</span><span>오늘의 카드</span></a>
+        </div>
+      </div>
       </div><!-- /play-panel -->
       </div><!-- /play-layout -->
 
@@ -1800,6 +1826,13 @@ function renderHint(p) {
   box.hidden = false;
 }
 
+/* 2026-12-11 새벽 3차: 오늘의 한 수를 아직 안 풀었는지 */
+function dailyDoneToday() {
+  const info = kstDateKey();
+  const map = safeGet(STORE_DAILY, {}) || {};
+  return !!map[info.key];
+}
+
 /* 정답 뒤 다음 놀이 동선 */
 function nextRouteTargets(p) {
   const solved = new Set(solvedIds());
@@ -1818,10 +1851,12 @@ function nextRouteTargets(p) {
     }
   }
   if (!other) other = miniPuzzles.filter(function (x) { return x.type === otherTypes[0]; })[0] || null;
-  return { sameNext: sameNext, other: other };
+  /* 오늘의 한 수를 아직 안 풀었다면 가장 먼저 권한다 — 매일 한 수 습관으로 이어진다. */
+  const daily = (!dailyDoneToday() && miniPuzzles[dailyIdx] && miniPuzzles[dailyIdx].id !== p.id) ? miniPuzzles[dailyIdx] : null;
+  return { sameNext: sameNext, other: other, daily: daily };
 }
 
-function routeButton(label, target) {
+function routeButton(label, target, metaText) {
   const btn = document.createElement('button');
   btn.type = 'button';
   const name = document.createElement('span');
@@ -1829,7 +1864,7 @@ function routeButton(label, target) {
   name.textContent = label;
   const meta = document.createElement('span');
   meta.className = 'route-meta';
-  meta.textContent = typeName(target) + ' ' + typeNo(target) + '번 · ' + target.difficulty;
+  meta.textContent = metaText || (typeName(target) + ' ' + typeNo(target) + '번 · ' + target.difficulty);
   btn.appendChild(name);
   btn.appendChild(meta);
   btn.addEventListener('click', function () {
@@ -1844,14 +1879,18 @@ function renderNextRoutes(p) {
   const wrap = document.getElementById('nextRoutes');
   const grid = document.getElementById('routeGrid');
   if (!wrap || !grid) return;
+  const crossBox = document.getElementById('crossCorner');
   if (!p || (hubReview && hubReview.active)) {
     wrap.hidden = true;
     grid.replaceChildren();
+    if (crossBox) crossBox.hidden = true;
     return;
   }
   const routes = nextRouteTargets(p);
   const nextUnsolved = nextUnsolvedFrom(p);
   const buttons = [];
+  if (crossBox) crossBox.hidden = false;
+  if (routes.daily) buttons.push(routeButton('🔥 오늘의 한 수 아직', routes.daily));
   if (routes.sameNext) {
     const sameIsNext = nextUnsolved && routes.sameNext.id === nextUnsolved.id;
     if (!sameIsNext) buttons.push(routeButton('➡️ 같은 종목 다음 한 수', routes.sameNext));
