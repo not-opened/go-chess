@@ -1646,6 +1646,8 @@ function renderProgress() {
   renderRankBoard();
   renderResume();
   renderWeekStrip();
+  /* 2026-12-12 새벽 8차: 한 수를 풀 때마다 종목 칩의 해결/전체 수도 같이 맞춘다. */
+  refreshFilterCounts();
 }
 
 /* ---------- 상단 진행 영역의 '이어 풀기' (2026-12-10 새벽 1차) ---------- */
@@ -4225,13 +4227,24 @@ function init() {
 
 function refreshFilterCounts() {
   const counts = { all: miniPuzzles.length, go: 0, chess: 0, janggi: 0 };
-  miniPuzzles.forEach(function (p) { counts[p.type] = (counts[p.type] || 0) + 1; });
+  const solvedSet = new Set(solvedIds());
+  const solvedCounts = { all: 0, go: 0, chess: 0, janggi: 0 };
+  miniPuzzles.forEach(function (p) {
+    counts[p.type] = (counts[p.type] || 0) + 1;
+    if (solvedSet.has(p.id)) { solvedCounts[p.type] += 1; solvedCounts.all += 1; }
+  });
   const labels = { all: '전체 ', go: '⚫ 바둑 ', chess: '♟️ 체스 ', janggi: '🏮 장기 ' };
   document.querySelectorAll('#typeFilters .filter-chip').forEach(function (b) {
     const t = b.getAttribute('data-type');
     if (labels[t] === undefined) return;
-    b.textContent = { all: '전체', go: '바둑', chess: '체스', janggi: '장기' }[t];
-    b.setAttribute('aria-label', b.textContent + ' ' + counts[t] + '문제');
+    const name = { all: '전체', go: '바둑', chess: '체스', janggi: '장기' }[t];
+    b.textContent = name;
+    /* 2026-12-12 새벽 8차: 종목 칩에 ‘해결/전체’를 보여 종목을 바꿀 때 어디가 비었는지 바로 보이게 */
+    const num = document.createElement('span');
+    num.className = 'chip-count';
+    num.textContent = solvedCounts[t] + '/' + counts[t];
+    b.appendChild(num);
+    b.setAttribute('aria-label', name + ' ' + counts[t] + '문제 중 ' + solvedCounts[t] + '문제 해결');
   });
   /* 7차: 난이도 칩에도 문제 수를 보여 주어 전환 결과를 바로 알 수 있게 */
   const diffCounts = { all: miniPuzzles.length, '입문': 0, '중급': 0, '고급': 0 };
