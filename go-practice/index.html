@@ -8,10 +8,10 @@
 <link rel="canonical" href="https://notopened.com/go-chess/go-practice/">
 <meta name="theme-color" content="#f2efe6">
 <link rel="stylesheet" href="../janggi-beginner/course.css?v=3">
-<link rel="stylesheet" href="../tactics-course.css">
+<link rel="stylesheet" href="../tactics-course.css?v=2">
 <script defer src="lessons.js"></script>
 <script defer src="../mistake-review.js"></script>
-<script defer src="../tactics-course.js?v=review"></script>
+<script defer src="../tactics-course.js?v=summary"></script>
 <style>
 .go-learn { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
 .go-learn h2 { margin: 0 0 4px; font-size: 1rem; }
@@ -54,7 +54,9 @@
   <p class="eyebrow" id="finish-label"></p>
   <h2 id="finish-title" tabindex="-1"></h2>
   <p>활로를 찾아 공격하고, 위험한 내 돌은 연결하거나 달아나세요.</p>
-  <div class="actions"><button type="button" class="retry" id="again">이 코스 처음부터 다시</button>
+  <p id="finish-summary" class="finish-summary"></p>
+  <div class="actions"><button type="button" class="retry" id="finish-review" hidden>틀린 수 다시 풀기</button>
+  <button type="button" class="retry" id="again">이 코스 처음부터 다시</button>
   <button type="button" class="next" id="continue">다른 코스로 →</button>
   <a class="retry" href="../#go-01">기존 바둑 퍼즐</a></div>
 </section>

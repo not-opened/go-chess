@@ -9,6 +9,8 @@ const abc = ['A','B','C'];
 const glyphs = {K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
 const piecesKo = {K:'킹',Q:'퀸',R:'룩',B:'비숍',N:'나이트',P:'폰'};
 const solved = new Set();
+const missed = new Set();
+const hinted = new Set();
 let index=0, selected=false, done=false, miss=-1, result=false;
 
 const same = (a,b) => a[0]===b[0] && a[1]===b[1];
@@ -176,6 +178,7 @@ function choose(i){
   const p=current();
   if(i!==p.answer){
     miss=i;
+    missed.add(index);
     review.record(index,i);
     feedback('다시 골라 보세요.',p.options[i][2],'wrong');
     renderBoard('option-'+i);
@@ -204,13 +207,44 @@ function finish(){
   text('finish-label',both?'10 / 10수 완료':modes[mode]+' 5 / 5수 완료');
   text('finish-title',both?name+' 공격과 수비, 모두 완료!':modes[mode]+' 5수를 마쳤어요!');
   text('continue',modes[1-mode]+(both?' 다시 보기 →':' 이어서 풀기 →'));
+  renderSummary(mode,both);
   renderSteps();$('finish-title').focus();
+}
+
+// End-of-course feedback: how many answers came on the first try, how often the
+// hint was needed, and which button to press next. Uses only this page's play.
+function renderSummary(mode,both){
+  const box=$('finish-summary');
+  if(box){
+    const range=(both?lessons.map((_,i)=>i):[0,1,2,3,4].map(n=>startOf(mode)+n));
+    const total=range.length;
+    const clean=range.filter(i=>!missed.has(i)).length;
+    const left=total-clean;
+    const hintN=range.filter(i=>hinted.has(i)).length;
+    box.replaceChildren();
+    const chips=document.createElement('span');
+    chips.className='finish-chips';
+    const chip=(label,cls)=>{const s=document.createElement('span');s.className='finish-chip'+(cls?' '+cls:'');s.textContent=label;chips.append(s);};
+    chip('한 번에 맞힌 수 '+clean+' / '+total,left?'':'good');
+    if(hintN)chip('힌트 '+hintN+'번');
+    if(left)chip('다시 본 수 '+left+'수','warn');
+    const line=document.createElement('p');
+    line.className='finish-line';
+    line.textContent= !left&&!hintN ? '힌트 없이 한 번에 다 맞혔어요. 다음 코스나 기존 퍼즐로 넘어가도 좋아요.'
+      : !left ? '한 번에 다 맞혔어요. 힌트 없이 한 번 더 풀면 훨씬 단단해져요.'
+      : left<=2 ? '틀렸던 '+left+'수만 \'오답 다시 풀기\'로 한 번 더 보면 좋아요.'
+      : '힌트를 먼저 보고 다시 풀면 어디를 먼저 볼지 감이 잡혀요. 틀린 선택은 \'오답 다시 풀기\'에 모여 있어요.';
+    box.append(chips,line);
+  }
+  const reviewBtn=$('finish-review');
+  if(reviewBtn)reviewBtn.hidden=!missed.size;
 }
 
 $('hint').addEventListener('click',()=>{
   const show=$('hint-text').hidden;
   $('hint-text').hidden=!show;text('hint',show?'힌트 숨기기':'힌트 보기');
   $('hint').setAttribute('aria-expanded',String(show));
+  if(show)hinted.add(index);
 });
 $('next').addEventListener('click',()=>{
   if(review.next())return;
@@ -226,8 +260,14 @@ $('continue').addEventListener('click',()=>{
 });
 $('again').addEventListener('click',()=>{
   const m=modeOf(index), start=startOf(m);
-  for(let i=start;i<start+5;i++)solved.delete(i);
+  for(let i=start;i<start+5;i++){solved.delete(i);missed.delete(i);hinted.delete(i);}
   open(start,true);
+});
+$('finish-review')?.addEventListener('click',()=>{
+  const startBtn=$('mistake-start');
+  if(!startBtn||startBtn.disabled)return;
+  $('finish').hidden=true;
+  startBtn.click();
 });
 const review=createMistakeReview({course:topic,lessons,getIndex:()=>index,open});
 open(new URLSearchParams(location.search).get('mode')==='defense'?5:0);

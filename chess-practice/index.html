@@ -8,10 +8,10 @@
 <link rel="canonical" href="https://notopened.com/go-chess/chess-practice/">
 <meta name="theme-color" content="#f2efe6">
 <link rel="stylesheet" href="../janggi-beginner/course.css?v=3">
-<link rel="stylesheet" href="../tactics-course.css">
+<link rel="stylesheet" href="../tactics-course.css?v=2">
 <script defer src="lessons.js"></script>
 <script defer src="../mistake-review.js"></script>
-<script defer src="../tactics-course.js?v=review"></script>
+<script defer src="../tactics-course.js?v=summary"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 </head>
 <body data-topic="chess">
@@ -47,7 +47,9 @@
   <p class="eyebrow" id="finish-label"></p>
   <h2 id="finish-title" tabindex="-1"></h2>
   <p>공격할 땐 상대가 어떻게 응수할지, 수비할 땐 내 킹에 공격이 남는지 보세요.</p>
-  <div class="actions"><button type="button" class="retry" id="again">이 코스 처음부터 다시</button>
+  <p id="finish-summary" class="finish-summary"></p>
+  <div class="actions"><button type="button" class="retry" id="finish-review" hidden>틀린 수 다시 풀기</button>
+  <button type="button" class="retry" id="again">이 코스 처음부터 다시</button>
   <button type="button" class="next" id="continue">다른 코스로 →</button>
   <a class="retry" href="../#chess-01">기존 체스 퍼즐</a></div>
 </section>
