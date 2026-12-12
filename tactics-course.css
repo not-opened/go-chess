@@ -37,3 +37,9 @@
 .finish-line { flex-basis: 100%; margin: 0; font-size: .88rem; line-height: 1.5; color: var(--muted); }
 @media (max-width: 420px) { .finish-chip { font-size: .8rem; } }
 @media (max-width: 620px) { #steps { gap: 4px; } .step-group { padding: 5px; } }
+/* 2026-12-13 새벽 3차: 코스 결과에서 다른 코너·유튜브로 이어지는 다음 동선 */
+.finish-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.finish-next a { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: #fffdf6; color: #244a3a; font-size: .84rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; word-break: keep-all; }
+.finish-next a:hover, .finish-next a:focus-visible { border-color: #2f7d54; background: #f2f7ef; }
+.finish-next a span[aria-hidden] { font-size: 1rem; line-height: 1; }
+@media (max-width: 520px) { .finish-next { grid-template-columns: 1fr; gap: 6px; } .finish-next a { justify-content: flex-start; padding: 8px 11px; } }

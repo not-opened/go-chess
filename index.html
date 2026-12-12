@@ -487,7 +487,8 @@ body {
 .cross-corner { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border); }
 .cross-corner[hidden] { display: none; }
 .cross-corner h3 { margin: 0 0 7px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.02em; color: var(--text-muted); }
-.cross-corner-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.cross-corner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (min-width: 520px) { .cross-corner-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .cross-corner-grid a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-height: 54px; padding: 7px 5px;
@@ -1145,16 +1146,19 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
 <style id="tactic-drill-1212">
 /* ---------- 2026-12-12 18시: 전술별 연습 — 같은 전술만 모아 풀기 ---------- */
 #tacticFilters {
-  justify-content: flex-start; flex-wrap: nowrap;
-  overflow-x: auto; overscroll-behavior-x: contain;
-  scrollbar-width: thin; padding: 0 0 4px; margin-bottom: 6px;
+  justify-content: flex-start; flex-wrap: wrap;
+  gap: 5px 6px;
+  padding: 0; margin-bottom: 6px;
 }
-#tacticFilters .filter-chip { flex: 0 0 auto; min-width: 0; white-space: nowrap; }
+#tacticFilters .filter-chip { flex: 0 0 auto; min-width: 0; white-space: nowrap; padding: 8px 10px; font-size: 0.76rem; }
+#tacticFilters .filter-chip .chip-count { margin-left: 2px; }
 #tacticFilters .filter-label { align-self: center; flex: 0 0 auto; }
 .tactic-hint { margin: 0 0 6px; font-size: 0.68rem; line-height: 1.4; color: var(--text-muted); }
 .tactic-hint[hidden] { display: none; }
-@media (min-width: 650px) {
-  #tacticFilters { flex-wrap: wrap; overflow-x: visible; }
+@media (max-width: 440px) {
+  #tacticFilters { gap: 4px; }
+  #tacticFilters .filter-chip { padding: 7px 8px; font-size: 0.72rem; min-height: 38px; }
+  #tacticFilters .filter-label { font-size: 0.68rem; }
 }
 .tactic-line { flex-wrap: wrap; row-gap: 6px; }
 .tactic-drill {
@@ -1377,6 +1381,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
           <a href="https://notopened.com/quiz/"><span aria-hidden="true">🧠</span><span>1일 1상식 퀴즈</span></a>
           <a href="https://notopened.com/fortune/"><span aria-hidden="true">🔮</span><span>오늘의 운세</span></a>
           <a href="https://notopened.com/today/"><span aria-hidden="true">📰</span><span>오늘의 카드</span></a>
+          <a href="https://www.youtube.com/watch?v=5gRgH1OUVu4&amp;list=PLY7qET3F1Q2o" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📺</span><span>유튜브 바둑 교실</span></a>
         </div>
       </div>
       </div><!-- /play-panel -->
