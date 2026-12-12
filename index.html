@@ -1141,6 +1141,37 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
   .ps-resume-meta { text-align: left; }
 }
 </style>
+
+<style id="tactic-drill-1212">
+/* ---------- 2026-12-12 18시: 전술별 연습 — 같은 전술만 모아 풀기 ---------- */
+#tacticFilters {
+  justify-content: flex-start; flex-wrap: nowrap;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin; padding: 0 0 4px; margin-bottom: 6px;
+}
+#tacticFilters .filter-chip { flex: 0 0 auto; min-width: 0; white-space: nowrap; }
+#tacticFilters .filter-label { align-self: center; flex: 0 0 auto; }
+.tactic-hint { margin: 0 0 6px; font-size: 0.68rem; line-height: 1.4; color: var(--text-muted); }
+.tactic-hint[hidden] { display: none; }
+@media (min-width: 650px) {
+  #tacticFilters { flex-wrap: wrap; overflow-x: visible; }
+}
+.tactic-line { flex-wrap: wrap; row-gap: 6px; }
+.tactic-drill {
+  flex: 0 0 auto; margin-left: auto; min-height: 34px; padding: 5px 11px;
+  border-radius: 999px; border: 1px solid rgba(250, 204, 21, 0.55);
+  background: rgba(15, 23, 42, 0.55); color: #fde68a;
+  font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.tactic-drill[hidden] { display: none; }
+.tactic-drill:hover { border-color: #facc15; }
+.tactic-drill:active { transform: scale(0.97); }
+.tactic-drill:focus-visible { outline: 2px solid #facc15; outline-offset: 2px; }
+@media (max-width: 440px) {
+  .tactic-drill { margin-left: 0; width: 100%; text-align: center; }
+}
+</style>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 </head>
@@ -1281,7 +1312,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       <div class="play-panel">
       <button type="button" class="hint-btn" id="hintBtn" aria-expanded="false" aria-controls="hintBox">💡 힌트 보기</button>
       <div class="hint-box" id="hintBox" hidden></div>
-      <p class="tactic-line" id="tacticLine" hidden><span class="tactic-kicker">핵심 전술</span><span class="tactic-name" id="tacticName"></span></p>
+      <p class="tactic-line" id="tacticLine" hidden><span class="tactic-kicker">핵심 전술</span><span class="tactic-name" id="tacticName"></span><button type="button" class="tactic-drill" id="tacticDrill" hidden>이 전술 더 풀기 →</button></p>
       <button type="button" class="hint-btn" id="solutionBtn" hidden style="margin-top:6px;">🔁 정답 수로 복기하기</button>
 
       <div class="feedback-box" id="feedbackBox" role="region" aria-label="정오답 및 해설">
@@ -1363,7 +1394,11 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
     </section>
 
     <details class="hub-disclosure" id="hubOptions">
-      <summary>문제 번호 · 난이도 · 오답</summary>
+      <summary>전술 · 난이도 · 번호 · 오답</summary>
+    <nav class="filter-bar" id="tacticFilters" aria-label="전술 필터">
+      <span class="filter-label">전술</span>
+    </nav>
+    <p class="tactic-hint" id="tacticHint" hidden>칩을 왼쪽으로 넘기면 전술이 더 있어요 →</p>
     <nav class="filter-bar" id="diffFilters" aria-label="난이도 필터">
       <span class="filter-label">난이도</span>
       <button type="button" class="filter-chip active" data-diff="all">전체</button>
@@ -1423,6 +1458,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       <h2 id="goGuideTitle">바둑·체스·장기 한 수 퍼즐 이용 가이드</h2>
       <p>이곳의 문제는 실제 대국에서 갈림길이 되는 ‘한 수’만 뽑아 만든 57문항입니다. 바둑 19문항은 사활과 끊기, 체스 19문항은 체크메이트와 더블 어택, 장기 19문항은 외통수와 궁 노리기를 다룹니다. 보드에서 정답이라고 생각하는 자리를 탭하면 정오답과 함께 왜 그 자리인지 짧은 해설이 나옵니다.</p>
       <p>처음이라면 힌트 보기를 먼저 눌러 보세요. 힌트는 정답을 바로 알려주지 않고, 바둑·체스·장기 각 종목에서 무엇을 먼저 볼지 세 단계로 짚어 줍니다. 정답을 맞히면 같은 종목의 다음 한 수와 다른 종목의 입문 한 수로 이어지는 ‘다음 동선’이 나타나, 한 판을 끝내고 어디로 갈지 고민하지 않아도 됩니다. 틀린 문제는 오답 목록에 남아 나중에 모아 풀 수 있고, 오늘의 한 수를 하루에 하나씩 풀면 연속 일수와 칭호가 쌓입니다.</p>
+      <p>같은 전술만 모아 풀고 싶다면 정답 뒤 ‘핵심 전술’ 옆 버튼을 누르거나 문제 목록의 전술 칩에서 그 전술을 고르세요. 칩에는 전술마다 몇 문제를 풀었는지(해결/전체)가 함께 보입니다.</p>
       <h3>종목별로 먼저 알아 둘 규칙</h3>
       <ul>
         <li><strong>바둑</strong> — 돌의 활로가 모두 막히면 잡힙니다. 상대 돌을 잡는 자리와 내 돌이 잡히지 않는 자리를 함께 봐야 합니다.</li>
@@ -1434,6 +1470,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         <li><strong>정답을 맞히면 점수가 쌓이나요?</strong> 문제별로 맞힌 개수와 연속 도전 일수가 브라우저에 저장됩니다. 서버로 보내지 않으므로 다른 기기와는 이어지지 않습니다.</li>
         <li><strong>힌트를 보면 감점이 있나요?</strong> 없습니다. 처음에는 힌트만 읽고, 그래도 막히면 해설을 본 뒤 같은 유형을 다시 골라 푸는 편이 오래 남습니다.</li>
         <li><strong>문제는 얼마나 있나요?</strong> 바둑·체스·장기 각 19문항, 모두 57문항입니다. 입문·중급·고급으로 나뉘어 있고 오늘의 한 수는 하루에 하나씩 열립니다.</li>
+        <li><strong>같은 전술만 모아 풀 수 있나요?</strong> 네. 문제 목록의 ‘전술’ 칩에서 따내기·양단수·단수로 몰기·사활·패·체크메이트·포크·스큐어·외통수 중 하나를 고르면 그 전술의 문제만 이어서 나옵니다. 정답을 맞힌 뒤 ‘핵심 전술’ 옆 버튼으로도 바로 들어갈 수 있습니다.</li>
         <li><strong>규칙을 잘 모르는데 괜찮나요?</strong> 괜찮습니다. 말의 움직임을 모두 외우지 않아도 보드 위 안내와 위의 종목별 규칙만으로 풀 수 있게 만들었습니다. 입문 문제부터 차례로 골라 보세요.</li>
       </ul>
       <p>한 종목을 끝까지 풀면 그 종목의 실력 랭크가 오르고, 랭크 카드의 도전장 버튼으로 친구에게 같은 문제를 보낼 수 있습니다.</p>
@@ -1470,8 +1507,23 @@ const STORE_LAST = 'gochess.last.v1';
 const STORE_TODAY = 'gochess.today.v1';   /* 오늘 푼 문제 기록(상단 배지용) */
 const STORE_DAYS = 'gochess.days.v1';     /* 날짜별 푼 문제 수(최근 7일 잔디용) */
 
+/* ---------- 2026-12-12 18시: 전술별 연습 — 같은 전술만 모아 풀기 ---------- */
+const TACTIC_GROUP_BY_KIND = {
+  capture: '따내기',
+  double_atari: '양단수',
+  atari_dead: '단수로 몰기',
+  ko: '패',
+  two_eyes: '사활',
+  kill_nakade: '사활',
+  mate: '체크메이트',
+  fork: '포크',
+  skewer: '스큐어'
+};
+const TACTIC_GROUP_ORDER = ['따내기', '양단수', '단수로 몰기', '사활', '패', '체크메이트', '포크', '스큐어', '외통수'];
+
 let typeFilter = 'all';
 let diffFilter = 'all';
+let tacticFilter = 'all';
 let list = [];
 let idx = 0;
 let played = null;      // 정답/오답 처리 후의 보드 상태
@@ -1500,6 +1552,9 @@ function markSolved(id) {
   const s = solvedIds();
   if (s.indexOf(id) === -1) { s.push(id); safeSet(STORE_SOLVED, s); markTodaySolved(id); }
   renderProgress();
+  renderTacticChips();
+  const solvedNow = miniPuzzles.find(function (x) { return x.id === id; }) || current();
+  if (solvedNow) updateTacticDrill(solvedNow);
   const rc = document.getElementById('rankCard');
   const done = miniPuzzles.find(function (x) { return x.id === id; });
   if (rc && !rc.hidden && done) renderRankCard(done);
@@ -1775,6 +1830,8 @@ function startTypeBoard(type) {
   if (hubReview && hubReview.active) { hubReview.leave(false); hubPrevious = null; }
   typeFilter = type;
   diffFilter = 'all';
+  tacticFilter = 'all';
+  renderTacticChips();
   syncChips();
   list = miniPuzzles.filter(function (p) { return p.type === type; });
   const solved = new Set(solvedIds());
@@ -2059,11 +2116,25 @@ function renderStreak(info) {
 }
 
 /* ---------- 필터/목록 ---------- */
+function filterMatches(p) {
+  return (typeFilter === 'all' || p.type === typeFilter) &&
+         (diffFilter === 'all' || p.difficulty === diffFilter) &&
+         (tacticFilter === 'all' || tacticGroup(p) === tacticFilter);
+}
 function applyFilter() {
-  list = miniPuzzles.filter(function (p) {
-    return (typeFilter === 'all' || p.type === typeFilter) &&
-           (diffFilter === 'all' || p.difficulty === diffFilter);
-  });
+  list = miniPuzzles.filter(filterMatches);
+  /* 전술과 난이도가 겹쳐 결과가 비면, 고른 전술은 살리고 난이도를 '전체'로 넓힌다. */
+  if (!list.length && tacticFilter !== 'all' && diffFilter !== 'all') {
+    diffFilter = 'all';
+    syncChips();
+    list = miniPuzzles.filter(filterMatches);
+  }
+  if (!list.length && tacticFilter !== 'all') {
+    tacticFilter = 'all';
+    renderTacticChips();
+    syncChips();
+    list = miniPuzzles.filter(filterMatches);
+  }
   if (!list.length) { list = miniPuzzles.slice(); }
   idx = 0;
   played = null;
@@ -2083,7 +2154,9 @@ function selectGlobal(gi) {
   if (!p) return;
   typeFilter = 'all';
   diffFilter = 'all';
+  tacticFilter = 'all';
   list = miniPuzzles.slice();
+  renderTacticChips();
   syncChips();
   idx = gi;
   played = null;
@@ -2107,6 +2180,11 @@ function syncChips() {
     b.classList.toggle('active', selected);
     b.setAttribute('aria-pressed', String(selected));
   });
+  document.querySelectorAll('#tacticFilters .filter-chip').forEach(function (b) {
+    const selected = b.getAttribute('data-tactic') === tacticFilter;
+    b.classList.toggle('active', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  });
 }
 
 /* 2026-12-09 7차: 난이도·종목 필터 전환을 터치·키보드 모두에서 같은 피드백으로.
@@ -2116,16 +2194,13 @@ function announceFilterCount() {
   if (!el) return;
   const typeLabel = { all: '전체 종목', go: '바둑', chess: '체스', janggi: '장기' }[typeFilter] || '전체 종목';
   const diffLabel = { all: '전체 난이도', '입문': '입문', '중급': '중급', '고급': '고급' }[diffFilter] || '전체 난이도';
-  const matches = miniPuzzles.filter(function (p) {
-    return (typeFilter === 'all' || p.type === typeFilter) &&
-           (diffFilter === 'all' || p.difficulty === diffFilter);
-  });
+  const matches = miniPuzzles.filter(filterMatches);
   let msg;
   if (!matches.length) {
     msg = '조건에 맞는 문제가 없어 전체 ' + miniPuzzles.length + '문제로 돌아갑니다.';
   } else {
     const cur = current();
-    msg = typeLabel + ' · ' + diffLabel + ' ' + matches.length + '문제';
+    msg = typeLabel + ' · ' + diffLabel + (tacticFilter === 'all' ? '' : ' · ' + tacticFilter + ' 전술') + ' ' + matches.length + '문제';
     if (cur) msg += ' — ' + typeName(cur) + ' ' + typeNo(cur) + '번부터';
   }
   el.textContent = msg;
@@ -2134,6 +2209,15 @@ function announceFilterCount() {
 function setTypeFilter(value) {
   if (hubReview && hubReview.active) hubReview.leave();
   typeFilter = value || 'all';
+  renderTacticChips();
+  syncChips();
+  applyFilter();
+  announceFilterCount();
+}
+
+function setTacticFilter(value) {
+  if (hubReview && hubReview.active) hubReview.leave();
+  tacticFilter = value || 'all';
   syncChips();
   applyFilter();
   announceFilterCount();
@@ -3966,7 +4050,7 @@ function showSolution() {
 }
 
 function startHubReview() {
-  hubPrevious = { typeFilter, diffFilter, puzzle: current() };
+  hubPrevious = { typeFilter, diffFilter, tacticFilter, puzzle: current() };
   list = hubReview.pending();
   if (!list.length) { hubReview.leave(); return; }
   selectIndex(0);
@@ -3979,6 +4063,8 @@ function endHubReview() {
   hubPrevious = null;
   typeFilter = previous.typeFilter;
   diffFilter = previous.diffFilter;
+  tacticFilter = previous.tacticFilter || 'all';
+  renderTacticChips();
   syncChips();
   applyFilter();
   const old = list.indexOf(previous.puzzle);
@@ -4021,15 +4107,136 @@ function tacticName(p) {
   return TACTIC_BY_KIND[kind] || '한 수 읽기';
 }
 
+function tacticGroup(p) {
+  if (!p) return '';
+  if (p.type === 'janggi') return '외통수';
+  const kind = (p.check && p.check.kind) || '';
+  return TACTIC_GROUP_BY_KIND[kind] || '한 수 읽기';
+}
+
+function tacticGroupPool() {
+  const solvedSet = new Set(solvedIds());
+  const seen = {};
+  const out = [];
+  miniPuzzles.forEach(function (p) {
+    if (typeFilter !== 'all' && p.type !== typeFilter) return;
+    const g = tacticGroup(p);
+    if (!seen[g]) { seen[g] = { name: g, total: 0, solved: 0 }; out.push(seen[g]); }
+    seen[g].total += 1;
+    if (solvedSet.has(p.id)) seen[g].solved += 1;
+  });
+  out.sort(function (a, b) {
+    const ia = TACTIC_GROUP_ORDER.indexOf(a.name), ib = TACTIC_GROUP_ORDER.indexOf(b.name);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  return out;
+}
+
+/* 전술 칩: 고른 종목 안의 전술만 보여 주고, 전술마다 ‘해결/전체’를 함께 적는다. */
+function renderTacticChips() {
+  const nav = document.getElementById('tacticFilters');
+  if (!nav) return;
+  const groups = tacticGroupPool();
+  if (tacticFilter !== 'all' && !groups.some(function (g) { return g.name === tacticFilter; })) {
+    tacticFilter = 'all';
+  }
+  const label = nav.querySelector('.filter-label');
+  nav.replaceChildren(label || document.createTextNode(''));
+  const total = groups.reduce(function (n, g) { return n + g.total; }, 0);
+  const solved = groups.reduce(function (n, g) { return n + g.solved; }, 0);
+  function chip(name, value, solvedN, totalN) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'filter-chip' + (tacticFilter === value ? ' active' : '');
+    b.setAttribute('data-tactic', value);
+    b.setAttribute('aria-pressed', tacticFilter === value ? 'true' : 'false');
+    b.textContent = name;
+    const num = document.createElement('span');
+    num.className = 'chip-count';
+    num.textContent = solvedN + '/' + totalN;
+    b.appendChild(num);
+    b.setAttribute('aria-label', name + ' 전술 ' + totalN + '문제 중 ' + solvedN + '문제 해결');
+    return b;
+  }
+  nav.appendChild(chip('전체', 'all', solved, total));
+  groups.forEach(function (g) { nav.appendChild(chip(g.name, g.name, g.solved, g.total)); });
+  if (window.requestAnimationFrame) { window.requestAnimationFrame(updateTacticHint); } else { updateTacticHint(); }
+}
+
+/* 칩 줄이 화면을 넘칠 때만 ‘옆으로 넘기기’ 안내를 보여 준다. */
+function updateTacticHint() {
+  const nav = document.getElementById('tacticFilters');
+  const hint = document.getElementById('tacticHint');
+  if (!nav || !hint) return;
+  hint.hidden = !(nav.scrollWidth > nav.clientWidth + 2);
+}
+
+function tacticDrillInfo(p) {
+  const group = tacticGroup(p);
+  const solvedSet = new Set(solvedIds());
+  const pool = miniPuzzles.filter(function (x) { return tacticGroup(x) === group; });
+  const rest = pool.filter(function (x) { return !solvedSet.has(x.id); });
+  return { group: group, total: pool.length, rest: rest.length, next: rest[0] || null };
+}
+
+/* ‘이 전술 더 풀기’ 버튼 — 남은 문제가 있을 때만 보이고, 남은 수를 그대로 알려 준다. */
+function updateTacticDrill(p) {
+  const drill = document.getElementById('tacticDrill');
+  if (!drill || !p) return;
+  const info = tacticDrillInfo(p);
+  drill.dataset.tactic = info.group;
+  if (info.rest > 0) {
+    drill.hidden = false;
+    drill.textContent = info.rest === info.total
+      ? info.group + ' ' + info.total + '문제 모아 풀기 →'
+      : info.group + ' ' + info.rest + '문제 더 풀기 →';
+    drill.setAttribute('aria-label', info.group + ' 전술 ' + info.total + '문제 중 ' + info.rest + '문제를 모아 풀기');
+  } else {
+    drill.hidden = true;
+    drill.textContent = '이 전술 더 풀기 →';
+  }
+}
+
 function setTacticVisible(on, p) {
   const line = document.getElementById('tacticLine');
   const name = document.getElementById('tacticName');
+  const drill = document.getElementById('tacticDrill');
   if (!line || !name) return;
   if (on && p) {
     name.textContent = tacticName(p);
     line.hidden = false;
+    updateTacticDrill(p);
   } else {
     line.hidden = true;
+    if (drill) drill.hidden = true;
+  }
+}
+
+/* 전술 칩·버튼에서 바로 그 전술의 ‘아직 안 푼 문제’로 들어간다. */
+function startTacticDrill(group) {
+  if (!group) return;
+  if (hubReview && hubReview.active) hubReview.leave();
+  diffFilter = 'all';
+  tacticFilter = group;
+  list = miniPuzzles.filter(filterMatches);
+  if (!list.length) { tacticFilter = 'all'; list = miniPuzzles.filter(filterMatches); }
+  renderTacticChips();
+  syncChips();
+  idx = 0;
+  const target = list.filter(function (p) { return solvedIds().indexOf(p.id) === -1; })[0];
+  if (target) idx = list.indexOf(target);
+  played = null;
+  wrongTries = 0;
+  janggiSel = null;
+  janggiTargets = [];
+  hintShown = false;
+  renderAll();
+  announceFilterCount();
+  showToast(target ? group + ' 전술 ' + list.length + '문제 — ' + (idx + 1) + '번째부터'
+                  : group + ' 전술 ' + list.length + '문제를 모두 풀었습니다');
+  const card = document.getElementById('puzzleCard');
+  if (card && card.scrollIntoView) {
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ }
   }
 }
 
@@ -4144,6 +4351,20 @@ function init() {
   });
   wireFilterKeyboard('typeFilters');
   wireFilterKeyboard('diffFilters');
+  wireFilterKeyboard('tacticFilters');
+  const tacticNav = document.getElementById('tacticFilters');
+  if (tacticNav) {
+    tacticNav.addEventListener('click', function (event) {
+      const chip = event.target.closest ? event.target.closest('.filter-chip') : null;
+      if (!chip || !tacticNav.contains(chip)) return;
+      setTacticFilter(chip.getAttribute('data-tactic'));
+    });
+  }
+  const tacticDrillBtn = document.getElementById('tacticDrill');
+  if (tacticDrillBtn) {
+    tacticDrillBtn.addEventListener('click', function () { startTacticDrill(tacticDrillBtn.dataset.tactic); });
+  }
+  window.addEventListener('resize', updateTacticHint);
   document.getElementById('hubOptions').addEventListener('toggle', function () {
     if (this.open) centerActivePuzzleTab();
   });
@@ -4204,6 +4425,7 @@ function init() {
   dailyIdx = info.dayNumber % miniPuzzles.length;
   list = miniPuzzles.slice();
   refreshFilterCounts();
+  renderTacticChips();
   syncChips();
   const hashed = indexFromHash();
   let resumedIdx = -1;
