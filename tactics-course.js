@@ -186,6 +186,7 @@ function choose(i){
     return;
   }
   done=true;solved.add(index);
+  if (window.courseProgress) window.courseProgress.markHere(index);
   review.complete(index);
   renderBoard();renderSteps();
   feedback('맞았어요!',p.rule,'ok');

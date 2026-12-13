@@ -155,6 +155,7 @@ function choose(i) {
   }
   finishedMove = true;
   solved.add(index);
+  if (window.courseProgress) window.courseProgress.markHere(index);
   review.complete(index);
   renderBoard();
   renderSteps();

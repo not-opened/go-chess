@@ -655,6 +655,10 @@ body {
 .web-card h4 { font-size: 0.84rem; font-weight: 800; margin-bottom: 3px; }
 .web-card p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
 .web-card .go { font-size: 0.76rem; color: var(--accent); font-weight: 800; flex: 0 0 auto; }
+/* 2026-12-14 3차: 연습 코스 완료 진도 배지 (localStorage, course-progress.js) */
+.course-progress { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: #7dd3fc; font-size: 0.7rem; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px; }
+.course-progress[hidden] { display: none; }
+.course-progress.is-done { background: rgba(74, 222, 128, 0.18); color: #86efac; }
 
 .music-card {
   background: var(--card-bg);
@@ -1176,6 +1180,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
   .tactic-drill { margin-left: 0; width: 100%; text-align: center; }
 }
 </style>
+<script defer src="/go-chess/course-progress.js?v=1"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 </head>
@@ -1261,7 +1266,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         <h2 style="font-size:0.96rem;margin:0 0 2px">바둑 공격·수비 10수</h2>
         <p>활로를 찾아 상대 돌을 공격하고 내 돌을 살려 보세요.</p>
       </span>
-      <span class="go" aria-hidden="true">시작 →</span>
+      <span class="go"><span class="course-progress" data-course="go-practice" hidden>0/10</span>시작 →</span>
     </a>
 
     <a class="web-card" href="./chess-practice/">
@@ -1269,7 +1274,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         <h2 style="font-size:0.96rem;margin:0 0 2px">체스 공격·수비 10수</h2>
         <p>상대 킹을 노리고, 내 킹이 체크에서 벗어나는 수를 찾아 보세요.</p>
       </span>
-      <span class="go" aria-hidden="true">시작 →</span>
+      <span class="go"><span class="course-progress" data-course="chess-practice" hidden>0/10</span>시작 →</span>
     </a>
 
     <a class="web-card" href="./janggi-beginner/">
@@ -1277,7 +1282,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         <h2 style="font-size:0.96rem;margin:0 0 2px">장기 입문 5수</h2>
         <p>포가 왜 못 넘어갈까? 장기판에 직접 한 수씩 둬 보세요.</p>
       </span>
-      <span class="go" aria-hidden="true">시작 →</span>
+      <span class="go"><span class="course-progress" data-course="janggi-beginner" hidden>0/5</span>시작 →</span>
     </a>
 
     <a class="web-card" href="./janggi-defense/">
@@ -1285,7 +1290,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         <h2 style="font-size:0.96rem;margin:0 0 2px">장기: 내 궁 살리기 5수</h2>
         <p>장군이 들어왔어요. 궁을 피하거나, 길을 막거나, 공격한 말을 잡아 보세요.</p>
       </span>
-      <span class="go" aria-hidden="true">시작 →</span>
+      <span class="go"><span class="course-progress" data-course="janggi-defense" hidden>0/5</span>시작 →</span>
     </a>
 
     </div>
