@@ -43,3 +43,23 @@
 .finish-next a:hover, .finish-next a:focus-visible { border-color: #2f7d54; background: #f2f7ef; }
 .finish-next a span[aria-hidden] { font-size: 1rem; line-height: 1; }
 @media (max-width: 520px) { .finish-next { grid-template-columns: 1fr; gap: 6px; } .finish-next a { justify-content: flex-start; padding: 8px 11px; } }
+
+/* 2026-12-14 4차: 코스 완료 화면의 4코스 합계 진도(전체 30수) + 미완료 코스 바로가기 */
+.course-total { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfaf3; }
+.ct-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; }
+.ct-title { margin: 0; font-size: .92rem; font-weight: 800; color: #244a3a; }
+.ct-title strong { font-size: 1.05rem; letter-spacing: -.01em; }
+.ct-pct { font-size: .9rem; font-weight: 800; color: #2f7d54; }
+.ct-bar { margin: 8px 0 10px; height: 8px; border-radius: 999px; background: #e7e6d6; overflow: hidden; }
+.ct-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2f7d54, #6aa84f); transition: width .3s ease; }
+.ct-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ct-item a { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #244a3a; font-size: .84rem; font-weight: 700; line-height: 1.3; text-decoration: none; word-break: keep-all; }
+.ct-item a:hover, .ct-item a:focus-visible { border-color: #2f7d54; background: #f2f7ef; }
+.ct-item.is-current a { border-color: #2f7d54; background: #eef6ea; }
+.ct-item.is-next a { border-color: #b07d18; background: #fff8e1; }
+.ct-item.is-done .ct-name { color: var(--muted); }
+.ct-state { flex: none; font-size: .76rem; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.ct-item.is-done .ct-state { color: #2f7d54; }
+.ct-item.is-next .ct-state { color: #8a5a00; }
+.ct-hint { margin: 8px 0 0; font-size: .8rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 520px) { .ct-list { grid-template-columns: 1fr; } .ct-item a { min-height: 42px; } }
