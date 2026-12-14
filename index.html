@@ -871,11 +871,16 @@ body {
 .board-caption { margin: 0 0 10px; text-align: center; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
 
 .tactic-line {
-  display: flex; align-items: center; gap: 8px;
-  margin: 8px 0 0; padding: 8px 11px; border-radius: 10px;
+  display: flex; align-items: center; gap: 10px;
+  margin: 12px 0 0; padding: 9px 12px; border-radius: 10px;
   background: rgba(250, 204, 21, 0.10); border: 1px solid rgba(250, 204, 21, 0.38);
-  font-size: 0.8rem; font-weight: 700; color: #fde68a;
+  font-size: 0.8rem; font-weight: 700; line-height: 1.45; color: #fde68a;
 }
+/* 2026-12-15 새벽 3차: 힌트 → 핵심 전술 → 정답 복기 → 종목별 이어 보기로 이어지는
+   세로 리듬을 고르게 맞춘다(각 블록 사이 10~12px, 이어 보기 블록 앞은 한 단 크게). */
+.hint-box:not([hidden]) + .tactic-line { margin-top: 12px; }
+.tactic-line:not([hidden]) + #solutionBtn { margin-top: 10px; }
+#puzzleCard .yt-playlist { margin-top: 22px; }
 .tactic-line[hidden] { display: none; }
 .tactic-kicker {
   flex: 0 0 auto; font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase;
@@ -956,7 +961,7 @@ body {
   .cross-promo .web-card, .cross-promo .music-card { margin: 0; }
   .guide-notes { columns: 2; column-gap: 28px; }
   .guide-notes h2, .guide-notes h3 { column-span: all; }
-  #puzzleCard .yt-playlist { margin-top: 18px; }
+  #puzzleCard .yt-playlist { margin-top: 24px; }
 }
 @media (min-width: 1280px) {
   .container { max-width: 1160px; }
@@ -1322,7 +1327,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       <button type="button" class="hint-btn" id="hintBtn" aria-expanded="false" aria-controls="hintBox">💡 힌트 보기</button>
       <div class="hint-box" id="hintBox" hidden></div>
       <p class="tactic-line" id="tacticLine" hidden><span class="tactic-kicker">핵심 전술</span><span class="tactic-name" id="tacticName"></span><button type="button" class="tactic-drill" id="tacticDrill" hidden>이 전술 더 풀기 →</button></p>
-      <button type="button" class="hint-btn" id="solutionBtn" hidden style="margin-top:6px;">🔁 정답 수로 복기하기</button>
+      <button type="button" class="hint-btn" id="solutionBtn" hidden>🔁 정답 수로 복기하기</button>
 
       <div class="feedback-box" id="feedbackBox" role="region" aria-label="정오답 및 해설">
         <strong id="feedbackStatus"></strong>
