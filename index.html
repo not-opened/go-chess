@@ -739,7 +739,7 @@ body {
 #puzzleCard .yt-playlist p { font-size: 0.875rem; line-height: 1.55; color: var(--text-muted); margin: 0 0 10px; }
 .yt-playlist-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .yt-playlist-links a {
-  display: inline-flex; align-items: center; min-height: 44px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
   padding: 8px 13px; border: 1px solid var(--border); border-radius: 10px;
   background: #0f172a; color: var(--accent);
   font-size: 0.875rem; font-weight: 700; text-decoration: none; line-height: 1.3;
@@ -1392,11 +1392,11 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       </div><!-- /play-panel -->
       </div><!-- /play-layout -->
 
-      <!-- 결과 화면 하단: 유튜브 바둑 재생목록 -->
-      <section class="yt-playlist" aria-labelledby="goYtPlaylistTitle">
+      <!-- 결과 화면 하단: 이어 보기 — 바둑은 영상, 장기·체스는 판 코스로 종목에 맞게 바뀐다 -->
+      <section class="yt-playlist" id="sportHelp" aria-labelledby="goYtPlaylistTitle">
         <h3 id="goYtPlaylistTitle">🎬 이 수가 궁금하면 영상으로</h3>
-        <p>같은 포석과 사활을 영상으로 이어 보세요.</p>
-        <div class="yt-playlist-links">
+        <p id="sportHelpDesc">같은 포석과 사활을 영상으로 이어 보세요.</p>
+        <div class="yt-playlist-links" id="sportHelpLinks">
           <a href="https://www.youtube.com/watch?v=5gRgH1OUVu4&amp;list=PLY7qET3F1Q2o" target="_blank" rel="noopener noreferrer">📺 AI가 만든 바둑 교실</a>
           <a href="https://www.youtube.com/watch?v=MDWsE3srFWQ&amp;list=PLUYJ_61ZAxAM" target="_blank" rel="noopener noreferrer">🧩 바둑 퀴즈</a>
         </div>
@@ -3785,6 +3785,61 @@ function showIllegalFeedback(note) {
   });
 }
 
+/* 2026-12-15 새벽 1차: 이어 보기 안내를 종목에 맞춰 바꾼다 — 장기·체스 화면에 바둑 영상
+   안내('포석과 사활')가 섞여 나오지 않게, 장기·체스는 같은 원리의 판 코스로 잇는다. */
+const SPORT_HELP = {
+  go: {
+    title: '🎬 이 수가 궁금하면 영상으로',
+    desc: '같은 포석과 사활을 영상으로 이어 보세요.',
+    links: [
+      { icon: '📺', label: 'AI가 만든 바둑 교실', href: 'https://www.youtube.com/watch?v=5gRgH1OUVu4&list=PLY7qET3F1Q2o' },
+      { icon: '🧩', label: '바둑 퀴즈', href: 'https://www.youtube.com/watch?v=MDWsE3srFWQ&list=PLUYJ_61ZAxAM' }
+    ]
+  },
+  janggi: {
+    title: '🏮 이 수가 궁금하면 장기 코스로',
+    desc: '같은 장기 원리를 판에서 한 수씩 이어서 익혀 보세요.',
+    links: [
+      { icon: '🏮', label: '장기 입문 5수', href: './janggi-beginner/' },
+      { icon: '🛡️', label: '장군을 피하는 5수', href: './janggi-defense/' }
+    ]
+  },
+  chess: {
+    title: '♟️ 이 수가 궁금하면 체스 코스로',
+    desc: '같은 체크·메이트 원리를 판에서 한 수씩 이어서 익혀 보세요.',
+    links: [
+      { icon: '♟️', label: '체스 공격·수비 10수', href: './chess-practice/' }
+    ]
+  }
+};
+
+function renderSportHelp(p) {
+  const sec = document.getElementById('sportHelp');
+  if (!sec) return;
+  const conf = p ? SPORT_HELP[p.type] : null;
+  if (!conf) { sec.hidden = true; return; }
+  const title = document.getElementById('goYtPlaylistTitle');
+  const desc = document.getElementById('sportHelpDesc');
+  const links = document.getElementById('sportHelpLinks');
+  if (title) title.textContent = conf.title;
+  if (desc) desc.textContent = conf.desc;
+  if (links) {
+    links.replaceChildren();
+    conf.links.forEach(function (item) {
+      const a = document.createElement('a');
+      a.href = item.href;
+      if (/^https?:/i.test(item.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = item.icon;
+      a.appendChild(icon);
+      a.appendChild(document.createTextNode(item.label));
+      links.appendChild(a);
+    });
+  }
+  sec.hidden = false;
+}
+
 function renderPuzzle() {
   const p = current();
   if (!p) return;
@@ -3838,6 +3893,7 @@ function renderPuzzle() {
 
   renderTabs();
   renderBoardOnly();
+  renderSportHelp(p);
   renderResume();
   syncHash(p);
 }
