@@ -28,4 +28,10 @@
     <loc>https://notopened.com/go-chess/chess-practice/</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://notopened.com/go-chess/tactics/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

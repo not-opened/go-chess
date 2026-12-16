@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바둑·체스·장기 전술 사전 — 9가지 한 수 전술 | notopened</title>
+<meta name="description" content="바둑 따내기·양단수·사활·패, 체스 체크메이트·포크·스큐어, 장기 외통수까지. 한 수 퍼즐 57문항에 나오는 전술 9가지의 정의와 판에서 먼저 볼 것, 실제 예시 문제를 한 페이지에 정리했습니다.">
+<link rel="canonical" href="https://notopened.com/go-chess/tactics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="바둑·체스·장기 전술 사전 — 9가지 한 수 전술 | notopened">
+<meta property="og:description" content="따내기·양단수·사활·패·체크메이트·포크·스큐어·외통수 — 57문항에 나오는 전술 9가지를 정의와 예시 문제로 정리했습니다.">
+<meta property="og:site_name" content="notopened">
+<meta property="og:url" content="https://notopened.com/go-chess/tactics/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://notopened.com/go-chess/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="바둑판과 체스판, 장기판이 있는 바둑·체스·장기 한 수 미니">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="바둑·체스·장기 전술 사전 — 9가지 한 수 전술">
+<meta name="twitter:description" content="따내기·양단수·사활·패·체크메이트·포크·스큐어·외통수 — 57문항에 나오는 전술 9가지 정리.">
+<meta name="twitter:image" content="https://notopened.com/go-chess/og.png">
+<meta name="theme-color" content="#f2efe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>♟️</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "바둑·체스·장기 전술 사전 — 9가지 한 수 전술",
+  "url": "https://notopened.com/go-chess/tactics/",
+  "inLanguage": "ko",
+  "description": "따내기·양단수·단수로 몰기·사활·패·체크메이트·포크·스큐어·외통수 9가지 전술의 정의와 판에서 먼저 볼 것, 실제 예시 문제.",
+  "isPartOf": { "@type": "WebSite", "name": "notopened", "url": "https://notopened.com/" },
+  "about": ["바둑", "체스", "장기", "전술"],
+  "publisher": { "@type": "Organization", "name": "notopened", "url": "https://www.youtube.com/@notopened" }
+}
+</script>
+<link rel="stylesheet" href="../janggi-beginner/course.css?v=5">
+<link rel="stylesheet" href="/go-chess/trust-footer.css">
+<style>
+.tx-section { margin: 20px 0 0; }
+h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq dd, .intro > p, .tx-lead { word-break: keep-all; }
+.tx-section > h2 { margin: 0 0 .35rem; font-size: clamp(1.15rem, 4vw, 1.55rem); }
+.tx-lead { margin: 0 0 .6rem; color: var(--muted); }
+.tx-table-wrap { margin: 12px 0 4px; }
+.tx-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9rem; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.tx-table caption { caption-side: top; padding: 0 0 6px; color: var(--muted); font-size: .8rem; text-align: left; }
+.tx-table th, .tx-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.tx-table thead th { background: #eef1e6; font-size: .82rem; color: var(--green); }
+.tx-table tbody th { font-weight: 750; }
+.tx-table tbody tr:last-child th, .tx-table tbody tr:last-child td { border-bottom: 0; }
+.tx-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) {
+  .tx-table { border: 0; background: transparent; }
+  .tx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tx-table tbody tr { display: block; margin: 0 0 8px; padding: 8px 11px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; }
+  .tx-table tbody th, .tx-table tbody td { display: block; padding: 3px 0; border: 0; }
+  .tx-table tbody td[data-label]::before { content: attr(data-label) " · "; color: var(--muted); font-size: .78rem; font-weight: 700; }
+}
+.tx-card { margin: 14px 0 0; padding: clamp(11px, 3vw, 18px); border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
+.tx-card h3 { margin: 0 0 .25rem; font-size: 1.06rem; line-height: 1.35; }
+.tx-card h3 .tx-sport { display: inline-block; margin-left: .35rem; padding: 1px 7px; border-radius: 99px; background: #eef1e6; color: var(--green); font-size: .72rem; font-weight: 800; vertical-align: .12em; }
+.tx-card h3 .tx-cnt { color: var(--muted); font-size: .82rem; font-weight: 700; }
+.tx-card p { margin: .4rem 0; }
+.tx-card ul { margin: .35rem 0 .5rem; padding-left: 1.15rem; }
+.tx-card li + li { margin-top: .28rem; }
+.tx-label { margin: .55rem 0 0; color: var(--green); font-size: .82rem; font-weight: 800; letter-spacing: .02em; }
+.tx-ex { display: flex; flex-wrap: wrap; gap: 6px; margin: .3rem 0 .1rem; padding: 0; list-style: none; }
+.tx-ex li { margin: 0; }
+.tx-ex a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 11px; border: 1px solid #9db5a6; border-radius: 9px; background: #fffdf7; font-size: .86rem; font-weight: 700; text-decoration: none; }
+.tx-miss { color: #792628; }
+.tx-drill { display: inline-flex; align-items: center; min-height: 44px; margin-top: .3rem; padding: 6px 13px; border-radius: 9px; background: var(--green); color: #fff; font-weight: 750; text-decoration: none; }
+.tx-faq dt { font-weight: 750; margin-top: .6rem; }
+.tx-faq dd { margin: .1rem 0 0; color: var(--muted); }
+.tx-src { margin: 10px 0 0; font-size: .8rem; color: var(--muted); }
+.tx-nav { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 6px; }
+.tx-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .93rem; font-weight: 650; text-underline-offset: .18em; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<a class="back" href="../">← 바둑·체스·장기 한 수 미니</a>
+<header class="intro">
+  <p class="eyebrow">NOTOPENED · 한 수 퍼즐 전술 사전</p>
+  <h1>전술 사전 — 9가지 한 수 전술</h1>
+  <p>바둑 19문항, 체스 19문항, 장기 19문항. 문제마다 붙은 전술 이름을 여기서 정의와 함께 확인하고, 같은 전술 문제를 모아 풀어 보세요.</p>
+</header>
+
+<section class="tx-section" aria-labelledby="tx-intro">
+  <h2 id="tx-intro">전술 이름은 달라도 뿌리는 하나</h2>
+  <p>한 수 퍼즐은 대국 전체가 아니라 ‘갈림길이 되는 한 수’만 잘라 놓은 문제입니다. 그래서 정답은 거의 언제나 <strong>상대가 반드시 응수해야 하는 수</strong>, 곧 강제수입니다. 바둑의 단수와 체스의 체크, 장기의 장군이 모두 그렇습니다. 상대의 답이 하나로 좁혀지면 다음 수를 세기 쉬워지고, 세 수 안에 결론이 납니다.</p>
+  <p>이 사전은 사이트의 57문항에 실제로 쓰인 전술 아홉 가지를 종목별로 정리했습니다. 문제를 풀다가 정답 뒤 <strong>‘핵심 전술’</strong> 버튼에서 낯선 이름을 만났을 때, 또는 아직 안 풀어 본 전술만 골라 보고 싶을 때 이 페이지를 펼치면 됩니다. 각 항목의 예시 문제는 실제 문항으로 바로 연결되고, 마지막의 <strong>‘이 전술 문제 모아 풀기’</strong>를 누르면 문제 목록이 그 전술로 걸러진 채 열립니다.</p>
+
+  <div class="tx-table-wrap">
+    <table class="tx-table">
+      <caption>2026-12-16 기준, 이 사이트 57문항의 전술 구성</caption>
+      <thead>
+        <tr><th scope="col">전술</th><th scope="col">종목</th><th scope="col">문항</th><th scope="col">판에서 먼저 볼 것</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">따내기</th><td data-label="종목">바둑</td><td class="num" data-label="문항">6</td><td data-label="먼저 볼 것">상대 돌의 활로 수, 변과 귀</td></tr>
+        <tr><th scope="row">양단수</th><td data-label="종목">바둑</td><td class="num" data-label="문항">4</td><td data-label="먼저 볼 것">두 그룹이 함께 쓰는 빈 자리</td></tr>
+        <tr><th scope="row">단수로 몰기</th><td data-label="종목">바둑</td><td class="num" data-label="문항">2</td><td data-label="먼저 볼 것">상대가 이으면 자충이 되는 자리</td></tr>
+        <tr><th scope="row">사활</th><td data-label="종목">바둑</td><td class="num" data-label="문항">4</td><td data-label="먼저 볼 것">집이 될 빈 자리와 그 한가운데</td></tr>
+        <tr><th scope="row">패</th><td data-label="종목">바둑</td><td class="num" data-label="문항">3</td><td data-label="먼저 볼 것">따낸 뒤 내 돌의 활로</td></tr>
+        <tr><th scope="row">체크메이트</th><td data-label="종목">체스</td><td class="num" data-label="문항">14</td><td data-label="먼저 볼 것">킹의 도망칸과 지키는 기물</td></tr>
+        <tr><th scope="row">포크</th><td data-label="종목">체스</td><td class="num" data-label="문항">3</td><td data-label="먼저 볼 것">한 기물이 두 곳을 동시에 겨누는 자리</td></tr>
+        <tr><th scope="row">스큐어</th><td data-label="종목">체스</td><td class="num" data-label="문항">2</td><td data-label="먼저 볼 것">앞뒤로 늘어선 두 기물의 같은 줄</td></tr>
+        <tr><th scope="row">외통수</th><td data-label="종목">장기</td><td class="num" data-label="문항">19</td><td data-label="먼저 볼 것">궁성 세 칸과 말이 막는 길</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tx-section" aria-labelledby="tx-go">
+  <h2 id="tx-go">바둑 — 활로 하나로 설명되는 다섯 전술</h2>
+  <p class="tx-lead">바둑은 말 종류가 하나뿐이라 전술의 이름도 규칙에서 바로 나옵니다. 활로를 세는 습관이 전술 다섯 가지를 모두 받쳐 줍니다.</p>
+
+  <article class="tx-card" id="tx-capture" aria-labelledby="tx-capture-h">
+    <h3 id="tx-capture-h">따내기 <span class="tx-sport">바둑</span> <span class="tx-cnt">· 6문항</span></h3>
+    <p><strong>정의.</strong> 상대 돌의 활로를 모두 막아 판에서 들어내는 수입니다. 돌은 가로세로로 맞닿은 빈 교차점이 활로이고, 활로가 0이 되는 순간 잡힙니다. 바둑의 승부는 집으로 갈리지만, 입문 단계에서 손에 가장 먼저 붙는 감각이 이 따내기입니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>상대 그룹의 활로를 손가락으로 하나씩 셉니다. 넷이면 아직 멀고, 하나면 바로 다음 수가 표적입니다.</li>
+      <li>같은 돌이라도 자리에 따라 숨이 다릅니다. 판 가운데는 활로가 넷, 변에 붙으면 셋, 귀 모서리는 둘뿐입니다. 변과 귀의 돌이 잘 잡히는 이유입니다.</li>
+      <li>내가 메울 자리에 두었을 때 <em>내</em> 돌의 활로가 0이 되지 않는지 확인합니다. 자기 돌을 죽이는 자충수는 둘 수 없습니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#go-02">2번 · 한 점 따내기</a></li>
+      <li><a href="../#go-05">5번 · 귀에 몰린 세 점</a></li>
+      <li><a href="../#go-16">16번 · 2×2 네 점</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 모양이 그럴듯해 보이는 자리부터 두는 것입니다. 붙어 있는 돌은 활로를 함께 쓰기 때문에, 여러 점이 뭉쳐 있어도 한 자리로 전부 들어낼 수 있습니다. 몇 점이 잡히는지 세지 않고 두면 해설을 읽어도 왜 그 수가 정답인지 남지 않습니다.</p>
+    <a class="tx-drill" href="../?tactic=따내기">이 전술 문제 모아 풀기 →</a>
+  </article>
+
+  <article class="tx-card" id="tx-double-atari" aria-labelledby="tx-double-atari-h">
+    <h3 id="tx-double-atari-h">양단수 <span class="tx-sport">바둑</span> <span class="tx-cnt">· 4문항</span></h3>
+    <p><strong>정의.</strong> 한 수로 서로 다른 두 그룹을 동시에 단수에 몰아넣는 수입니다. 상대는 한쪽밖에 이을 수 없으므로 다른 쪽을 내주게 됩니다. 한 수로 두 개의 위협을 만드는 셈이라, 바둑에서 가장 자주 나오는 이득의 모양입니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>떨어져 있는 두 상대 그룹이 <strong>함께 쓰는 빈 자리</strong>가 있는지 봅니다. 그 자리를 차지하면 두 그룹의 활로가 각각 하나씩 줄어듭니다.</li>
+      <li>두 그룹이 이미 단수에 가까운지 확인합니다. 활로가 둘인 그룹이라야 한 수로 단수가 됩니다.</li>
+      <li>내가 그 자리에 둔 돌의 활로를 확인합니다. 상대 진영 한가운데라면 되잡히지 않는지까지 봐야 합니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#go-01">1번 · 두 점을 동시에</a></li>
+      <li><a href="../#go-07">7번 · 두 그룹 동시 양단수</a></li>
+      <li><a href="../#go-17">17번 · 위아래 두 점</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 두 상대 돌을 <em>이어 주는</em> 자리를 먼저 차지하는 것입니다. 그 자리는 두 돌이 함께 쓰던 활로라서, 채우면 오히려 상대 뭉치의 숨을 끊어 주면서 내 돌만 약해집니다. 이어 주는 자리와 동시에 단수하는 자리는 다릅니다.</p>
+    <a class="tx-drill" href="../?tactic=양단수">이 전술 문제 모아 풀기 →</a>
+  </article>
+
+  <article class="tx-card" id="tx-atari-dead" aria-labelledby="tx-atari-dead-h">
+    <h3 id="tx-atari-dead-h">단수로 몰기 <span class="tx-sport">바둑</span> <span class="tx-cnt">· 2문항</span></h3>
+    <p><strong>정의.</strong> 단수를 걸되, 상대가 이어도 살아나지 못하는 자리로 몰아 다음 수에 잡는 방법입니다. 상대 그룹의 연결점이 자충이 되는 자리라면 그 점은 상대가 스스로 메울 수 없습니다. 그때 남은 한 곳을 먼저 막으면 그룹은 그대로 죽습니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>상대 그룹의 활로가 둘 남았을 때, 그 둘 중 하나가 상대에게 자충인지 확인합니다. 자충 자리는 상대의 후보에서 자동으로 빠집니다.</li>
+      <li>세 점 이상 뭉친 그룹은 활로가 겉둘레에만 생깁니다. 안쪽 빈 자리는 대개 자충입니다.</li>
+      <li>단수를 거는 순서를 봅니다. 상대가 메울 수 있는 쪽을 먼저 막고, 메울 수 없는 쪽을 남겨야 합니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#go-06">6번 · 자충수 함정</a></li>
+      <li><a href="../#go-15">15번 · 석 점 단수</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 상대가 이어서 살 수 있는 쪽으로 먼저 단수를 거는 것입니다. 그러면 상대는 이어서 활로를 늘리고, 내가 쓴 한 수만 손해가 됩니다. 단수를 걸기 전에 ‘상대가 이 자리를 메울 수 있나’를 먼저 묻는 습관이 필요합니다.</p>
+    <a class="tx-drill" href="../?tactic=단수로 몰기">이 전술 문제 모아 풀기 →</a>
+  </article>
+
+  <article class="tx-card" id="tx-life-death" aria-labelledby="tx-life-death-h">
+    <h3 id="tx-life-death-h">사활 <span class="tx-sport">바둑</span> <span class="tx-cnt">· 4문항</span></h3>
+    <p><strong>정의.</strong> 한 그룹이 살아 있는지 죽어 있는지를 ‘두 눈’으로 판정하는 것입니다. 진짜 집 두 개가 있으면 상대가 한쪽을 메워도 다른 집이 남아 그룹은 살아 있습니다. 반대로 집이 하나로 이어지면 상대가 그 안에 들어와 전부 들어낼 수 있습니다. 내 그룹에 두 눈을 만드는 문제와, 상대 그룹을 죽이는 문제가 짝을 이룹니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>집이 될 빈 자리가 몇 칸인지 셉니다. 세 칸이 나란히 있으면 <strong>한가운데</strong>가 급소입니다.</li>
+      <li>내 차례면 그 한가운데에 두어 좌우(또는 위아래)를 갈라 두 눈을 만듭니다. 상대 그룹이면 반대로 그 한가운데에 들어가 두 눈이 생기지 못하게 합니다(나카데).</li>
+      <li>양 끝에 두면 남은 두 칸이 한 집으로 이어집니다. 집 하나는 눈이 아닙니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#go-08">8번 · 3집 궁도, 두 눈</a></li>
+      <li><a href="../#go-14">14번 · 왼변 3집</a></li>
+      <li><a href="../#go-18">18번 · 아래변 세 집</a></li>
+      <li><a href="../#go-10">10번 · 나카데로 죽이기</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 세 칸의 끝에 두어 ‘집이 생겼다’고 여기는 것입니다. 끝에 두면 남은 두 칸이 이어져 한 집이 되고, 상대가 그 안에 들어오면 그대로 죽습니다. 또 하나, 상대 그룹을 죽이는 자리에서 집을 메우는 것과 들어가는 것을 헷갈리는 경우입니다. 죽이는 쪽은 상대가 두 눈을 만들지 못하게 하는 한 점입니다.</p>
+    <a class="tx-drill" href="../?tactic=사활">이 전술 문제 모아 풀기 →</a>
+  </article>
+
+  <article class="tx-card" id="tx-ko" aria-labelledby="tx-ko-h">
+    <h3 id="tx-ko-h">패 <span class="tx-sport">바둑</span> <span class="tx-cnt">· 3문항</span></h3>
+    <p><strong>정의.</strong> 서로 한 점씩 따내는 모양이 되풀이되는 자리입니다. 상대 한 점을 따내는 동시에 내가 놓은 돌도 활로가 하나만 남으면, 상대가 곧바로 되따낼 수 있습니다. 그런데 그 되따내기가 성립하면 판이 따내기 직전과 똑같이 돌아가므로, 규칙이 즉시 되따내기를 막습니다. 상대는 다른 곳에 한 수를 써야 하고, 그래서 패는 상대에게 응수를 강요하는 힘이 됩니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>상대의 한 점이 단수인지 봅니다. 그 한 점이 잡히면 판이 어떻게 바뀌는지 머릿속에 그립니다.</li>
+      <li>그 점을 따내는 자리에 놓았을 때 <em>내</em> 돌의 활로가 몇 개인지 셉니다. 하나면 패가 됩니다.</li>
+      <li>패가 되면 상대가 다른 곳에 두는 동안 내가 그 패를 다시 따낼 준비를 합니다. 패를 이기는 것은 결국 패를 쓸 곳이 있는지 싸움입니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#go-09">9번 · 패 만들기</a></li>
+      <li><a href="../#go-13">13번 · 변에서 만드는 패</a></li>
+      <li><a href="../#go-19">19번 · 3선에서 만드는 패</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 잡을 수 있는 돌을 그냥 잡아 버리는 것입니다. 잡는 대신 패를 만들면 상대에게 한 수를 더 강요할 수 있고, 그 한 수가 판의 다른 곳에서 이득이 됩니다. 반대로 상대가 패를 걸었을 때 무조건 받아 주는 것도 손해입니다. 패는 ‘받을 값’이 있을 때만 받습니다.</p>
+    <a class="tx-drill" href="../?tactic=패">이 전술 문제 모아 풀기 →</a>
+  </article>
+</section>
+
+<section class="tx-section" aria-labelledby="tx-chess">
+  <h2 id="tx-chess">체스 — 도망칸을 세는 세 전술</h2>
+  <p class="tx-lead">체스는 기물마다 움직이는 길이 달라서, 전술도 ‘어느 기물이 어느 칸을 겨누는가’로 정리됩니다. 세 전술 모두 킹의 도망칸과 지키는 기물을 세는 일에서 시작합니다.</p>
+
+  <article class="tx-card" id="tx-mate" aria-labelledby="tx-mate-h">
+    <h3 id="tx-mate-h">체크메이트 <span class="tx-sport">체스</span> <span class="tx-cnt">· 14문항</span></h3>
+    <p><strong>정의.</strong> 킹이 체크를 피할 수 없는 상태입니다. 세 가지가 동시에 성립해야 합니다. 킹이 갈 칸이 없고, 다른 기물이 체크를 막을 수 없고, 체크한 기물을 잡을 수도 없어야 합니다. 하나라도 남으면 그것은 체크일 뿐 메이트가 아닙니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>킹 주변 여덟 칸을 하나씩 짚으며 도망칸을 셉니다. 판 가장자리에서는 칸 수가 줄어듭니다.</li>
+      <li>각 도망칸을 내 기물이 지키고 있는지, 그리고 상대 기물이 그 칸을 지켜 주고 있는지 함께 봅니다. 지키는 기물이 있으면 그 칸에 붙이는 수는 통하지 않습니다.</li>
+      <li>상대 킹이 자기 기물에 둘러싸여 있으면(질식 메이트) 그 기물을 건드리지 않으면서 체크하는 수가 정답이 됩니다.</li>
+      <li>체크한 기물을 상대가 잡을 수 있는지 마지막으로 확인합니다. 내 기물이 지켜지고 있어야 메이트가 완성됩니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#chess-01">1번 · 백랭크 메이트</a></li>
+      <li><a href="../#chess-03">3번 · 질식 메이트</a></li>
+      <li><a href="../#chess-08">8번 · 발견 체크 메이트</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 체크부터 걸고 보는 것입니다. 체크는 상대의 응수를 좁혀 주는 대신 내 기물을 노출시킵니다. 또 킹 옆에 붙이는 수를 지키는 기물 없이 두는 경우가 많습니다. 붙이는 수는 반드시 다른 기물의 엄호가 있을 때만 통합니다.</p>
+    <a class="tx-drill" href="../?tactic=체크메이트">이 전술 문제 모아 풀기 →</a>
+  </article>
+
+  <article class="tx-card" id="tx-fork" aria-labelledby="tx-fork-h">
+    <h3 id="tx-fork-h">포크 <span class="tx-sport">체스</span> <span class="tx-cnt">· 3문항</span></h3>
+    <p><strong>정의.</strong> 한 기물이 두 기물을 동시에 공격하는 수입니다. 상대는 하나만 구할 수 있어 다른 하나를 잃습니다. 킹이 함께 걸리면 더 강합니다. 킹은 체크를 피해야 하므로 상대의 응수가 사실상 하나로 정해지고, 그다음 수에 남은 기물을 잡습니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>나이트라면 여덟 방향 중 어느 칸이 두 표적을 함께 겨누는지 봅니다. 나이트는 색이 다른 칸으로만 움직이므로 표적이 같은 색 칸에 있어야 합니다.</li>
+      <li>퀸·룩·비숍이라면 두 표적이 같은 줄에 있는지 확인합니다.</li>
+      <li>포크를 거는 자리가 상대 기물에 잡히지 않는지 확인합니다. 잡히면 포크가 아니라 기물을 내주는 수가 됩니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#chess-04">4번 · 나이트 로열 포크</a></li>
+      <li><a href="../#chess-14">14번 · 킹과 룩</a></li>
+      <li><a href="../#chess-17">17번 · 킹과 룩 나이트 포크</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 체크만 보고 포크를 놓치는 것입니다. 체크를 거는 수와 포크를 거는 수가 같은 자리일 때가 많습니다. 또한 킹을 피하게 한 뒤 남은 기물을 잡지 않고 다른 수를 두어 이득을 날리는 경우도 흔합니다. 포크는 다음 수까지가 한 묶음입니다.</p>
+    <a class="tx-drill" href="../?tactic=포크">이 전술 문제 모아 풀기 →</a>
+  </article>
+
+  <article class="tx-card" id="tx-skewer" aria-labelledby="tx-skewer-h">
+    <h3 id="tx-skewer-h">스큐어 <span class="tx-sport">체스</span> <span class="tx-cnt">· 2문항</span></h3>
+    <p><strong>정의.</strong> 앞에 있는 큰 기물을 공격해 비키게 만든 뒤, 같은 줄 뒤에 있는 기물을 잡는 수입니다. 포크가 ‘두 곳을 동시에 겨눠 하나를 얻는’ 것이라면, 스큐어는 ‘앞의 것을 쫓아내고 뒤의 것을 얻는’ 것입니다. 킹이 앞에 서 있으면 킹은 반드시 피해야 하므로 뒤의 기물은 확정으로 남습니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>킹과 퀸, 또는 킹과 룩이 같은 랭크·파일·대각선에 늘어서 있는지 봅니다.</li>
+      <li>내 룩이나 비숍이 그 줄에 들어갈 자리를 다른 내 기물이 지켜 주는지 확인합니다. 지켜지지 않으면 상대 킹이 그 기물을 잡습니다.</li>
+      <li>앞 기물이 비킬 칸을 세어 봅니다. 그 칸까지 내가 겨누고 있으면 이득이 더 커집니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#chess-05">5번 · 룩 스큐어로 퀸</a></li>
+      <li><a href="../#chess-19">19번 · 킹 뒤의 퀸</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 스큐어를 걸 자리를 지켜 주는 기물을 확인하지 않는 것입니다. 또 앞 기물이 비킨 뒤에 뒤 기물이 다른 곳으로 도망갈 수 있는지(줄을 벗어날 수 있는지) 세지 않으면, 한 수를 쓰고도 아무것도 얻지 못합니다.</p>
+    <a class="tx-drill" href="../?tactic=스큐어">이 전술 문제 모아 풀기 →</a>
+  </article>
+</section>
+
+<section class="tx-section" aria-labelledby="tx-janggi">
+  <h2 id="tx-janggi">장기 — 궁성 안에서 끝나는 외통수</h2>
+  <p class="tx-lead">장기는 궁이 궁성 아홉 칸을 벗어나지 못합니다. 막아야 할 칸이 적으니 한 수의 무게가 크고, 그래서 이 사이트의 장기 19문항은 모두 외통수 한 가지 전술로 짜여 있습니다.</p>
+
+  <article class="tx-card" id="tx-mate-janggi" aria-labelledby="tx-mate-janggi-h">
+    <h3 id="tx-mate-janggi-h">외통수 <span class="tx-sport">장기</span> <span class="tx-cnt">· 19문항</span></h3>
+    <p><strong>정의.</strong> 장기에서 궁이 장군을 피할 수 없게 만든 상태입니다. 체스와 달리 궁은 궁성 세 칸 너비의 아홉 칸 안에서만 움직이므로, 도망칸이 금방 줄어듭니다. 차 한 대가 궁성 옆줄을 자르고 다른 말이 남은 칸을 막으면 외통이 완성됩니다.</p>
+    <p class="tx-label">판에서 먼저 볼 것</p>
+    <ul>
+      <li>궁성을 세 칸씩 짚어 봅니다. 어느 칸이 내 말에 겨누이고, 어느 칸이 상대 말에 막혀 있는지 나눠 셉니다.</li>
+      <li>차는 직선으로 줄을 자릅니다. 궁성으로 통하는 세로줄과 가로줄 중 하나를 차가 차지하면 남는 칸이 절반으로 줄어듭니다.</li>
+      <li>포는 넘을 말이 하나 있어야 움직이고, 다른 포를 넘어갈 수는 없습니다. 그래서 포의 줄은 ‘넘는 말’이 사라지면 함께 바뀝니다.</li>
+      <li>마는 여덟 방향으로 움직이지만 바로 앞을 막는 말(멱)이 있으면 그쪽으로는 갈 수 없습니다. 상도 마찬가지로 길이 막히면 멀리 못 갑니다.</li>
+      <li>잡으면서 장군을 걸면 상대는 잡는 것과 피하는 것을 동시에 해야 합니다. 이런 수가 외통의 첫 수인 경우가 많습니다.</li>
+    </ul>
+    <p class="tx-label">예시 문제</p>
+    <ul class="tx-ex">
+      <li><a href="../#janggi-01">1번 · 차 두 개로 옆줄</a></li>
+      <li><a href="../#janggi-09">9번 · 포가 비켜 열리는 장군</a></li>
+      <li><a href="../#janggi-15">15번 · 차와 포의 양수겸장</a></li>
+      <li><a href="../#janggi-19">19번 · 마가 길목을 끊는 외통</a></li>
+    </ul>
+    <p class="tx-miss"><strong>흔한 실수.</strong> 장군만 걸고 도망칸을 세지 않는 것입니다. 장군을 걸었는데 궁이 한 칸 비키면 그 수는 공격이 아니라 시간을 준 것입니다. 또 궁성 밖에서 겨누는 차·포의 줄이 상대 말에 막혀 있는지 확인하지 않는 경우가 많습니다. 겨누는 줄은 말 하나로 끊깁니다.</p>
+    <a class="tx-drill" href="../?tactic=외통수">이 전술 문제 모아 풀기 →</a>
+  </article>
+</section>
+
+<section class="tx-section" aria-labelledby="tx-order">
+  <h2 id="tx-order">어떤 순서로 익히면 좋을까</h2>
+  <p>전술은 이름을 외우는 것보다 순서를 몸에 붙이는 편이 오래갑니다. 바둑은 <strong>따내기 → 양단수 → 단수로 몰기 → 사활 → 패</strong> 순서가 자연스럽습니다. 활로를 세는 일에서 시작해 두 그룹을 함께 보는 눈으로 넓어지고, 마지막에 집과 반복 규칙을 다룹니다. 체스는 <strong>체크메이트 → 포크 → 스큐어</strong> 순서가 좋습니다. 도망칸을 세는 일이 세 전술의 공통 바탕이기 때문입니다. 장기는 외통수 하나로 시작해, 궁성과 말이 막는 길에 익숙해진 뒤 다른 전술로 넓히면 됩니다.</p>
+  <p>바둑을 처음 시작한다면 <a href="../go-practice/">바둑 공격·수비 10수</a>가 활로 세기부터 안내하고, 체스는 <a href="../chess-practice/">체스 공격·수비 10수</a>, 규칙이 낯설다면 <a href="../janggi-beginner/">장기 입문 5수</a>에서 시작하는 편이 편합니다. 코스를 마친 뒤 이 사전으로 돌아오면, 문제에서 만난 전술 이름이 훨씬 익숙하게 읽힙니다.</p>
+</section>
+
+<section class="tx-section" aria-labelledby="tx-faq-head">
+  <h2 id="tx-faq-head">자주 묻는 질문</h2>
+  <dl class="tx-faq">
+    <dt>문제 화면의 전술 이름과 여기 이름이 같은가요?</dt>
+    <dd>같습니다. 정답을 맞힌 뒤 나오는 ‘핵심 전술’ 버튼과 문제 목록의 전술 칩에 이 사전과 같은 이름이 쓰입니다. 칩을 누르면 그 전술의 문제만 이어서 나옵니다.</dd>
+    <dt>같은 전술만 계속 풀어도 되나요?</dt>
+    <dd>됩니다. 한 전술을 서너 문제 풀면 그 모양이 눈에 익습니다. 다만 종목이 바뀌면 같은 원리도 다르게 보이므로, 바둑의 단수와 체스의 체크, 장기의 장군을 한 번씩 견주어 보면 강제수를 찾는 감각이 훨씬 또렷해집니다.</dd>
+    <dt>전술별 문항 수는 늘어나나요?</dt>
+    <dd>2026-12-16 기준 바둑·체스·장기 각 19문항, 모두 57문항입니다. 문항이 늘면 위 표의 숫자도 함께 고칩니다.</dd>
+    <dt>모르는 전술이 나오면 어떻게 하나요?</dt>
+    <dd>정의만 읽는 것보다 예시 문제를 먼저 풀고 해설을 읽는 편이 오래 남습니다. 힌트는 감점이 없으니 힌트로 방향을 잡고 정답 뒤 해설에서 내가 본 후보와 다른 후보가 왜 틀렸는지 비교해 보세요.</dd>
+    <dt>풀이 기록이 서버로 올라가나요?</dt>
+    <dd>아니요. 푼 문제와 연속 일수는 브라우저에만 저장되고 서버로 보내지 않습니다. 회원가입도 없습니다.</dd>
+  </dl>
+  <p class="tx-src">문항과 해설의 규칙 근거는 한국기원 바둑 규칙, FIDE Laws of Chess, 한국 장기 정식 규칙을 따랐습니다.</p>
+</section>
+
+<section class="go-learn" aria-labelledby="tx-learn" style="margin-top:18px;padding-top:12px;border-top:1px solid var(--line)">
+  <h2 id="tx-learn" style="font-size:1rem;margin:0 0 4px">이어서 풀기</h2>
+  <nav class="tx-nav" aria-label="이어서 풀기">
+    <a href="../">57문항 전체 풀기</a>
+    <a href="../go-practice/">바둑 공격·수비 10수</a>
+    <a href="../chess-practice/">체스 공격·수비 10수</a>
+    <a href="../janggi-beginner/">장기 입문 5수</a>
+    <a href="../janggi-defense/">장기: 내 궁 살리기</a>
+    <a href="https://www.youtube.com/playlist?list=PLY7qET3F1Q2o" target="_blank" rel="noopener noreferrer">영상으로 배우기 · 바둑 강의 (새 탭)</a>
+  </nav>
+</section>
+<footer>전술의 정의와 예시는 이 사이트의 57문항을 기준으로 정리했습니다. <a href="../">바둑·체스·장기 한 수 미니</a></footer>
+</main>
+<!-- notopened 표준 신뢰 푸터 (4종) -->
+<footer class="trust-footer" aria-label="사이트 신뢰 안내">
+  <nav aria-label="사이트 안내">
+    <a href="/about/">소개</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+    <a href="/contact/">문의</a>
+  </nav>
+  <nav class="trust-footer-channels" aria-label="공식 채널">
+    <a href="https://www.youtube.com/@notopened" target="_blank" rel="noopener noreferrer">유튜브 @notopened</a>
+    <a href="https://blog.naver.com/penta309" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+  </nav>
+</footer>
+</body></html>
