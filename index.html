@@ -1123,6 +1123,10 @@ body {
   .board-caption { text-align: left; margin-top: 2px; }
   .action-row, .share-row { max-width: none; }
   .next-routes .route-grid { grid-template-columns: 1fr; }
+  /* 2026-12-16 18시: 700~999px에서 '결과 공유하기'가 69~87px로 눌려 글자가 버튼 밖으로 삐져나오던 것 — 공유 버튼을 한 줄로 */
+  .share-row { flex-wrap: wrap; }
+  .share-row .btn-share { white-space: normal; }
+  .share-row #shareBtn { flex: 1 1 100%; }
 }
 </style>
 
