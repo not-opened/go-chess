@@ -717,6 +717,15 @@ body {
   color: var(--accent);
   background: transparent;
 }
+/* 2026-12-18 3차: 결과 카드 이미지(PNG) 저장 버튼 — Canvas로 그린 카드를 파일로 내려받음 */
+.btn-share-save {
+  flex: 1 1 auto;
+  color: #101827;
+  border-color: #38bdf8;
+  background: linear-gradient(160deg, #7dd3fc, #38bdf8);
+}
+.btn-share-save[disabled] { opacity: .6; cursor: default; }
+.btn-share-save.is-busy { filter: saturate(.6); }
 
 .affiliate-section { margin-bottom: 16px; }
 
@@ -1093,6 +1102,7 @@ body {
   .feedback-actions button.fb-primary { flex: 1 1 100%; order: -1; }
   .share-row { display: grid; grid-template-columns: 1fr 1fr; }
   .share-row #shareBtn { grid-column: 1 / -1; }
+  .share-row #savePngBtn { grid-column: 1 / -1; }
   .btn-share, .btn-share-link { white-space: normal; font-size: 0.82rem; }
   .feedback-meta { gap: 4px; }
   .fb-pill { font-size: 0.66rem; padding: 3px 8px; }
@@ -1126,7 +1136,7 @@ body {
   /* 2026-12-16 18시: 700~999px에서 '결과 공유하기'가 69~87px로 눌려 글자가 버튼 밖으로 삐져나오던 것 — 공유 버튼을 한 줄로 */
   .share-row { flex-wrap: wrap; }
   .share-row .btn-share { white-space: normal; }
-  .share-row #shareBtn { flex: 1 1 100%; }
+  .share-row #shareBtn, .share-row #savePngBtn { flex: 1 1 100%; }
 }
 </style>
 
@@ -1415,6 +1425,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       </div>
       <div class="share-row">
         <button type="button" class="btn-share" id="shareBtn">결과 공유하기</button>
+        <button type="button" class="btn-share btn-share-save" id="savePngBtn">🖼️ 결과 카드 이미지 저장(PNG)</button>
         <button type="button" class="btn-share btn-share-link" id="shareLinkBtn">문제 링크 공유</button>
         <button type="button" class="btn-share btn-share-link" id="challengeQuickBtn">📨 도전장 보내기</button>
       </div>
@@ -1510,7 +1521,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       <h2 id="hubCompareTitle">바둑·체스·장기 한눈 비교 — 무엇부터 시작할까</h2>
       <p>세 종목 모두 ‘지금 놓인 판에서 다음 한 수’를 고르는 놀이지만, 판에서 무엇을 보고 이기는지가 다릅니다. 아래 표로 판의 크기와 목표, 한 수에서 먼저 볼 것을 비교한 뒤, 이어지는 입문 코스 선택 가이드와 수읽기 원칙으로 첫 종목과 첫 문제를 정해 보세요. 이 사이트의 판은 정식 대국판이 아니라 한 수를 연습하도록 줄인 축소판입니다.</p>
       <p class="hc-note" id="hcTableNote">2026-12-16 기준, 이 사이트의 57문항을 세 종목으로 비교한 표입니다.</p>
-  <p>세 종목의 공통점과 결정적 차이(집 계산과 킹·궁 잡기, 선후수·덤·빅장·무승부 규칙), 처음 시작할 종목 고르기, 한 수 퍼즐과 실전 대국의 차이, 흔한 입문자 실수 5가지는 <a href="./guides/basics/">바둑·체스·장기 입문 가이드</a>에 자세히 정리했습니다. 입문 가이드·전술 사전 9가지·연습 코스 4종을 어떤 순서로 보면 좋은지는 <a href="./guides/">가이드 모음</a>에 한자리에 묶어 두었습니다.</p>
+  <p>세 종목의 공통점과 결정적 차이(집 계산과 킹·궁 잡기, 선후수·덤·빅장·무승부 규칙), 처음 시작할 종목 고르기, 한 수 퍼즐과 실전 대국의 차이, 흔한 입문자 실수 5가지는 <a href="./guides/basics/">바둑·체스·장기 입문 가이드</a>에 자세히 정리했습니다. 한 종목만 깊게 보려면 <a href="./guides/chess-basics/">체스 입문 가이드</a>(기물 움직임·캐슬링·앙파상·체크메이트)와 <a href="./guides/janggi-basics/">장기 입문 가이드</a>(차림·궁성·포의 넘기·빅장·기물 점수)를 따로 두었고, 가이드·전술 사전 9가지·연습 코스 4종을 어떤 순서로 보면 좋은지는 <a href="./guides/">가이드 모음</a>에 한자리에 묶어 두었습니다.</p>
       <table class="hc-table" aria-labelledby="hcTableNote">
         <thead>
           <tr><th scope="col">구분</th><th scope="col">바둑 (Baduk)</th><th scope="col">체스 (Chess)</th><th scope="col">장기 (Janggi)</th></tr>
@@ -4614,6 +4625,8 @@ function init() {
   }
   const shareBtn = document.getElementById('shareBtn');
   if (shareBtn) shareBtn.addEventListener('click', shareResult);
+  const savePngBtn = document.getElementById('savePngBtn');
+  if (savePngBtn) savePngBtn.addEventListener('click', downloadResultImage);
   const shareLinkBtn = document.getElementById('shareLinkBtn');
   if (shareLinkBtn) shareLinkBtn.addEventListener('click', sharePuzzleLink);
   const info = kstDateKey();
@@ -4970,6 +4983,33 @@ function buildShareImage() {
     return new Promise(function (resolve) {
       canvas.toBlob(function (blob) { resolve(blob); }, 'image/png');
     });
+  });
+}
+
+function downloadResultImage() {
+  const btn = document.getElementById('savePngBtn');
+  if (btn) { btn.disabled = true; btn.classList.add('is-busy'); btn.textContent = '카드 그리는 중…'; }
+  const restore = function (msg) {
+    if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); btn.textContent = '🖼️ 결과 카드 이미지 저장(PNG)'; }
+    if (msg) showToast(msg);
+  };
+  buildShareImage().then(function (blob) {
+    if (!blob) { restore('이 브라우저에서는 이미지 저장이 안 됩니다'); return; }
+    const p = current();
+    const name = 'notopened-go-chess' + (p && p.id ? '-' + String(p.id).replace(/[^a-zA-Z0-9-]/g, '') : '') + '.png';
+    let url = '';
+    try { url = URL.createObjectURL(blob); } catch (e) { restore('이 브라우저에서는 이미지 저장이 안 됩니다'); return; }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    restore('결과 카드를 PNG로 저장했어요');
+  }).catch(function () {
+    restore('이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요');
   });
 }
 
