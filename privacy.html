@@ -60,6 +60,12 @@
     strong { color: var(--text); }
     a { color: var(--accent); }
     .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 700; text-decoration: none; }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+    .jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border-radius: 999px;
+              border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .jump a:hover, .jump a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .jump a:last-child, .jump a:nth-last-child(2) { border-color: rgba(56,189,248,0.45); color: var(--accent); }
+    section { scroll-margin-top: 12px; }
     footer { text-align: center; font-size: 0.74rem; color: var(--muted); }
     .footer-links { display: flex; justify-content: center; gap: 4px 14px; flex-wrap: wrap; margin-bottom: 8px; }
     .footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -83,8 +89,16 @@
       <p>바둑·체스·장기 한 수 미니의 개인정보 안내</p>
     </header>
 
+    <nav class="jump" aria-label="이 안내에서 바로가기">
+      <a href="#where">정본 방침</a>
+      <a href="#stored">브라우저 저장 항목</a>
+      <a href="#ads">광고·배너</a>
+      <a href="https://notopened.com/privacy/">정본 전문 →</a>
+      <a href="https://notopened.com/contact/">문의 →</a>
+    </nav>
+
     <section>
-      <h2>0. 이 안내의 위치 — 정본과 함께 보기</h2>
+      <h2 id="where">0. 이 안내의 위치 — 정본과 함께 보기</h2>
       <p>notopened.com 전체에 적용되는 기준은 <a href="https://notopened.com/privacy/"><strong>개인정보처리방침(정본)</strong></a>입니다. 이 페이지는 그중 <strong>바둑·체스·장기 한 수 미니(/go-chess/)</strong>가 브라우저에 무엇을 남기고, 배너와 광고 스크립트가 무엇을 하는지만 더 자세히 적은 서비스별 안내입니다. 두 문서가 다르게 보이면 정본을 따릅니다.</p>
       <p>페이지별 저장 항목 표는 <a href="https://notopened.com/about/#data">사이트 소개</a>에, 개인정보 관련 질문과 열람·정정·삭제 요청은 <a href="https://notopened.com/contact/">문의(/contact/)</a>에 있습니다. 서비스 이용 조건은 <a href="https://notopened.com/terms/">이용약관</a>에 적혀 있습니다.</p>
     </section>
@@ -95,7 +109,7 @@
     </section>
 
     <section>
-      <h2>2. 브라우저에만 남는 기록</h2>
+      <h2 id="stored">2. 브라우저에만 남는 기록</h2>
       <p>푼 문제 목록과 '오늘의 한 수' 완료 여부는 서버로 보내지 않고 <strong>이용자 브라우저의 로컬 저장소에만</strong> 남습니다. 다시 방문했을 때 어디까지 풀었는지 보여 주는 용도이며, 브라우저에서 사이트 데이터를 지우면 함께 사라집니다.</p>
       <p>브라우저 저장소에 남는 이름과 내용은 아래가 전부입니다. 이름은 알아보기 쉽게 붙인 것이라 나중에 바뀔 수 있고, 이름이 바뀌어도 담기는 내용과 '서버로 보내지 않는다'는 원칙은 그대로입니다.</p>
       <ul style="margin:0 0 12px; padding-left:1.1em; color:var(--muted); line-height:1.65;">
@@ -106,13 +120,14 @@
         <li style="margin-bottom:6px;"><strong>gochess.today.v1 · gochess.days.v1</strong> — 오늘 푼 문제 표시와 최근 7일 날짜별 푼 문제 수</li>
         <li style="margin-bottom:6px;"><strong>gochess.stats.v1</strong> — 푼 문제 수, 한 번에 맞힌 수, 힌트를 본 횟수의 합계</li>
         <li style="margin-bottom:6px;"><strong>gochess.course.v1</strong> — 연습 코스 4종(바둑 공격·수비, 체스 공격·수비, 장기 입문, 장기 궁 살리기)의 푼 문제 번호</li>
-        <li><strong>notopened.board.wrong.v1.&lt;코스&gt;</strong> — 연습 코스에서 틀린 선택(같은 문제를 다시 골라 풀 때 씁니다)</li>
+        <li style="margin-bottom:6px;"><strong>notopened.board.wrong.v1.&lt;코스&gt;</strong> — 연습 코스에서 틀린 선택(같은 문제를 다시 골라 풀 때 씁니다)</li>
+        <li><strong>gochess.onequiz.v1</strong> — 메인의 「오늘의 1수」 상식 퀴즈에서 오늘 고른 보기와 정답 여부, 연속 정답 일수(날짜가 바뀌면 새 문제로 넘어갑니다)</li>
       </ul>
       <p>이 기록은 모두 이 기기·이 브라우저에만 남고 계정과 이어지지 않습니다. 기기를 바꾸면 이어지지 않으며, 브라우저 설정에서 사이트 데이터를 지우면 함께 사라집니다.</p>
     </section>
 
     <section>
-      <h2>3. 쿠팡 파트너스 배너와 광고 스크립트</h2>
+      <h2 id="ads">3. 쿠팡 파트너스 배너와 광고 스크립트</h2>
       <p>서비스 자체는 푼 문제 기록을 서버로 보내지 않고, 자체 추적 스크립트를 쓰지 않습니다. 방문 통계를 위해 페이지별 하루 방문 수 합계만 집계하며, 그 집계에 쿠키·IP·개인정보는 저장하지 않습니다. 페이지에는 쿠팡 파트너스 배너가 하나 있습니다. 배너는 쿠팡 스크립트(<strong>ads-partners.coupang.com</strong>)로 불러오며, 배너가 표시되거나 눌리는 동안 쿠팡이 자체 쿠키를 저장할 수 있습니다. 배너 이미지와 상품 정보는 <strong>partners.coupangcdn.com</strong>에서, 노출과 클릭 집계는 <strong>logs-partners.coupang.com</strong>에서 처리됩니다. 배너 옆에는 「이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」라고 적습니다.</p>
       <p>페이지 머리에서는 구글 애드센스 스크립트(<strong>pagead2.googlesyndication.com</strong>, 게시자 아이디 ca-pub-8827877441685174)도 불러옵니다. 화면에 광고 칸이 아직 없더라도 이 스크립트 때문에 Google이 제3자 쿠키를 저장하거나 읽을 수 있고, 그 쿠키는 광고를 보여주고 얼마나 보였는지 재는 데 쓰일 수 있습니다. 맞춤 광고는 <a href="https://adssettings.google.com" rel="noopener">Google 광고 설정</a>에서 끌 수 있고, 쿠키 사용 방식은 <a href="https://policies.google.com/technologies/ads" rel="noopener">Google 광고 쿠키 안내</a>에 나와 있습니다. 광고와 관련된 정보의 보관·처리는 운영자가 아닌 Google의 정책을 따릅니다.</p>
     </section>
@@ -125,7 +140,7 @@
     <section>
       <h2>5. 문의</h2>
       <p>서비스 관련 문의는 <a href="https://notopened.com/contact/">문의(/contact/)</a>로 보내 주세요. 개인정보와 관련한 질문과 열람·정정·삭제 요청도 같은 곳에서 받습니다. 소스와 공개 이슈는 notopened(<a href="https://github.com/not-opened">github.com/not-opened</a>)에서 볼 수 있습니다.</p>
-      <p>이 방침은 2026년 11월 26일부터 적용했고, 최근 개정일은 <strong>2026년 12월 16일</strong>입니다. 2026년 12월 16일에 브라우저 저장 항목을 저장 이름까지 적어 정리하고, 정본 방침·문의(/contact/)로 가는 길과 애드센스 스크립트가 쓰는 쿠키 설명을 함께 보강했습니다. 처리 내용이 바뀌면 이 페이지와 <a href="https://notopened.com/privacy/">개인정보처리방침(정본)</a>에 함께 반영합니다.</p>
+      <p>이 방침은 2026년 11월 26일부터 적용했고, 최근 개정일은 <strong>2026년 12월 18일</strong>입니다. 2026년 12월 16일에 브라우저 저장 항목을 저장 이름까지 적어 정리하고, 정본 방침·문의(/contact/)로 가는 길과 애드센스 스크립트가 쓰는 쿠키 설명을 함께 보강했습니다. 2026년 12월 18일에는 메인에 「오늘의 1수」 상식 퀴즈를 더하면서 그 기록(<strong>gochess.onequiz.v1</strong>)을 저장 항목 표에 추가하고, 이 페이지 위쪽에 정본·저장 항목·광고·문의로 바로 가는 짧은 바로가기를 두었습니다. 처리 내용이 바뀌면 이 페이지와 <a href="https://notopened.com/privacy/">개인정보처리방침(정본)</a>에 함께 반영합니다.</p>
       <a class="back" href="./">← 퍼즐로 돌아가기</a>
     </section>
 

@@ -1235,6 +1235,42 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<style id="onequiz-1218">
+.onequiz { margin: 4px 0 14px; padding: 15px 16px 13px; border: 1px solid rgba(250,204,21,.34); border-radius: 16px;
+  background: linear-gradient(160deg, rgba(250,204,21,.09), rgba(19,34,58,.72) 58%); }
+.onequiz-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.onequiz-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .02em; color: #facc15; }
+.onequiz h2 { font-size: 1.02rem; margin: 2px 0 0; }
+.onequiz-sub { margin: 5px 0 0; font-size: .82rem; color: #9db0cd; line-height: 1.5; }
+.onequiz-tag { display: inline-block; margin: 11px 0 6px; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid rgba(157,176,205,.4); font-size: .72rem; font-weight: 800; color: #cfe6ff; }
+.onequiz-q { margin: 0 0 10px; font-size: .96rem; line-height: 1.55; color: #fff; word-break: keep-all; }
+.onequiz-opts { display: grid; gap: 7px; }
+.onequiz-opt { display: flex; gap: 9px; align-items: flex-start; width: 100%; min-height: 44px; padding: 9px 12px;
+  text-align: left; border: 1px solid rgba(157,176,205,.34); border-radius: 12px; background: rgba(24,34,57,.9);
+  color: #e8eefc; font-size: .88rem; font-weight: 650; line-height: 1.45; cursor: pointer; font-family: inherit; }
+.onequiz-opt b { flex: 0 0 auto; color: #facc15; font-weight: 800; }
+.onequiz-opt:hover, .onequiz-opt:focus-visible { border-color: #facc15; }
+.onequiz-opt.is-right { border-color: #22c55e; background: rgba(34,197,94,.16); }
+.onequiz-opt.is-wrong { border-color: #f87171; background: rgba(248,113,113,.14); }
+.onequiz-opt[disabled] { cursor: default; opacity: 1; }
+.onequiz-opt.is-dim { opacity: .62; }
+.onequiz-result { margin-top: 11px; padding: 11px 13px; border-radius: 12px; background: rgba(16,25,40,.86);
+  border: 1px solid rgba(157,176,205,.26); font-size: .85rem; line-height: 1.6; color: #dfe7f2; }
+.onequiz-result strong { display: block; margin-bottom: 3px; font-size: .88rem; }
+.onequiz-result.is-right strong { color: #7ee2a8; }
+.onequiz-result.is-wrong strong { color: #fca5a5; }
+.onequiz-result a { display: inline-flex; align-items: center; min-height: 34px; margin-top: 6px; color: #7dd3fc; font-weight: 800; }
+.onequiz-foot { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between;
+  margin-top: 11px; padding-top: 9px; border-top: 1px dashed rgba(157,176,205,.26); font-size: .76rem; color: #9db0cd; }
+.onequiz-foot a { display: inline-flex; align-items: center; min-height: 34px; color: #facc15; font-weight: 800; text-decoration: none; }
+.onequiz-foot a:hover, .onequiz-foot a:focus-visible { text-decoration: underline; }
+@media (max-width: 380px) {
+  .onequiz { padding: 13px 12px 11px; }
+  .onequiz-q { font-size: .92rem; }
+  .onequiz-opt { font-size: .84rem; padding: 8px 10px; }
+}
+</style>
 </head>
 <body>
   <main class="container">
@@ -1266,6 +1302,22 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         </span>
       </button>
     </header>
+
+    <section class="onequiz" id="oneQuiz" aria-labelledby="oneQuizTitle">
+      <div class="onequiz-head">
+        <span class="onequiz-kicker" id="oneQuizKicker">🗓️ 오늘의 1수</span>
+        <h2 id="oneQuizTitle">입문 상식 퀴즈 — 하루 한 문제</h2>
+      </div>
+      <p class="onequiz-sub">바둑·체스·장기 규칙에서 가장 많이 헷갈리는 것을 하나씩. 보기를 누르면 정답과 해설이 바로 나오고, 해설 끝에 그 개념을 직접 두어 볼 코스가 이어집니다.</p>
+      <span class="onequiz-tag" id="oneQuizTag">바둑</span>
+      <h3 class="onequiz-q" id="oneQuizQ">문제를 불러오는 중…</h3>
+      <div class="onequiz-opts" id="oneQuizOpts" role="group" aria-label="보기 고르기"></div>
+      <div class="onequiz-result" id="oneQuizResult" hidden></div>
+      <div class="onequiz-foot">
+        <span id="oneQuizStreak" role="status" aria-live="polite">오늘의 1수 — 아직 안 풀었어요</span>
+        <a href="./guides/">입문 가이드 모음 →</a>
+      </div>
+    </section>
 
     <nav class="filter-bar" id="typeFilters" aria-label="종목 필터">
       <button type="button" class="filter-chip active" data-type="all">전체 57</button>
@@ -5064,5 +5116,102 @@ if (typeof window !== 'undefined') {
     <a href="https://blog.naver.com/penta309" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
   </nav>
 </footer>
+<script id="onequiz-1218-js">
+(function () {
+  'use strict';
+  var Q = [{"tag": "바둑", "q": "바둑에서 내 돌이 살아 있는지를 결정하는 것은 무엇일까요?", "opts": ["돌에 붙은 빈 교차점(활로)의 수", "돌의 개수", "모아 둔 집의 크기"], "a": 0, "ex": "돌에 붙은 빈 교차점이 모두 상대에게 막히면 그 돌은 잡힙니다. 모서리와 변의 돌은 붙은 교차점이 적어 같은 모양이라도 먼저 위협을 받습니다. 그래서 초보일수록 중앙보다 변에서 활로를 세는 연습이 먼저입니다.", "href": "./go-practice/", "label": "바둑 공격·수비 10수에서 활로 직접 세기"}, {"tag": "바둑", "q": "흑이 먼저 두는 이점을 메우려고 백에게 주는 점수를 무엇이라 하나요?", "opts": ["패", "덤", "빅"], "a": 1, "ex": "덤은 흑의 선수 이점을 보상하는 점수입니다. 한국·일본식 계가에서는 보통 6집 반, 중국식 집계법에서는 7집 반을 백에게 줍니다. 반 집이 붙는 이유는 무승부를 없애기 위해서입니다.", "href": "./guides/basics/", "label": "바둑·체스·장기 입문 가이드에서 계가 읽기"}, {"tag": "바둑", "q": "방금 상대 돌을 잡은 자리를 상대가 곧바로 되잡는 것을 막는 규칙은?", "opts": ["패(ko)", "사활", "축"], "a": 0, "ex": "같은 자리에서 바로 되잡으면 판이 같은 모양으로 끝없이 반복됩니다. 그래서 한 번 다른 곳에 두고 상대가 그 수를 받아 두면, 그때 원래 자리를 되잡을 수 있습니다. 이때 끼어드는 한 수를 패감이라고 부릅니다.", "href": "./guides/basics/", "label": "입문 가이드에서 패·빅·사활 구분하기"}, {"tag": "바둑", "q": "9줄 바둑판과 19줄 바둑판의 차이로 가장 알맞은 설명은?", "opts": ["19줄에서는 패가 생기지 않는다", "9줄에서는 덤을 주지 않는다", "19줄은 판이 넓어 초반에 세력이 크게 갈린다"], "a": 2, "ex": "9줄은 한 판이 10분 안쪽으로 끝나 수읽기와 전투를 익히기 좋고, 19줄은 넓은 판에서 세력과 집의 균형을 다투는 게임입니다. 규칙은 같고 판의 크기만 다르므로 입문자는 9줄로 감각을 만든 뒤 19줄로 옮겨 가면 됩니다.", "href": "./go-practice/", "label": "9줄 판에서 한 수씩 두어 보기"}, {"tag": "체스", "q": "체크메이트와 스테일메이트의 차이는 무엇인가요?", "opts": ["체크메이트는 킹이 공격받고 피할 수 없는 상태, 스테일메이트는 공격받지 않는데 둘 수가 없는 상태", "둘 다 무승부로 끝난다", "체크메이트는 체크를 두 번 받은 상태다"], "a": 0, "ex": "체크메이트는 그대로 경기가 끝나고, 스테일메이트는 규칙상 무승부입니다. 이기는 쪽이 되레 비기게 되는 대표적인 실수라, 상대 킹을 몰 때는 남은 칸을 미리 세어 두어야 합니다.", "href": "./chess-practice/", "label": "체스 공격·수비 10수에서 메이트 찾기"}, {"tag": "체스", "q": "캐슬링을 할 수 없는 경우는 어느 것일까요?", "opts": ["퀸이 이미 잡혔다", "킹이나 그쪽 룩이 이미 한 번 움직였다", "폰이 하나 승격했다"], "a": 1, "ex": "캐슬링은 킹과 룩이 모두 한 번도 움직이지 않았고, 둘 사이가 비어 있고, 킹이 체크 상태가 아니며, 지나가는 칸도 상대 공격을 받지 않을 때만 됩니다. 퀸이 없어졌거나 폰이 승격한 것은 조건과 관계가 없습니다.", "href": "./chess-practice/", "label": "체스 연습 코스 start"}, {"tag": "체스", "q": "폰이 마지막 줄에 도달하면 어떻게 될까요?", "opts": ["자동으로 퀸이 된다", "그 판이 무승부가 된다", "퀸·룩·비숍·나이트 중 원하는 기물로 승격한다"], "a": 2, "ex": "원하는 기물로 승격할 수 있어 같은 칸에 퀸을 둘 수도 있습니다. 대개는 퀸을 고르지만, 나이트로 승격해 체크를 걸어야 이기는 장면도 있습니다. 승격을 잊고 폰으로 두면 그 한 수가 곧 역전이 됩니다.", "href": "./chess-practice/", "label": "체스 연습 코스에서 승격 장면 만나기"}, {"tag": "체스", "q": "기물 가치를 셈할 때 흔히 쓰는 기준으로 가장 알맞은 것은?", "opts": ["폰 1 · 나이트·비숍 3 · 룩 5 · 퀸 9", "폰 1 · 나이트 5 · 룩 3 · 퀸 6", "모든 기물이 같은 값이다"], "a": 0, "ex": "이 숫자는 절대 규칙이 아니라 교환을 견주기 위한 어림값입니다. 킹은 값이 없고 잡히면 끝나므로 셈에서 빼고, 나이트와 비숍은 위치에 따라 3보다 크게 값어치가 달라집니다. 기물을 바꿀 때 이 셈을 먼저 해 보는 습관이 초보 실수를 크게 줄입니다.", "href": "./guides/chess-basics/", "label": "체스 입문 가이드에서 기물 값 읽기"}, {"tag": "장기", "q": "장기에서 포가 움직이거나 상대 말을 잡으려면 어떻게 해야 하나요?", "opts": ["다른 말 하나를 넘어야 한다", "넘지 않고 바로 간다", "같은 편 말 두 개를 넘어야 한다"], "a": 0, "ex": "포는 반드시 다른 말 하나를 넘어야 움직일 수 있고, 그 넘는 말이 포이면 안 됩니다. 넘는 말이 없으면 제자리에 갇힌 셈이라, 포를 살리려면 주변에 넘을 말을 남겨 두어야 합니다.", "href": "./janggi-beginner/", "label": "장기 입문 5수에서 포 직접 두기"}, {"tag": "장기", "q": "장기의 마(馬)가 그 방향으로 움직이지 못하는 경우는?", "opts": ["궁성 안에 있을 때", "가는 방향 첫 칸(멱)에 다른 말이 있을 때", "상대 말을 잡으려 할 때"], "a": 1, "ex": "마는 뛰는 말이지만 출발점에서 한 칸 앞이 비어 있어야 합니다. 그 자리를 멱(다리)이라고 부르고, 막히면 옆이나 뒤로 돌아가야 합니다. 체스 나이트와 다른 점이라, 체스에 익숙한 사람이 가장 자주 틀리는 규칙입니다.", "href": "./janggi-beginner/", "label": "장기 입문 5수에서 마의 멱 확인하기"}, {"tag": "장기", "q": "장기의 궁(장군)은 판에서 어디까지 움직일 수 있나요?", "opts": ["판 전체", "자기 진영 절반", "궁성 아홉 점 안에서만"], "a": 2, "ex": "궁은 궁성 안에서 한 칸씩만 다닙니다. 그래서 궁성 밖에서 들어오는 장군을 막으려면 말을 세우거나 공격한 말을 잡는 수밖에 없고, 이 차이가 체스 킹과 장기를 가르는 핵심입니다.", "href": "./janggi-defense/", "label": "장기: 내 궁 살리기 5수"}, {"tag": "장기", "q": "장기의 비장(빅장) 규칙이란 무엇인가요?", "opts": ["두 궁이 사이에 아무것도 없이 마주 보면 안 된다", "궁 두 개를 한 수로 잡는다", "한 수를 두 번 연달아 둔다"], "a": 0, "ex": "두 궁 사이에 아무 말도 없이 마주 보는 모양은 금지입니다. 그래서 그 사이에 있는 말은 궁을 가리는 역할만으로도 묶이게 되고, 그 말을 움직이면 비장이 되어 둘 수 없는 경우가 생깁니다.", "href": "./guides/janggi-basics/", "label": "장기 입문 가이드에서 비장 읽기"}, {"tag": "바둑", "q": "바둑에서 ‘축’이란 무엇인가요?", "opts": ["판 전체를 세는 일", "상대 돌을 계단 모양으로 몰아 잡는 수순", "돌을 한 개만 두는 것"], "a": 1, "ex": "축은 상대 돌을 계단처럼 한 칸씩 몰아 잡는 수순입니다. 처음 몇 수가 맞으면 끝까지 잡히지만, 상대가 중간에 축머리 쪽에 돌을 두면 빠져나갑니다. 그래서 축이 성립하는지 확인하는 것을 축머리 보기라고 합니다.", "href": "./go-practice/", "label": "바둑 공격·수비 10수에서 축 연습"}, {"tag": "체스", "q": "앙파상(앙 파상)은 어떤 규칙인가요?", "opts": ["킹과 룩을 한 번에 움직이는 규칙", "폰이 두 칸 전진한 상대 폰을 지나치듯 잡는 규칙", "폰이 뒤로 갈 수 있는 규칙"], "a": 1, "ex": "상대 폰이 첫 두 칸을 한 번에 나와 내 폰 옆을 지나칠 때, 바로 그 한 수에 한해 지나친 칸에서 잡을 수 있습니다. 다음 수가 지나면 권리가 사라지므로, 기회가 온 순간에만 쓸 수 있는 특별한 수입니다.", "href": "./guides/chess-basics/", "label": "체스 입문 가이드에서 특수 규칙 정리"}, {"tag": "장기", "q": "장기에서 병(졸)이 갈 수 있는 방향은?", "opts": ["앞으로만", "앞과 옆으로, 뒤로는 못 간다", "모든 방향"], "a": 1, "ex": "병은 앞과 옆으로 한 칸씩 갈 수 있고 뒤로는 물러서지 못합니다. 중국 장기의 졸과 비슷하지만, 장기에서는 처음부터 옆으로도 갈 수 있어 초반 전개가 훨씬 빨라집니다.", "href": "./janggi-beginner/", "label": "장기 입문 5수에서 병 움직이기"}];
+  var KEY = 'gochess.onequiz.v1';
+  var elTag = document.getElementById('oneQuizTag');
+  var elQ = document.getElementById('oneQuizQ');
+  var elOpts = document.getElementById('oneQuizOpts');
+  var elRes = document.getElementById('oneQuizResult');
+  var elStreak = document.getElementById('oneQuizStreak');
+  var elKicker = document.getElementById('oneQuizKicker');
+  if (!elQ || !elOpts) return;
+
+  function kstDate() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function dayIndex(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000003;
+    return h % Q.length;
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function save(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function yesterday(s) {
+    var p = s.split('-');
+    var t = Date.UTC(+p[0], +p[1] - 1, +p[2]) - 86400000;
+    var d = new Date(t);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+
+  var today = kstDate();
+  var item = Q[dayIndex(today)];
+  var store = load();
+  var state = (store.date === today) ? store : { date: today, pick: null, ok: false, streak: store.streak || 0, lastDate: store.lastDate || '' };
+
+  elKicker.textContent = '🗓️ 오늘의 1수 · ' + (+today.slice(5, 7)) + '월 ' + (+today.slice(8)) + '일';
+  elTag.textContent = item.tag;
+  elQ.textContent = item.q;
+
+  function drawStreak() {
+    if (state.pick === null) {
+      elStreak.textContent = '오늘의 1수 — 아직 안 풀었어요' + (state.streak ? ' · 연속 ' + state.streak + '일 정답' : '');
+    } else if (state.ok) {
+      elStreak.textContent = '✅ 오늘 정답' + (state.streak ? ' · 연속 ' + state.streak + '일 정답' : '');
+    } else {
+      elStreak.textContent = '오늘은 아쉬웠어요 — 해설을 읽고 내일 다시' + (state.streak ? ' (연속 기록은 끊겼어요)' : '');
+    }
+  }
+
+  function drawOptions() {
+    elOpts.innerHTML = '';
+    item.opts.forEach(function (text, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'onequiz-opt';
+      b.innerHTML = '<b>' + ['①', '②', '③'][i] + '</b><span>' + text + '</span>';
+      if (state.pick !== null) {
+        b.disabled = true;
+        if (i === item.a) b.className += ' is-right';
+        else if (i === state.pick) b.className += ' is-wrong';
+        else b.className += ' is-dim';
+      } else {
+        b.addEventListener('click', function () { answer(i); });
+      }
+      elOpts.appendChild(b);
+    });
+  }
+
+  function drawResult() {
+    if (state.pick === null) { elRes.hidden = true; elRes.innerHTML = ''; return; }
+    elRes.hidden = false;
+    elRes.className = 'onequiz-result ' + (state.ok ? 'is-right' : 'is-wrong');
+    elRes.innerHTML = '<strong>' + (state.ok ? '✅ 정답입니다' + (state.streak > 1 ? ' · 연속 ' + state.streak + '일' : '') : '❌ 아쉽지만, 이 기회에 정리해 두면 오래 갑니다') + '</strong>' +
+      '<span>' + item.ex + '</span><br>' +
+      '<a href="' + item.href + '">' + item.label + ' →</a>';
+  }
+
+  function answer(i) {
+    var ok = i === item.a;
+    var streak = 0;
+    if (ok) streak = (state.lastDate === yesterday(today) ? (state.streak || 0) : 0) + 1;
+    state = { date: today, pick: i, ok: ok, streak: ok ? streak : (state.streak || 0), lastDate: ok ? today : state.lastDate };
+    save(state);
+    drawOptions(); drawResult(); drawStreak();
+    if (elRes.scrollIntoView) { try { elRes.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+  }
+
+  drawOptions();
+  drawResult();
+  drawStreak();
+})();
+</script>
 </body>
 </html>
