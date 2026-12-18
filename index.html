@@ -1002,6 +1002,10 @@ body {
   .guide-notes { columns: 2; column-gap: 28px; }
   .guide-notes h2, .guide-notes h3 { column-span: all; }
   #puzzleCard .yt-playlist { margin-top: 24px; }
+  /* 2026-12-18 20시: 1000px 이상 2단 패널(340~516px)에서 결과 카드 PNG 저장 버튼이 더해진 뒤 '결과 공유하기'·PNG 버튼 글자가 눌려 이웃 버튼 위로 넘치던 것 — 공유 버튼을 전체 폭 두 줄로 */
+  .share-row { flex-wrap: wrap; }
+  .share-row .btn-share { white-space: normal; }
+  .share-row #shareBtn, .share-row #savePngBtn { flex: 1 1 100%; }
 }
 @media (min-width: 1280px) {
   .container { max-width: 1160px; }
