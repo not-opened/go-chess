@@ -36,6 +36,8 @@
     "isAccessibleForFree": true,
     "image": "https://notopened.com/go-chess/og.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": ["바둑·체스·장기 한 수 퍼즐 57문항", "오늘의 한 수와 입문 상식 퀴즈", "힌트와 오답 복습", "전술별 문제 모아 풀기", "핵심 전술에서 전술 사전 항목으로 바로 가기"],
+    "dateModified": "2026-12-19",
     "publisher": {
       "@type": "Organization",
       "name": "notopened",
@@ -1230,8 +1232,13 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
 .tactic-drill:hover { border-color: #facc15; }
 .tactic-drill:active { transform: scale(0.97); }
 .tactic-drill:focus-visible { outline: 2px solid #facc15; outline-offset: 2px; }
+/* 2026-12-19 새벽 2차: 핵심 전술 → 전술 사전 해당 항목으로 바로 가는 링크 */
+.tactic-dict { display: inline-flex; align-items: center; min-height: 34px; color: #bfdbfe; font-size: 0.76rem; font-weight: 800; text-decoration: underline; text-underline-offset: 0.18em; }
+.tactic-dict:hover, .tactic-dict:focus-visible { color: #ffffff; }
+.tactic-dict[hidden] { display: none; }
 @media (max-width: 440px) {
   .tactic-drill { margin-left: 0; width: 100%; text-align: center; }
+  .tactic-dict { flex: 1 1 100%; }
 }
 </style>
 <script defer src="/go-chess/course-progress.js?v=2"></script>
@@ -1429,7 +1436,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       <div class="play-panel">
       <button type="button" class="hint-btn" id="hintBtn" aria-expanded="false" aria-controls="hintBox">💡 힌트 보기</button>
       <div class="hint-box" id="hintBox" hidden></div>
-      <p class="tactic-line" id="tacticLine" hidden><span class="tactic-kicker">핵심 전술</span><span class="tactic-name" id="tacticName"></span><button type="button" class="tactic-drill" id="tacticDrill" hidden>이 전술 더 풀기 →</button></p>
+      <p class="tactic-line" id="tacticLine" hidden><span class="tactic-kicker">핵심 전술</span><span class="tactic-name" id="tacticName"></span><a class="tactic-dict" id="tacticDict" href="./tactics/" hidden>전술 사전에서 정의 보기 →</a><button type="button" class="tactic-drill" id="tacticDrill" hidden>이 전술 더 풀기 →</button></p>
       <button type="button" class="hint-btn" id="solutionBtn" hidden>🔁 정답 수로 복기하기</button>
 
       <div class="feedback-box" id="feedbackBox" role="region" aria-label="정오답 및 해설">
@@ -1636,7 +1643,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
         <li><strong>장기</strong> — 궁성의 세 칸과 포가 넘을 말을 함께 봅니다. 포는 넘을 말이 없으면 움직일 수 없습니다.</li>
       </ul>
       <h3>전술 이름이 낯설 때 — 전술 사전</h3>
-      <p>문제를 풀다가 ‘핵심 전술’에서 모르는 이름을 만나면 <a href="./tactics/">전술 사전</a>을 펼쳐 보세요. 따내기·양단수·단수로 몰기·사활·패·체크메이트·포크·스큐어·외통수 아홉 가지를 정의, 판에서 먼저 볼 것, 이 사이트의 실제 예시 문제와 함께 정리했습니다. 사전의 ‘이 전술 문제 모아 풀기’를 누르면 아래 문제 목록이 그 전술만 걸러진 채 열립니다.</p>
+      <p>문제를 풀다가 ‘핵심 전술’에서 모르는 이름을 만나면 <a href="./tactics/">전술 사전</a>을 펼쳐 보세요. 따내기·양단수·단수로 몰기·사활·패·체크메이트·포크·스큐어·외통수 아홉 가지를 정의, 판에서 먼저 볼 것, 이 사이트의 실제 예시 문제와 함께 정리했습니다. 문제 화면의 ‘핵심 전술’ 옆 <strong>‘전술 사전에서 정의 보기’</strong>를 누르면 그 전술 항목으로 바로 가고, 사전에는 이 브라우저에서 푼 문제 수(해결/전체)와 예시 문제의 ✓ 표시가 함께 나옵니다. 사전의 ‘남은 문제 모아 풀기’를 누르면 아래 문제 목록이 그 전술만 걸러진 채, 아직 안 푼 첫 문제부터 열립니다.</p>
 
       <h3>연습을 이어 가는 방법</h3>
       <p>하루에 세 문제면 충분합니다. 위쪽의 ‘오늘의 한 수’로 하루 한 문제를 풀고, 남는 시간에 같은 종목 두 문제를 더 풀면 연속 일수와 칭호가 쌓입니다. 종목을 바꿔 가며 풀고 싶다면 종목 필터에서 바둑·체스·장기를 오가세요. 한 종목만 계속 풀면 그 종목의 랭크가 먼저 오르고, 세 종목을 고루 풀면 업적 배지가 함께 늘어납니다.</p>
@@ -1711,6 +1718,18 @@ const TACTIC_GROUP_BY_KIND = {
   skewer: '스큐어'
 };
 const TACTIC_GROUP_ORDER = ['따내기', '양단수', '단수로 몰기', '사활', '패', '체크메이트', '포크', '스큐어', '외통수'];
+/* 2026-12-19 새벽 2차: 전술 사전(/go-chess/tactics/) 카드 앵커 — 퍼즐 → 사전 역방향 연결 */
+const TACTIC_DICT_ANCHOR = {
+  '따내기': 'tx-capture',
+  '양단수': 'tx-double-atari',
+  '단수로 몰기': 'tx-atari-dead',
+  '사활': 'tx-life-death',
+  '패': 'tx-ko',
+  '체크메이트': 'tx-mate',
+  '포크': 'tx-fork',
+  '스큐어': 'tx-skewer',
+  '외통수': 'tx-mate-janggi'
+};
 
 let typeFilter = 'all';
 let diffFilter = 'all';
@@ -4448,14 +4467,27 @@ function setTacticVisible(on, p) {
   const line = document.getElementById('tacticLine');
   const name = document.getElementById('tacticName');
   const drill = document.getElementById('tacticDrill');
+  const dict = document.getElementById('tacticDict');
   if (!line || !name) return;
   if (on && p) {
     name.textContent = tacticName(p);
     line.hidden = false;
     updateTacticDrill(p);
+    if (dict) {
+      const group = tacticGroup(p);
+      const anchor = TACTIC_DICT_ANCHOR[group];
+      if (anchor) {
+        dict.href = './tactics/#' + anchor;
+        dict.hidden = false;
+        dict.setAttribute('aria-label', group + ' 전술 사전에서 정의와 판에서 먼저 볼 것 보기');
+      } else {
+        dict.hidden = true;
+      }
+    }
   } else {
     line.hidden = true;
     if (drill) drill.hidden = true;
+    if (dict) dict.hidden = true;
   }
 }
 
@@ -4582,6 +4614,10 @@ function applyTacticFromQuery(hashedIdx) {
     if (!wanted || TACTIC_GROUP_ORDER.indexOf(wanted) < 0) return;
     if (!miniPuzzles.some(function (p) { return tacticGroup(p) === wanted; })) return;
     setTacticFilter(wanted);
+    /* 2026-12-19 새벽 2차: 전술 사전의 ‘남은 N문제 모아 풀기’ 링크로 들어오면 아직 안 푼 첫 문제부터 */
+    const solvedNow = solvedIds();
+    const firstUnsolved = list.filter(function (p) { return solvedNow.indexOf(p.id) === -1; })[0];
+    if (firstUnsolved) { idx = list.indexOf(firstUnsolved); renderAll(); }
     const tabs = document.getElementById('puzzleTabs');
     if (tabs) tabs.scrollIntoView({ block: 'start' });
     showToast(wanted + ' 전술 문제만 모았습니다.');
