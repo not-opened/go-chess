@@ -609,9 +609,12 @@ h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq 
       if (rest === 0) {
         drill.textContent = ids.length + '문제 모두 풀었어요 · 복습하기 →';
         drill.setAttribute('aria-label', g + ' 전술 ' + ids.length + '문제를 모두 풀었습니다. 다시 모아 풀기');
+        drill.setAttribute('href', '../?tactic=' + encodeURIComponent(g));
       } else if (done > 0) {
         drill.textContent = '남은 ' + rest + '문제 모아 풀기 →';
         drill.setAttribute('aria-label', g + ' 전술 남은 ' + rest + '문제 모아 풀기');
+        /* 2026-12-20 새벽 4차: 남은 문제 링크가 ?tactic=…&status=unsolved 로 이어지게 */
+        drill.setAttribute('href', '../?tactic=' + encodeURIComponent(g) + '&status=unsolved');
       }
     }
     if (drill && readable) drill.setAttribute('data-rest', String(ids.length - done));
