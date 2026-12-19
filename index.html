@@ -36,8 +36,8 @@
     "isAccessibleForFree": true,
     "image": "https://notopened.com/go-chess/og.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "featureList": ["바둑·체스·장기 한 수 퍼즐 57문항", "오늘의 한 수와 입문 상식 퀴즈", "힌트와 오답 복습", "전술별 문제 모아 풀기", "핵심 전술에서 전술 사전 항목으로 바로 가기"],
-    "dateModified": "2026-12-19",
+    "featureList": ["바둑·체스·장기 한 수 퍼즐 57문항", "종목별 정복도 요약 카드와 안 푼 첫 문제 바로 가기", "오늘의 한 수와 입문 상식 퀴즈", "힌트와 오답 복습", "전술별 문제 모아 풀기", "안 푼 문제·난이도 빠른 필터(공유 가능한 URL)", "핵심 전술에서 전술 사전 항목으로 바로 가기"],
+    "dateModified": "2026-12-20",
     "publisher": {
       "@type": "Organization",
       "name": "notopened",
@@ -1241,6 +1241,36 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
   .tactic-dict { flex: 1 1 100%; }
 }
 </style>
+<style id="conquest-1220">
+/* ---------- 2026-12-20 새벽 3차: 종목별 정복도 요약 카드 · 연습 체크(안 푼 문제) 빠른 필터 ---------- */
+.rank-board-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
+.rank-board-name .rb-rank { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+.rank-board-pct { margin-left: auto; font-size: 0.72rem; font-weight: 800; color: #7dd3fc; white-space: nowrap; }
+.rank-board-meta { font-size: 0.7rem; line-height: 1.35; color: #cbd5e1; font-weight: 700; }
+.rank-board-go { color: #7dd3fc; font-weight: 800; white-space: nowrap; }
+.rank-board-row.is-done .rank-board-go { color: #86efac; }
+.rank-board-row.is-done .rank-board-gauge i { background: linear-gradient(90deg, #22c55e, #86efac); }
+.rank-board-gauge[role="progressbar"] { height: 6px; }
+#statusFilters {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  margin: 0 0 8px; align-items: center;
+}
+#statusFilters .filter-label { grid-column: 1 / -1; text-align: left; }
+#statusFilters .filter-chip { min-width: 0; padding-inline: 4px; text-align: center; }
+.conquest-foot { margin: 9px 0 0; font-size: 0.74rem; line-height: 1.45; }
+.conquest-foot a { display: inline-flex; align-items: center; min-height: 34px; color: #7dd3fc; font-weight: 800; }
+.practice-tactics { margin: 2px 0 8px; font-size: 0.78rem; line-height: 1.5; color: var(--text-muted); }
+.practice-tactics a { color: #7dd3fc; font-weight: 750; }
+@media (max-width: 440px) {
+  #statusFilters .filter-chip { font-size: 0.8rem; }
+  .rank-board-name .rb-rank { font-size: 0.64rem; }
+  .rank-board-meta { font-size: 0.66rem; }
+}
+@media (min-width: 1000px) {
+  .rank-board-list { align-items: stretch; }
+  .rank-board-row { height: 100%; }
+}
+</style>
 <script defer src="/go-chess/course-progress.js?v=2"></script>
 <script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
@@ -1336,17 +1366,24 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
       <button type="button" class="filter-chip" data-type="chess">♟️ 체스 19</button>
       <button type="button" class="filter-chip" data-type="janggi">🏮 장기 19</button>
     </nav>
+    <nav class="filter-bar" id="statusFilters" aria-label="연습 체크 — 풀이 상태 빠른 필터">
+      <span class="filter-label">연습 체크</span>
+      <button type="button" class="filter-chip active" data-status="all">전체</button>
+      <button type="button" class="filter-chip" data-status="unsolved">안 푼 문제</button>
+      <button type="button" class="filter-chip" data-status="solved">푼 문제</button>
+    </nav>
     <p class="filter-status" id="filterStatus" role="status" aria-live="polite"></p>
 
     <section class="rank-board" id="rankBoard" aria-labelledby="rankBoardTitle">
       <div class="rank-board-head">
         <img class="rank-board-emblem" id="rankBoardEmblem" src="./assets/web_quiz_badge_explorer_glass_128x128.png" alt="" width="30" height="30" loading="lazy" decoding="async">
         <div>
-          <h2 class="rank-board-title" id="rankBoardTitle">종목별 랭크 한눈에</h2>
-          <p class="rank-board-sub" id="rankBoardSub">어디가 약한지 보고, 종목을 누르면 그 종목의 다음 한 수로 바로 갑니다.</p>
+          <h2 class="rank-board-title" id="rankBoardTitle">종목별 정복도 — 바둑·체스·장기</h2>
+          <p class="rank-board-sub" id="rankBoardSub">이 브라우저에 저장된 풀이 기록으로 종목마다 몇 문제를 풀었는지 보여 줍니다. 카드를 누르면 그 종목의 <strong>안 푼 첫 문제</strong>로 바로 갑니다.</p>
         </div>
       </div>
       <ul class="rank-board-list" id="rankBoardList"></ul>
+      <p class="conquest-foot"><a href="./tactics/">전술 사전 — 9가지 전술별 해결 현황 보고 약한 전술만 모아 풀기 →</a></p>
       <div class="rank-badges" id="rankBadges" aria-label="업적 배지"></div>
     </section>
 
@@ -1409,6 +1446,7 @@ button.ps-week-cell:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 
     </a>
 
     </div>
+    <p class="practice-tactics">전술 이름이 낯설면 <a href="./tactics/">전술 사전 9가지</a>에서 정의·예시 문제·전술별 남은 문제를 한 번에 볼 수 있어요.</p>
     </details>
 
     <section class="card" id="puzzleCard" aria-live="polite">
@@ -1734,6 +1772,8 @@ const TACTIC_DICT_ANCHOR = {
 let typeFilter = 'all';
 let diffFilter = 'all';
 let tacticFilter = 'all';
+/* 2026-12-20 새벽 3차: 연습 체크 — 풀이 상태(전체 / 안 푼 문제 / 푼 문제) 빠른 필터 */
+let statusFilter = 'all';
 let list = [];
 let idx = 0;
 let played = null;      // 정답/오답 처리 후의 보드 상태
@@ -1956,11 +1996,14 @@ function renderRankBoard() {
     if (st.solved > 0) explored += 1;
     const li = document.createElement('li');
     li.className = 'rank-board-item';
+    const pct = st.total ? Math.round((st.solved / st.total) * 100) : 0;
+    const allDone = st.total > 0 && st.solved >= st.total;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'rank-board-row' + (typeFilter === t.type ? ' is-current' : '');
+    btn.className = 'rank-board-row' + (typeFilter === t.type ? ' is-current' : '') + (allDone ? ' is-done' : '');
     btn.setAttribute('data-board-type', t.type);
-    btn.setAttribute('aria-label', t.name + ' ' + st.cur.name + ', ' + st.solved + '문제 해결. 눌러서 이어 풀기');
+    btn.setAttribute('data-board-pct', String(pct));
+    btn.setAttribute('aria-label', t.name + ' 정복도 ' + st.solved + ' / ' + st.total + '문제, ' + pct + '%. ' + (allDone ? '모두 풀었습니다' : '안 푼 첫 문제로 바로 가기'));
 
     const icon = document.createElement('span');
     icon.className = 'rank-board-icon';
@@ -1971,22 +2014,37 @@ function renderRankBoard() {
     main.className = 'rank-board-main';
     const nameEl = document.createElement('span');
     nameEl.className = 'rank-board-name';
-    nameEl.textContent = t.name + ' · ' + st.cur.name.replace(t.name + ' ', '');
+    const nameText = document.createTextNode(t.name);
+    const rankTag = document.createElement('span');
+    rankTag.className = 'rb-rank';
+    rankTag.textContent = '· ' + st.cur.name.replace(t.name + ' ', '');
+    nameEl.append(nameText, rankTag);
     const gauge = document.createElement('span');
     gauge.className = 'rank-board-gauge';
+    gauge.setAttribute('role', 'progressbar');
+    gauge.setAttribute('aria-label', t.name + ' 정복도 진행률');
+    gauge.setAttribute('aria-valuemin', '0');
+    gauge.setAttribute('aria-valuemax', String(st.total));
+    gauge.setAttribute('aria-valuenow', String(st.solved));
     const fill = document.createElement('i');
-    fill.style.width = st.pct + '%';
+    fill.style.width = pct + '%';
     gauge.appendChild(fill);
+    const metaEl = document.createElement('span');
+    metaEl.className = 'rank-board-meta';
+    const goText = document.createElement('span');
+    goText.className = 'rank-board-go';
+    goText.textContent = allDone ? '완주 ✓' : '안 푼 첫 문제 →';
+    metaEl.append(document.createTextNode(st.solved + ' / ' + st.total + '문제 · '), goText);
     const nextEl = document.createElement('span');
     nextEl.className = 'rank-board-next';
     nextEl.textContent = st.next
       ? (st.next.min - st.solved) + '문제 더 풀면 ' + st.next.icon + ' ' + st.next.name
-      : '최고 랭크 · 다른 종목도 확인해 보세요';
-    main.append(nameEl, gauge, nextEl);
+      : (allDone ? '이 종목 모두 완주 · 최고 랭크' : '최고 랭크 · 다른 종목도 확인해 보세요');
+    main.append(nameEl, gauge, metaEl, nextEl);
 
     const count = document.createElement('span');
     count.className = 'rank-board-count';
-    count.textContent = st.solved + ' / ' + st.total;
+    count.textContent = pct + '%';
 
     btn.append(icon, main, count);
     li.appendChild(btn);
@@ -2041,8 +2099,10 @@ function startTypeBoard(type) {
   typeFilter = type;
   diffFilter = 'all';
   tacticFilter = 'all';
+  statusFilter = 'all';
   renderTacticChips();
   syncChips();
+  writeFilterQuery();
   list = miniPuzzles.filter(function (p) { return p.type === type; });
   const solved = new Set(solvedIds());
   const nextIdx = list.findIndex(function (p) { return !solved.has(p.id); });
@@ -2053,6 +2113,7 @@ function startTypeBoard(type) {
   janggiTargets = [];
   hintShown = false;
   renderAll();
+  announceFilterCount();
   const card = document.getElementById('puzzleCard');
   if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   const title = document.getElementById('puzzleTitle');
@@ -2327,9 +2388,28 @@ function renderStreak(info) {
 
 /* ---------- 필터/목록 ---------- */
 function filterMatches(p) {
+  const solved = solvedIds();
   return (typeFilter === 'all' || p.type === typeFilter) &&
          (diffFilter === 'all' || p.difficulty === diffFilter) &&
-         (tacticFilter === 'all' || tacticGroup(p) === tacticFilter);
+         (tacticFilter === 'all' || tacticGroup(p) === tacticFilter) &&
+         (statusFilter === 'all' || (statusFilter === 'unsolved' ? solved.indexOf(p.id) === -1 : solved.indexOf(p.id) !== -1));
+}
+/* 2026-12-20 새벽 3차: 바둑·체스·장기 · 난이도 · 풀이 상태 · 전술 필터를 URL 쿼리에만 반영한다.
+   종목 이름과 번호뿐이라 개인정보는 담기지 않으며, 링크를 그대로 공유해도 같은 필터가 열린다. */
+function filterQueryString() {
+  const q = new URLSearchParams();
+  if (typeFilter !== 'all') q.set('type', typeFilter);
+  if (diffFilter !== 'all') q.set('diff', diffFilter);
+  if (statusFilter !== 'all') q.set('status', statusFilter);
+  if (tacticFilter !== 'all') q.set('tactic', tacticFilter);
+  return q.toString();
+}
+function writeFilterQuery() {
+  try {
+    const qs = filterQueryString();
+    const next = location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+    if (location.pathname + location.search + location.hash !== next) history.replaceState(null, '', next);
+  } catch (e) { /* ignore */ }
 }
 function applyFilter() {
   list = miniPuzzles.filter(filterMatches);
@@ -2345,6 +2425,12 @@ function applyFilter() {
     syncChips();
     list = miniPuzzles.filter(filterMatches);
   }
+  /* 안 푼 문제로 걸렀는데 남은 문제가 없으면 풀이 상태만 '전체'로 넓힌다. */
+  if (!list.length && statusFilter !== 'all') {
+    statusFilter = 'all';
+    syncChips();
+    list = miniPuzzles.filter(filterMatches);
+  }
   if (!list.length) { list = miniPuzzles.slice(); }
   idx = 0;
   played = null;
@@ -2353,6 +2439,7 @@ function applyFilter() {
   janggiTargets = [];
   hintShown = false;
   renderAll();
+  writeFilterQuery();
 }
 
 function current() { return list[((idx % list.length) + list.length) % list.length]; }
@@ -2365,9 +2452,11 @@ function selectGlobal(gi) {
   typeFilter = 'all';
   diffFilter = 'all';
   tacticFilter = 'all';
+  statusFilter = 'all';
   list = miniPuzzles.slice();
   renderTacticChips();
   syncChips();
+  writeFilterQuery();
   idx = gi;
   played = null;
   wrongTries = 0;
@@ -2395,6 +2484,11 @@ function syncChips() {
     b.classList.toggle('active', selected);
     b.setAttribute('aria-pressed', String(selected));
   });
+  document.querySelectorAll('#statusFilters .filter-chip').forEach(function (b) {
+    const selected = b.getAttribute('data-status') === statusFilter;
+    b.classList.toggle('active', selected);
+    b.setAttribute('aria-pressed', String(selected));
+  });
 }
 
 /* 2026-12-09 7차: 난이도·종목 필터 전환을 터치·키보드 모두에서 같은 피드백으로.
@@ -2404,13 +2498,14 @@ function announceFilterCount() {
   if (!el) return;
   const typeLabel = { all: '전체 종목', go: '바둑', chess: '체스', janggi: '장기' }[typeFilter] || '전체 종목';
   const diffLabel = { all: '전체 난이도', '입문': '입문', '중급': '중급', '고급': '고급' }[diffFilter] || '전체 난이도';
+  const statusLabel = { all: '', unsolved: ' · 안 푼 문제', solved: ' · 푼 문제' }[statusFilter] || '';
   const matches = miniPuzzles.filter(filterMatches);
   let msg;
   if (!matches.length) {
     msg = '조건에 맞는 문제가 없어 전체 ' + miniPuzzles.length + '문제로 돌아갑니다.';
   } else {
     const cur = current();
-    msg = typeLabel + ' · ' + diffLabel + (tacticFilter === 'all' ? '' : ' · ' + tacticFilter + ' 전술') + ' ' + matches.length + '문제';
+    msg = typeLabel + ' · ' + diffLabel + statusLabel + (tacticFilter === 'all' ? '' : ' · ' + tacticFilter + ' 전술') + ' ' + matches.length + '문제';
     if (cur) msg += ' — ' + typeName(cur) + ' ' + typeNo(cur) + '번부터';
   }
   el.textContent = msg;
@@ -2436,6 +2531,14 @@ function setTacticFilter(value) {
 function setDiffFilter(value) {
   if (hubReview && hubReview.active) hubReview.leave();
   diffFilter = value || 'all';
+  syncChips();
+  applyFilter();
+  announceFilterCount();
+}
+
+function setStatusFilter(value) {
+  if (hubReview && hubReview.active) hubReview.leave();
+  statusFilter = value || 'all';
   syncChips();
   applyFilter();
   announceFilterCount();
@@ -4647,8 +4750,14 @@ function init() {
       setDiffFilter(btn.getAttribute('data-diff'));
     });
   });
+  document.querySelectorAll('#statusFilters .filter-chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setStatusFilter(btn.getAttribute('data-status'));
+    });
+  });
   wireFilterKeyboard('typeFilters');
   wireFilterKeyboard('diffFilters');
+  wireFilterKeyboard('statusFilters');
   wireFilterKeyboard('tacticFilters');
   const tacticNav = document.getElementById('tacticFilters');
   if (tacticNav) {
@@ -4723,11 +4832,34 @@ function init() {
   if (shareLinkBtn) shareLinkBtn.addEventListener('click', sharePuzzleLink);
   const info = kstDateKey();
   dailyIdx = info.dayNumber % miniPuzzles.length;
-  list = miniPuzzles.slice();
+  /* 2026-12-20 새벽 3차: URL 쿼리(?type=go&diff=입문&status=unsolved&tactic=사활)로 필터 상태를 재현.
+     종목·난이도·풀이 상태·전술 이름만 담기며 개인정보는 넣지 않는다. */
+  const qs = new URLSearchParams(location.search || '');
+  const qType = qs.get('type');
+  if (['go', 'chess', 'janggi'].indexOf(qType) >= 0) typeFilter = qType;
+  const qDiff = qs.get('diff');
+  if (['입문', '중급', '고급'].indexOf(qDiff) >= 0) diffFilter = qDiff;
+  const qStatus = qs.get('status');
+  if (['unsolved', 'solved'].indexOf(qStatus) >= 0) statusFilter = qStatus;
+  const hashed = indexFromHash();
+  const qTactic = qs.get('tactic');
+  const tacticParam = (hashed < 0 && qTactic && TACTIC_GROUP_ORDER.indexOf(qTactic) >= 0 &&
+    miniPuzzles.some(function (p) { return tacticGroup(p) === qTactic; })) ? qTactic : '';
+  if (tacticParam) tacticFilter = tacticParam;
   refreshFilterCounts();
   renderTacticChips();
   syncChips();
-  const hashed = indexFromHash();
+  let queryFiltered = (typeFilter !== 'all' || diffFilter !== 'all' || statusFilter !== 'all' || tacticFilter !== 'all');
+  if (queryFiltered) {
+    list = miniPuzzles.filter(filterMatches);
+    if (!list.length && tacticFilter !== 'all' && diffFilter !== 'all') { diffFilter = 'all'; list = miniPuzzles.filter(filterMatches); }
+    if (!list.length && tacticFilter !== 'all') { tacticFilter = 'all'; renderTacticChips(); list = miniPuzzles.filter(filterMatches); }
+    if (!list.length && statusFilter !== 'all') { statusFilter = 'all'; list = miniPuzzles.filter(filterMatches); }
+    if (!list.length) { typeFilter = 'all'; diffFilter = 'all'; tacticFilter = 'all'; statusFilter = 'all'; list = miniPuzzles.slice(); queryFiltered = false; }
+    syncChips();
+  } else {
+    list = miniPuzzles.slice();
+  }
   let resumedIdx = -1;
   if (hashed < 0) {
     const lastId = safeGet(STORE_LAST, null);
@@ -4736,10 +4868,32 @@ function init() {
       if (found >= 0 && solvedIds().indexOf(lastId) === -1) resumedIdx = found;
     }
   }
-  idx = hashed >= 0 ? hashed : (resumedIdx >= 0 ? resumedIdx : dailyIdx);
+  if (hashed >= 0) {
+    const hp = miniPuzzles[hashed];
+    if (list.indexOf(hp) >= 0) {
+      idx = list.indexOf(hp);
+    } else {
+      /* 해시로 지목한 문제가 필터 밖이면 필터를 풀고 그 문제를 연다. */
+      typeFilter = 'all'; diffFilter = 'all'; statusFilter = 'all'; tacticFilter = 'all';
+      renderTacticChips(); syncChips(); list = miniPuzzles.slice(); idx = hashed; queryFiltered = true;
+      writeFilterQuery();
+    }
+  } else if (queryFiltered) {
+    /* 필터로 들어왔으면 그 조건의 안 푼 첫 문제부터 */
+    const solvedNow = solvedIds();
+    const firstUnsolved = list.findIndex(function (p) { return solvedNow.indexOf(p.id) === -1; });
+    idx = firstUnsolved >= 0 ? firstUnsolved : 0;
+  } else {
+    idx = resumedIdx >= 0 ? resumedIdx : dailyIdx;
+  }
   renderAll();
-  applyTacticFromQuery(hashed);
-  if (resumedIdx >= 0 && resumedIdx !== dailyIdx) {
+  if (queryFiltered || typeFilter !== 'all' || diffFilter !== 'all' || statusFilter !== 'all' || tacticFilter !== 'all') announceFilterCount();
+  if (tacticParam && tacticFilter === tacticParam) {
+    const tabs = document.getElementById('puzzleTabs');
+    if (tabs) tabs.scrollIntoView({ block: 'start' });
+    showToast(tacticParam + ' 전술 문제만 모았습니다.');
+  }
+  if (resumedIdx >= 0 && resumedIdx !== dailyIdx && hashed < 0 && !queryFiltered) {
     const rp = miniPuzzles[resumedIdx];
     showToast('이어서 보던 ' + typeName(rp) + ' ' + typeNo(rp) + '번부터 이어갑니다.');
   }
@@ -4783,6 +4937,20 @@ function refreshFilterCounts() {
     b.appendChild(num);
     b.setAttribute('aria-label', name + ' ' + diffCounts[d] + '문제');
   });
+  /* 2026-12-20 새벽 3차: 연습 체크 칩에 안 푼 문제 / 푼 문제 수를 보여 준다. */
+  const solvedTotal = solvedCounts.all;
+  const statusCounts = { all: miniPuzzles.length, unsolved: miniPuzzles.length - solvedTotal, solved: solvedTotal };
+  const statusNames = { all: '전체', unsolved: '안 푼 문제', solved: '푼 문제' };
+  document.querySelectorAll('#statusFilters .filter-chip').forEach(function (b) {
+    const s = b.getAttribute('data-status');
+    if (statusCounts[s] === undefined) return;
+    b.textContent = statusNames[s];
+    const num = document.createElement('span');
+    num.className = 'chip-count';
+    num.textContent = String(statusCounts[s]);
+    b.appendChild(num);
+    b.setAttribute('aria-label', statusNames[s] + ' ' + statusCounts[s] + '문제');
+  });
 }
 
 function fitCoupangBanner() {
@@ -4812,8 +4980,8 @@ function puzzleLink(p) {
 function syncHash(p) {
   if (!p) return;
   try {
-    const next = '#' + p.id;
-    if (location.hash !== next) history.replaceState(null, '', next);
+    const next = location.pathname + location.search + '#' + p.id;
+    if (location.pathname + location.search + location.hash !== next) history.replaceState(null, '', next);
   } catch (e) { /* ignore */ }
 }
 
