@@ -16,6 +16,17 @@
 <link rel="stylesheet" href="/go-chess/trust-footer.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<style id="chess-practice-guide-1222r2">
+.static-guide h3{margin:.9rem 0 .35rem;font-size:1rem;line-height:1.35}
+.static-guide .checklist{margin:.35rem 0 .9rem;padding-left:1.25rem;display:grid;gap:.3rem}
+.static-guide .checklist li+li{margin-top:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.3rem 0 .6rem}
+.static-guide .move-table{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.5}
+.static-guide .move-table caption{text-align:left;color:var(--muted);font-size:.8rem;padding-bottom:5px}
+.static-guide .move-table th,.static-guide .move-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:keep-all}
+.static-guide .move-table th{background:#f3efe2;font-weight:750;white-space:nowrap}
+.static-guide .move-table td:first-child{font-weight:750;white-space:nowrap}
+</style>
 </head>
 <body data-topic="chess">
 <main>
@@ -115,6 +126,32 @@
     <dt>힌트 없이 푸는 편이 좋나요?</dt><dd>처음에는 힌트를 써도 됩니다. 다만 힌트를 열기 전에 ‘체크인가, 메이트인가, 탈출인가’를 한 번 말해 보세요. 그 한 문장이 실전에서 그대로 쓰입니다.</dd>
     <dt>실전에서는 어디부터 보면 되나요?</dt><dd>내 킹과 상대 킹 주변을 먼저 봅니다. 그다음 체크가 가능한 수, 마지막으로 교환 이득이 있는 수를 봅니다. 이 순서만 지켜도 초보 단계의 실수가 크게 줄어듭니다.</dd>
   </dl>
+  </section>
+  <section class="finish static-guide" aria-labelledby="chess-practice-checklist">
+  <h2 id="chess-practice-checklist">실전 체크리스트 — 체크를 받았을 때와 공격할 때 7가지</h2>
+  <ol class="checklist">
+    <li><strong>내 킹이 체크인지 먼저 본다.</strong> 체크 상태라면 공격은 뒤로 미루고 탈출부터 찾습니다.</li>
+    <li><strong>탈출 세 가지를 모두 센다.</strong> 킹이 피하기, 길 막기, 공격 기물 잡기 가운데 지금 둘 수 있는 것을 찾습니다.</li>
+    <li><strong>상대 킹의 탈출 칸을 지운다.</strong> 체크를 걸 때는 킹이 갈 수 있는 칸을 하나씩 지워 메이트인지 확인합니다.</li>
+    <li><strong>‘체크’와 ‘메이트’를 가른다.</strong> 상대에게 응수가 하나라도 남아 있으면 체크이고, 하나도 없으면 체크메이트입니다.</li>
+    <li><strong>교환은 값으로 따진다.</strong> 폰 1, 나이트·비숍 3, 룩 5, 퀸 9 기준으로 잡아서 이득인지 확인합니다.</li>
+    <li><strong>수비에서 잡기를 먼저 본다.</strong> 막기만 고르지 말고 공격 기물을 잡는 수가 가능한지 확인합니다.</li>
+    <li><strong>상대의 최선 응수를 상상한다.</strong> 내 수가 좋아 보여도 상대가 잡거나 막으면 무효입니다.</li>
+  </ol>
+  <h3>핵심 수 비교표 — 체크·메이트·포크·핀·교환</h3>
+  <div class="table-wrap">
+  <table class="move-table">
+    <caption>이 코스의 문제에서 구분하는 다섯 가지 장면</caption>
+    <thead><tr><th scope="col">수</th><th scope="col">무엇을 하는 수인가</th><th scope="col">구분하는 단서</th></tr></thead>
+    <tbody>
+      <tr><td>체크</td><td>상대 킹을 공격하지만 피할 수 있음</td><td>상대에게 탈출 응수(피하기·막기·잡기)가 남아 있음.</td></tr>
+      <tr><td>체크메이트</td><td>체크를 피할 방법이 하나도 없음</td><td>탈출 세 가지가 모두 막힘 — 게임이 끝남.</td></tr>
+      <tr><td>포크</td><td>한 기물로 두 기물을 동시에 노림</td><td>두 기물이 같은 기물의 공격 칸에 함께 놓임.</td></tr>
+      <tr><td>핀</td><td>움직이면 뒤의 킹이 드러나 묶이는 기물</td><td>기물·킹·공격 기물이 한 줄에 놓임.</td></tr>
+      <tr><td>교환</td><td>내 기물과 상대 기물을 바꿈</td><td>폰 1·나이트/비숍 3·룩 5·퀸 9 기준으로 값 비교.</td></tr>
+    </tbody>
+  </table>
+  </div>
   </section>
   <noscript><p>연습판에서 두려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
 <nav class="practice-next" aria-labelledby="practiceNextTitle">
