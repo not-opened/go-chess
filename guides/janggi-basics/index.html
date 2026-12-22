@@ -113,6 +113,16 @@ h1, .jb-section > h2, .jb-section h3, .jb-section p, .jb-section li, .jb-faq dt,
 .jb-next a small { display: block; margin-top: 2px; color: var(--muted); font-size: .82rem; line-height: 1.45; }
 .jb-next a:hover, .jb-next a:focus-visible { border-color: #2f7d54; background: #f2f7ef; }
 @media (max-width: 520px) { .jb-next { grid-template-columns: 1fr; } }
+
+/* 2026-12-23 새벽 7차: 상단 '한눈에 보기' 요약 상자 */
+.jb-glance { margin: 14px 0 4px; padding: 14px 16px; background: #f7faf4; border: 1px solid #cfe0c6; border-left: 4px solid var(--green); border-radius: 14px; }
+.jb-glance h2 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; }
+.jb-glance p { margin: 6px 0; line-height: 1.6; }
+.jb-glance ul { margin: 8px 0 6px; padding-left: 1.15em; display: grid; gap: 4px; }
+.jb-glance li { line-height: 1.55; }
+.jb-glance .jb-glance-links { margin: 8px 0 0; font-size: .86rem; color: var(--muted); line-height: 1.7; }
+.jb-glance .jb-glance-links a { font-weight: 750; }
+@media (max-width: 430px) { .jb-glance { padding: 12px 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -137,6 +147,17 @@ h1, .jb-section > h2, .jb-section h3, .jb-section p, .jb-section li, .jb-faq dt,
   <a href="#jb-faq-head">FAQ 6문</a>
   <a href="#jb-next">이어서 풀기</a>
 </nav>
+
+<section class="jb-glance" id="glance" aria-labelledby="glance-title">
+  <h2 id="glance-title">한눈에 보기 — 장기를 처음 두는 순서</h2>
+  <p><strong>한 줄 답</strong> — 장기는 9×10 교차점 위에서 차·포·마·상·사·졸·궁 일곱 기물을 움직여 상대 궁을 외통수로 몰아넣는 놀이입니다. 규칙은 거의 다 판 위에 적혀 있고, 포의 넘기·마상의 다리(멱)·궁성 대각선·빅장 네 가지만 알면 첫 수를 둘 수 있습니다.</p>
+  <ul>
+    <li><strong>차림</strong> — 마와 상은 차와 사 사이 두 점에 하나씩 놓습니다. 가장 흔한 기본형은 양쪽 날개 차 옆에 마가 오는 귀마(마상마상)이고, 후수인 한이 먼저 차립니다.</li>
+    <li><strong>점수와 덤</strong> — 차 13 · 포 7 · 마 5 · 상·사 3 · 졸·병 2점, 궁은 점수가 없습니다. 한쪽 합계 72점에 후수 한이 덤 1.5점을 받아 초 72 대 한 73.5로 시작합니다.</li>
+    <li><strong>직접 해보기</strong> — <a href="../../janggi-beginner/">장기 입문 5수</a>와 <a href="../../tactics/#tx-mate-janggi">장기 외통수 전술</a>을 풀고, <a href="/en/janggi/">English Janggi guide</a>·<a href="../basics/">세 종목 입문 비교</a>로 이어집니다. 규칙을 외우기 전에 <a href="../../">한 수 미니 57문항</a>에서 첫 세 문제를 먼저 풀어 보세요.</li>
+  </ul>
+  <p class="jb-glance-links">바로가기: <a href="#jb-setup">2. 차림</a> · <a href="#jb-pieces">3. 기물 7종</a> · <a href="#jb-score">4. 점수와 덤</a> · <a href="#jb-rules">5. 빅장·외통수</a> · <a href="#jb-faq-head">FAQ 6문</a> · 이어서: <a href="../">가이드 모음</a> · <a href="../../janggi-defense/">내 궁 살리기 5수</a> · <a href="../chess-basics/">체스 입문 가이드</a></p>
+</section>
 
 <section class="jb-section" aria-labelledby="jb-board">
   <h2 id="jb-board">판과 궁성 — 9×10 교차점, 가운데 3×3이 궁성</h2>

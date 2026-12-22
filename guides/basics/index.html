@@ -113,6 +113,16 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
 .bs-next a small { display: block; margin-top: 2px; color: var(--muted); font-size: .82rem; line-height: 1.45; }
 .bs-next a:hover, .bs-next a:focus-visible { border-color: #2f7d54; background: #f2f7ef; }
 @media (max-width: 520px) { .bs-next { grid-template-columns: 1fr; } }
+
+/* 2026-12-23 새벽 7차: 상단 '한눈에 보기' 요약 상자 */
+.bs-glance { margin: 14px 0 4px; padding: 14px 16px; background: #f7faf4; border: 1px solid #cfe0c6; border-left: 4px solid var(--green); border-radius: 14px; }
+.bs-glance h2 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; }
+.bs-glance p { margin: 6px 0; line-height: 1.6; }
+.bs-glance ul { margin: 8px 0 6px; padding-left: 1.15em; display: grid; gap: 4px; }
+.bs-glance li { line-height: 1.55; }
+.bs-glance .bs-glance-links { margin: 8px 0 0; font-size: .86rem; color: var(--muted); line-height: 1.7; }
+.bs-glance .bs-glance-links a { font-weight: 750; }
+@media (max-width: 430px) { .bs-glance { padding: 12px 13px; } }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -136,6 +146,17 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
   <a href="#bs-faq-head">FAQ 6문</a>
   <a href="#bs-next">이어서 풀기</a>
 </nav>
+
+<section class="bs-glance" id="glance" aria-labelledby="glance-title">
+  <h2 id="glance-title">한눈에 보기 — 세 보드게임을 고르는 기준</h2>
+  <p><strong>한 줄 답</strong> — 바둑·체스·장기는 한 수씩 번갈아 두고, 판 위 정보가 모두 보이며, 강제수부터 보는 같은 뼈대를 가집니다. 갈림길은 이기는 방식 하나 — 바둑은 집, 체스는 킹 체크메이트, 장기는 궁 외통수입니다.</p>
+  <ul>
+    <li><strong>결정적 차이</strong> — 바둑은 흑 선수·백에 덤, 마지막 계가로 집을 셉니다. 체스는 백 선수, 스테일메이트는 무승부입니다. 장기는 초 선수이고, 포의 넘기와 빅장이 따로 있습니다.</li>
+    <li><strong>첫 종목</strong> — 규칙을 거의 모르면 정해진 자리에서 말을 움직이는 장기부터. 외울 규칙이 적은 바둑은 활로·집 감각부터, 체스는 기물 이동을 알면 바로 체크메이트 문제로 들어갑니다.</li>
+    <li><strong>직접 해보기</strong> — <a href="../../">바둑·체스·장기 한 수 미니</a>에서 57문항과 오늘의 한 수를 풀고, <a href="../janggi-basics/">장기 입문 가이드</a>·<a href="../chess-basics/">체스 입문 가이드</a>·<a href="/en/janggi/">English Janggi guide</a>로 이어집니다.</li>
+  </ul>
+  <p class="bs-glance-links">바로가기: <a href="#bs-diff">2. 결정적 차이</a> · <a href="#bs-rules">3. 선후수·무승부</a> · <a href="#bs-choose">4. 종목 고르기</a> · <a href="#bs-faq-head">FAQ 6문</a> · 이어서: <a href="../">가이드 모음</a> · <a href="../../janggi-beginner/">장기 입문 5수</a> · <a href="../../go-practice/">바둑 공격·수비 10수</a> · <a href="../../tactics/">전술 사전 9가지</a></p>
+</section>
 
 <section class="bs-section" aria-labelledby="bs-common">
   <h2 id="bs-common">세 보드게임의 공통점 — 한 수씩 번갈아, 완전정보, 강제수</h2>
