@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>바둑·체스·장기(Janggi) 가이드 — 입문 가이드·전술 사전·연습 코스 모음 | notopened</title>
+<title>바둑·체스·장기(Janggi) 입문 가이드·전술 사전·연습 코스 4종 | notopened</title>
 <meta name="description" content="바둑 입문·체스 입문·장기(Janggi·Korean chess) 입문 가이드와 전술 사전 9가지, 연습 코스 4종을 어떤 순서로 볼지 한 페이지에 정리했습니다. 세 종목의 규칙 차이, 읽고 풀고 복기하는 3단계 루틴, FAQ 6문까지.">
 <link rel="canonical" href="https://notopened.com/go-chess/guides/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="바둑·체스·장기(Janggi) 가이드 — 입문 가이드·전술 사전·연습 코스 모음">
+<meta property="og:title" content="바둑·체스·장기(Janggi) 입문 가이드·전술 사전·연습 코스 4종">
 <meta property="og:description" content="바둑 입문·체스 입문·장기(Janggi·Korean chess) 입문 가이드와 전술 사전 9가지, 연습 코스 4종을 어떤 순서로 볼지 한 페이지에 정리했습니다. 세 종목의 규칙 차이, 읽고 풀고 복기하는 3단계 루틴, FAQ 6문까지.">
 <meta property="og:site_name" content="notopened">
 <meta property="og:url" content="https://notopened.com/go-chess/guides/">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="바둑판과 체스판, 장기판이 있는 바둑·체스·장기 한 수 미니">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="바둑·체스·장기(Janggi) 가이드 — 입문 가이드·전술 사전·연습 코스 모음">
+<meta name="twitter:title" content="바둑·체스·장기(Janggi) 입문 가이드·전술 사전·연습 코스 4종">
 <meta name="twitter:description" content="바둑 입문·체스 입문·장기(Janggi·Korean chess) 입문 가이드와 전술 사전 9가지, 연습 코스 4종을 어떤 순서로 볼지 한 페이지에 정리했습니다. 세 종목의 규칙 차이, 읽고 풀고 복기하는 3단계 루틴, FAQ 6문까지.">
 <meta name="twitter:image" content="https://notopened.com/go-chess/og.png">
 <meta name="theme-color" content="#f2efe6">
@@ -238,6 +238,29 @@ h1, .gd-section h2, .gd-section h3, .gd-section p, .gd-section li, .gd-card, .gd
 .gd-steps li::before { counter-increment: gdstep; content: counter(gdstep); position: absolute; left: 12px; top: 11px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font-size: .82rem; font-weight: 800; }
 .gd-steps strong { color: var(--green); }
 
+/* 2026-12-24 새벽 1차: 30초 입문 자가진단 (브라우저 전용, 서버 전송 없음) */
+.gd-check { margin: 8px 0 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
+.gd-check .gd-q { margin: 0 0 12px; padding: 0; border: 0; min-width: 0; }
+.gd-check legend { margin: 0 0 6px; padding: 0; font-weight: 750; font-size: .95rem; }
+.gd-check label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; margin: 0 0 6px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; font-size: .92rem; line-height: 1.4; }
+.gd-check label:hover { border-color: #2f7d54; }
+.gd-check label:has(input:checked) { border-color: #2f7d54; background: #eef3e8; font-weight: 700; }
+.gd-check input[type=radio] { width: 18px; height: 18px; margin: 0; accent-color: var(--green); flex: 0 0 auto; }
+.gd-check-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.gd-btn { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--green); font: inherit; font-weight: 750; cursor: pointer; }
+.gd-btn-primary { background: var(--green); border-color: var(--green); color: #fff; }
+.gd-btn:hover, .gd-btn:focus-visible { border-color: #2f7d54; }
+.gd-btn:focus-visible, .gd-check label:focus-within { outline: 2px solid #2f7d54; outline-offset: 2px; }
+.gd-check-msg { margin: 8px 0 0; color: #9a3324; font-size: .88rem; min-height: 1.2em; }
+.gd-check-out { margin-top: 10px; padding: 12px 14px; border-left: 4px solid #3d795c; border-radius: 0 10px 10px 0; background: #eef3e8; }
+.gd-result-title { margin: 0 0 6px; font-weight: 800; color: var(--green); }
+.gd-route { margin: 0 0 8px; padding-left: 1.25rem; }
+.gd-route li { margin: 5px 0; }
+.gd-route a { color: var(--green); font-weight: 750; }
+.gd-route small { display: block; color: var(--muted); font-size: .82rem; }
+.gd-result-why { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
+@media (max-width: 480px) { .gd-check { padding: 12px; } }
+
 /* 2026-12-19 새벽 2차: 가이드 허브 자주 묻는 질문 (FAQPage 구조화 데이터와 같은 내용) */
 .gd-faq { margin: 8px 0 0; }
 .gd-faq dt { margin-top: .7rem; font-weight: 750; }
@@ -258,6 +281,7 @@ h1, .gd-section h2, .gd-section h3, .gd-section p, .gd-section li, .gd-card, .gd
 <nav class="gd-jumps" aria-label="이 페이지에서">
   <a href="#gd-pages">여덟 페이지</a>
   <a href="#gd-order">읽는 순서</a>
+  <a href="#gd-check">자가진단</a>
   <a href="#gd-routine">3단계 루틴</a>
   <a href="#gd-puzzle">퍼즐의 성격</a>
   <a href="#gd-howto">허브 쓰는 법</a>
@@ -341,6 +365,43 @@ h1, .gd-section h2, .gd-section h3, .gd-section p, .gd-section li, .gd-card, .gd
   <p>반대로 ‘글은 됐고 일단 풀어 보고 싶다’면, <a href="../">메인 화면</a>의 오늘의 한 수부터 눌러도 됩니다. 틀린 문제는 오답 목록에 남으니, 다섯 문제쯤 풀고 나서 오답의 종목이 한쪽으로 몰려 있으면 그 종목의 코스부터 보면 됩니다.</p>
 </section>
 
+<section class="gd-section" aria-labelledby="gd-check">
+  <h2 id="gd-check">30초 자가진단 — 내 시작점 찾기</h2>
+  <p class="gd-lede">세 가지만 고르면 지금 상태에 맞는 첫 페이지와 이어 볼 세 단계를 알려 드려요. 고른 답은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+  <form id="gd-check-form" class="gd-check" novalidate>
+    <fieldset class="gd-q">
+      <legend>1. 지금 상태에 가장 가까운 것은?</legend>
+      <label><input type="radio" name="gd-state" value="first"> 규칙을 거의 모른다</label>
+      <label><input type="radio" name="gd-state" value="shaky"> 규칙은 아는데 실전에서 흔들린다</label>
+      <label><input type="radio" name="gd-state" value="one"> 한 종목 규칙만 다시 잡고 싶다</label>
+      <label><input type="radio" name="gd-state" value="kid"> 아이와 함께 시작한다</label>
+    </fieldset>
+    <fieldset class="gd-q">
+      <legend>2. 가장 끌리는 종목은?</legend>
+      <label><input type="radio" name="gd-sport" value="go"> 바둑</label>
+      <label><input type="radio" name="gd-sport" value="chess"> 체스</label>
+      <label><input type="radio" name="gd-sport" value="janggi"> 장기</label>
+      <label><input type="radio" name="gd-sport" value="any"> 아직 모르겠다</label>
+    </fieldset>
+    <fieldset class="gd-q">
+      <legend>3. 자주 틀리는 전술이 있나요?</legend>
+      <label><input type="radio" name="gd-tactics" value="yes"> 있다 — 이름 붙여 정리하고 싶다</label>
+      <label><input type="radio" name="gd-tactics" value="no"> 잘 모르겠다</label>
+    </fieldset>
+    <div class="gd-check-actions">
+      <button type="submit" class="gd-btn gd-btn-primary">내 시작점 보기</button>
+      <button type="button" class="gd-btn" id="gd-check-reset" hidden>다시 고르기</button>
+    </div>
+    <p class="gd-check-msg" id="gd-check-msg" role="status" aria-live="polite"></p>
+    <div class="gd-check-out" id="gd-check-out" hidden>
+      <p class="gd-result-title" id="gd-result-title"></p>
+      <ol class="gd-route" id="gd-route"></ol>
+      <p class="gd-result-why" id="gd-result-why"></p>
+      <button type="button" class="gd-btn" id="gd-check-copy">결과 복사</button>
+    </div>
+  </form>
+</section>
+
 <section class="gd-section" aria-labelledby="gd-routine">
   <h2 id="gd-routine">읽고 · 풀고 · 복기하는 3단계 루틴</h2>
   <p class="gd-lede">한 번에 많이 보는 것보다 사흘에 걸쳐 같은 양을 세 번 보는 편이 오래 남습니다. 아래 순서를 하루 10분씩 돌려 보세요.</p>
@@ -409,6 +470,154 @@ h1, .gd-section h2, .gd-section h3, .gd-section p, .gd-section li, .gd-card, .gd
 </section>
 
 <footer>바둑·체스·장기 가이드 모음 — 규칙 설명은 한국기원 바둑 규칙, FIDE Laws of Chess, 대한장기협회 장기 규정을 따랐습니다. <a href="../">바둑·체스·장기 한 수 미니</a></footer>
+<script>
+/* 2026-12-24 새벽 1차: 30초 입문 자가진단 — 브라우저 전용, localStorage 저장, 서버 전송·개인정보 없음 */
+(function () {
+  var form = document.getElementById('gd-check-form');
+  if (!form) return;
+  var KEY = 'notopened.gd.selfcheck.v1';
+  var BASE = 'https://notopened.com/go-chess/guides/';
+  var out = document.getElementById('gd-check-out');
+  var titleEl = document.getElementById('gd-result-title');
+  var routeEl = document.getElementById('gd-route');
+  var whyEl = document.getElementById('gd-result-why');
+  var msg = document.getElementById('gd-check-msg');
+  var resetBtn = document.getElementById('gd-check-reset');
+  var copyBtn = document.getElementById('gd-check-copy');
+  var SPORT = {
+    go: { label: '바둑', guide: ['./basics/', '바둑·체스·장기 입문 가이드 (바둑 항목)', '활로·집·패의 기본을 먼저'], course: ['../go-practice/', '바둑 공격·수비 10수', '9줄 판에서 활로 세기부터'], tactics: ['../tactics/#tx-go', '전술 사전 — 바둑', '따내기·양단수·사활·패'], extra: ['../go-practice/', '바둑 공격·수비 10수', '수비 5수로 연결과 활로 늘리기'] },
+    chess: { label: '체스', guide: ['./chess-basics/', '체스 입문 가이드', '기물 이동·캐슬링·체크메이트'], course: ['../chess-practice/', '체스 공격·수비 10수', '체크와 체크메이트를 구분하며'], tactics: ['../tactics/#tx-chess', '전술 사전 — 체스', '체크메이트·포크·스큐어'], extra: ['../chess-practice/', '체스 공격·수비 10수', '체크를 푸는 세 가지 방법'] },
+    janggi: { label: '장기', guide: ['./janggi-basics/', '장기 입문 가이드', '차림·궁성·빅장·기물 점수'], course: ['../janggi-beginner/', '장기 입문 5수', '포·마·차·졸 행마를 판에서'], tactics: ['../tactics/#tx-janggi', '전술 사전 — 장기', '궁성 안에서 끝나는 외통수'], extra: ['../janggi-defense/', '장군 풀기 5수', '피하기·막기·잡기·포다리'] },
+    any: { label: '아직 모르겠다', guide: ['./basics/', '바둑·체스·장기 입문 가이드', '세 판의 공통점과 결정적 차이'], course: ['../janggi-beginner/', '장기 입문 5수', '말이 판 위에 적혀 있어 가장 덜 막힘'], tactics: ['../tactics/', '전술 사전 9가지', '바둑·체스·장기 전술 한자리'], extra: ['../go-practice/', '바둑 공격·수비 10수', '활로 세기로 이어서'] }
+  };
+  var MAIN = ['../', '한 수 퍼즐 57문항', '오늘의 한 수와 종목별 랭크'];
+  var STATE_LABEL = { first: '규칙을 거의 모른다', shaky: '규칙은 아는데 실전에서 흔들린다', one: '한 종목 규칙만 다시 잡고 싶다', kid: '아이와 함께 시작한다' };
+
+  function pick(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function routeFor(state, sport, tactics) {
+    var sp = SPORT[sport] || SPORT.any;
+    if (state === 'first') {
+      return {
+        steps: [sp.guide, sp.course, sport === 'janggi' ? sp.extra : MAIN],
+        why: '먼저 세 판의 목표가 어떻게 다른지 알아야 ‘무엇을 보고 두는지’가 잡힙니다. 규칙을 몸으로 익힌 뒤 글을 다시 보면 훨씬 빨리 읽힙니다.'
+      };
+    }
+    if (state === 'shaky') {
+      return {
+        steps: tactics === 'yes' ? [sp.tactics, sp.course, MAIN] : [sp.course, sp.tactics, MAIN],
+        why: '실전에서 자주 갈리는 자리는 결국 몇 가지 전술 모양입니다. 이름을 붙여 두면 같은 모양을 다시 만났을 때 알아보는 속도가 올라갑니다.'
+      };
+    }
+    if (state === 'one') {
+      return {
+        steps: [sp.guide, sport === 'janggi' ? sp.extra : sp.course, sp.tactics],
+        why: '한 종목의 기물·특수 규칙만 먼저 정리하고, 바로 판에서 확인한 뒤 전술 이름으로 묶어 두는 순서가 남는 것이 많습니다.'
+      };
+    }
+    return {
+      steps: [SPORT.janggi.course, SPORT.janggi.extra, SPORT.any.guide],
+      why: '아이와 함께라면 말마다 움직임이 판 위에 적힌 장기부터가 가장 덜 막힙니다. 두어 본 뒤에 글을 읽으면 규칙이 쉽게 들어옵니다.'
+    };
+  }
+  function abs(href) {
+    if (href.indexOf('./') === 0) return BASE + href.slice(2);
+    if (href.indexOf('../') === 0) return 'https://notopened.com/go-chess/' + href.slice(3);
+    return href;
+  }
+  function render(state, sport, tactics) {
+    var r = routeFor(state, sport, tactics);
+    var sp = SPORT[sport] || SPORT.any;
+    titleEl.textContent = '추천 시작점 · ' + STATE_LABEL[state] + ' / ' + sp.label;
+    routeEl.textContent = '';
+    r.steps.forEach(function (st) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = st[0];
+      a.textContent = st[1] + ' →';
+      var small = document.createElement('small');
+      small.textContent = st[2];
+      li.appendChild(a); li.appendChild(small);
+      routeEl.appendChild(li);
+    });
+    whyEl.textContent = r.why;
+    out.hidden = false;
+    resetBtn.hidden = false;
+    msg.textContent = '';
+    copyBtn.textContent = '결과 복사';
+    return r;
+  }
+  function save(state, sport, tactics) {
+    try { localStorage.setItem(KEY, JSON.stringify({ state: state, sport: sport, tactics: tactics })); } catch (e) {}
+  }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+  function applySaved(data) {
+    if (!data || !STATE_LABEL[data.state] || !SPORT[data.sport] || !data.tactics) return false;
+    ['gd-state', 'gd-sport', 'gd-tactics'].forEach(function (name) {
+      var val = name === 'gd-state' ? data.state : name === 'gd-sport' ? data.sport : data.tactics;
+      var el = form.querySelector('input[name="' + name + '"][value="' + val + '"]');
+      if (el) el.checked = true;
+    });
+    return true;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var state = pick('gd-state'), sport = pick('gd-sport'), tactics = pick('gd-tactics');
+    if (!state || !sport || !tactics) {
+      out.hidden = true;
+      msg.textContent = '세 문항을 모두 골라 주세요.';
+      var firstMissing = !state ? 'gd-state' : !sport ? 'gd-sport' : 'gd-tactics';
+      var target = form.querySelector('input[name="' + firstMissing + '"]');
+      if (target) target.focus();
+      return;
+    }
+    render(state, sport, tactics);
+    save(state, sport, tactics);
+  });
+
+  resetBtn.addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    form.reset();
+    out.hidden = true;
+    resetBtn.hidden = true;
+    msg.textContent = '답을 지웠어요. 다시 골라 보세요.';
+    var first = form.querySelector('input[name="gd-state"]');
+    if (first) first.focus();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var state = pick('gd-state'), sport = pick('gd-sport'), tactics = pick('gd-tactics');
+    if (!state || !sport) return;
+    var r = routeFor(state, sport, tactics);
+    var sp = SPORT[sport] || SPORT.any;
+    var lines = ['내 시작점 · ' + STATE_LABEL[state] + ' / ' + sp.label];
+    r.steps.forEach(function (st, i) { lines.push((i + 1) + '. ' + st[1] + ' — ' + abs(st[0])); });
+    var text = lines.join('\n');
+    function done(ok) {
+      copyBtn.textContent = ok ? '복사했어요 ✓' : '복사가 막혀 있어요';
+      setTimeout(function () { copyBtn.textContent = '결과 복사'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+
+  var saved = load();
+  if (applySaved(saved)) render(saved.state, saved.sport, saved.tactics);
+})();
+</script>
 </main>
 <!-- notopened 표준 신뢰 푸터 (4종) -->
 <footer class="trust-footer" aria-label="사이트 신뢰 안내">
