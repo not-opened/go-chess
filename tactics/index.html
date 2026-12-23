@@ -48,7 +48,7 @@
         "name": "notopened",
         "url": "https://www.youtube.com/@notopened"
       },
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "mainEntity": {
         "@type": "ItemList",
         "name": "9가지 한 수 전술",
@@ -162,6 +162,14 @@
             "@type": "Answer",
             "text": "네. 이 페이지는 이 브라우저에 저장된 풀이 기록을 읽어 전술마다 ‘해결/전체’와 진행 막대, 예시 문제의 ✓ 표시를 보여 줍니다. 기록은 새로 보내거나 저장하지 않고 읽기만 하며, 다른 기기나 다른 브라우저에서는 따로 셉니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "종목별로 가장 흔한 실수는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "바둑은 활로를 세지 않고 모양만 보는 것, 체스는 체크부터 걸고 도망칸을 세지 않는 것, 장기는 장군만 걸고 궁의 도망칸과 막힌 줄을 확인하지 않는 것입니다. 종목별 ‘흔한 실수와 연습 팁’과 연습 코스 바로가기를 각 종목 항목 끝에 정리해 두었습니다."
+          }
         }
       ]
     },
@@ -249,6 +257,17 @@ h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq 
 .tx-prog.is-complete { border-color: #9db5a6; background: #eaf4e4; }
 .tx-ex a.is-done { border-color: #2f7d54; background: #eaf4e4; }
 .tx-done { margin-left: 4px; color: #2f7d54; font-size: .78rem; font-weight: 800; }
+
+/* 2026-12-24 새벽 3차: 종목별 흔한 실수·연습 팁·연습 코스 바로가기 */
+.tx-tips { margin: 14px 0 0; padding: clamp(11px, 3vw, 18px); border: 1px solid #9db5a6; border-radius: 14px; background: #f4f8ef; word-break: keep-all; }
+.tx-tips h3 { margin: 0 0 .25rem; font-size: 1.02rem; line-height: 1.35; }
+.tx-tips p { margin: .4rem 0; }
+.tx-tips ul { margin: .35rem 0 .5rem; padding-left: 1.15rem; }
+.tx-tips li + li { margin-top: .28rem; }
+.tx-tips .tx-tips-links { display: flex; flex-wrap: wrap; gap: 6px; margin: .55rem 0 0; padding: 0; list-style: none; }
+.tx-tips .tx-tips-links li { margin: 0; }
+.tx-tips .tx-tips-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 11px; border: 1px solid #9db5a6; border-radius: 9px; background: #fffdf7; font-size: .86rem; font-weight: 700; text-decoration: none; }
+.tx-tips .tx-tips-links a:hover { border-color: var(--green); }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
@@ -412,6 +431,28 @@ h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq 
     <p class="tx-miss"><strong>흔한 실수.</strong> 잡을 수 있는 돌을 그냥 잡아 버리는 것입니다. 잡는 대신 패를 만들면 상대에게 한 수를 더 강요할 수 있고, 그 한 수가 판의 다른 곳에서 이득이 됩니다. 반대로 상대가 패를 걸었을 때 무조건 받아 주는 것도 손해입니다. 패는 ‘받을 값’이 있을 때만 받습니다.</p>
     <a class="tx-drill" data-group="패" href="../?tactic=패">이 전술 문제 모아 풀기 →</a>
   </article>
+  <aside class="tx-tips" aria-labelledby="tx-go-tips-h">
+    <h3 id="tx-go-tips-h">바둑에서 자주 나오는 실수와 연습 팁</h3>
+    <p class="tx-label">흔한 실수</p>
+    <ul>
+      <li>상대 돌의 활로를 세지 않고 ‘모양이 좋아 보여서’ 두기. 변에 붙은 돌은 활로가 셋, 귀 모서리는 둘뿐이라 한 수 차이로 잡힙니다.</li>
+      <li>한 수로 해결하려다 두 그룹을 함께 놓치기. 양단수와 단수로 몰기 문제는 늘 ‘상대가 어느 쪽으로 이을 수 있는가’를 먼저 묻습니다.</li>
+      <li>사활에서 집의 크기만 세고 두 눈이 되는지 보지 않기. 세 칸이 나란하면 한가운데가 급소입니다.</li>
+      <li>패를 만들 수 있는데 그냥 잡아 버리거나, 상대가 건 패를 무조건 받아 주기.</li>
+    </ul>
+    <p class="tx-label">연습 팁</p>
+    <ul>
+      <li>문제를 보기 전에 상대 그룹의 활로를 소리 내어 세고, ‘상대가 둘 수 있는 자리’를 손가락으로 짚어 봅니다.</li>
+      <li>한 번에 5문항씩 나눠 풉니다. 따내기 6문항 → 양단수 4문항 → 단수로 몰기 2문항 → 사활 4문항 → 패 3문항 순서가 편합니다.</li>
+      <li>틀린 문제는 다음 날 한 번 더 풀고, 실전에서는 한 판에 전술 하나만 의식적으로 찾아봅니다.</li>
+    </ul>
+    <ul class="tx-tips-links">
+      <li><a href="../go-practice/">바둑 공격·수비 10수 연습 코스 →</a></li>
+      <li><a href="../?tactic=따내기">따내기 문제 모아 풀기 →</a></li>
+      <li><a href="../?tactic=사활">사활 문제 모아 풀기 →</a></li>
+      <li><a href="../guides/basics/">바둑 입문 가이드 →</a></li>
+    </ul>
+  </aside>
 </section>
 
 <section class="tx-section" aria-labelledby="tx-chess">
@@ -489,6 +530,28 @@ h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq 
     <p class="tx-miss"><strong>흔한 실수.</strong> 스큐어를 걸 자리를 지켜 주는 기물을 확인하지 않는 것입니다. 또 앞 기물이 비킨 뒤에 뒤 기물이 다른 곳으로 도망갈 수 있는지(줄을 벗어날 수 있는지) 세지 않으면, 한 수를 쓰고도 아무것도 얻지 못합니다.</p>
     <a class="tx-drill" data-group="스큐어" href="../?tactic=스큐어">이 전술 문제 모아 풀기 →</a>
   </article>
+  <aside class="tx-tips" aria-labelledby="tx-chess-tips-h">
+    <h3 id="tx-chess-tips-h">체스에서 자주 나오는 실수와 연습 팁</h3>
+    <p class="tx-label">흔한 실수</p>
+    <ul>
+      <li>체크부터 걸고 보기. 킹의 도망칸을 세지 않은 체크는 상대에게 시간을 주는 수가 됩니다.</li>
+      <li>킹 옆에 붙이는 수를 엄호 기물 없이 두기. 지켜지지 않는 기물은 그냥 잡힙니다.</li>
+      <li>포크를 건 뒤 남은 기물을 잡지 않고 다른 수를 두어 이득을 날리기. 포크는 다음 수까지가 한 묶음입니다.</li>
+      <li>스큐어에서 앞 기물이 비킨 뒤 뒤 기물이 줄을 벗어날 칸을 세지 않기.</li>
+    </ul>
+    <p class="tx-label">연습 팁</p>
+    <ul>
+      <li>모든 문제에서 ‘킹 도망칸 여덟 → 막는 기물이 있는가 → 체크한 기물을 잡을 수 있는가’ 순서로 확인합니다.</li>
+      <li>체크메이트 14문항을 먼저 5문항씩 나눠 풀고, 포크 3문항·스큐어 2문항을 이어 붙입니다.</li>
+      <li>나이트 포크는 ‘두 표적이 같은 색 칸인가, 포크 자리가 지켜지는가’ 두 가지만 봅니다.</li>
+    </ul>
+    <ul class="tx-tips-links">
+      <li><a href="../chess-practice/">체스 공격·수비 10수 연습 코스 →</a></li>
+      <li><a href="../?tactic=체크메이트">체크메이트 문제 모아 풀기 →</a></li>
+      <li><a href="../?tactic=포크">포크 문제 모아 풀기 →</a></li>
+      <li><a href="../guides/chess-basics/">체스 입문 가이드 →</a></li>
+    </ul>
+  </aside>
 </section>
 
 <section class="tx-section" aria-labelledby="tx-janggi">
@@ -521,6 +584,29 @@ h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq 
     <p class="tx-miss"><strong>흔한 실수.</strong> 장군만 걸고 도망칸을 세지 않는 것입니다. 장군을 걸었는데 궁이 한 칸 비키면 그 수는 공격이 아니라 시간을 준 것입니다. 또 궁성 밖에서 겨누는 차·포의 줄이 상대 말에 막혀 있는지 확인하지 않는 경우가 많습니다. 겨누는 줄은 말 하나로 끊깁니다.</p>
     <a class="tx-drill" data-group="외통수" href="../?tactic=외통수">이 전술 문제 모아 풀기 →</a>
   </article>
+  <aside class="tx-tips" aria-labelledby="tx-janggi-tips-h">
+    <h3 id="tx-janggi-tips-h">장기에서 자주 나오는 실수와 연습 팁</h3>
+    <p class="tx-label">흔한 실수</p>
+    <ul>
+      <li>장군만 걸고 궁의 도망칸을 세지 않기. 궁이 한 칸 비키면 그 수는 공격이 아니라 시간을 준 것입니다.</li>
+      <li>궁성 밖 차·포의 줄이 상대 말에 막혀 있는데 겨누고 있다고 믿기.</li>
+      <li>마의 멱(바로 앞을 막는 말)이나 포가 넘는 말이 사라진 뒤에도 같은 줄이 유효하다고 보기.</li>
+      <li>궁성 아홉 칸 가운데 ‘내가 겨누는 칸’과 ‘상대 말이 막은 칸’을 섞어 세기.</li>
+    </ul>
+    <p class="tx-label">연습 팁</p>
+    <ul>
+      <li>궁성 9칸을 종이에 그리고 내가 겨누는 칸·상대가 막은 칸·빈 칸을 나눠 표시합니다.</li>
+      <li>19문항을 앞 10문항과 뒤 9문항으로 나눠 풀고, 틀린 문제는 첫 수만 다시 찾아봅니다.</li>
+      <li>실전에서는 ‘잡으면서 장군’이 되는 수를 먼저 찾습니다. 외통수의 첫 수인 경우가 많습니다.</li>
+    </ul>
+    <ul class="tx-tips-links">
+      <li><a href="../janggi-beginner/">장기 입문 5수 연습 코스 →</a></li>
+      <li><a href="../janggi-defense/">장군 풀기 5수 연습 코스 →</a></li>
+      <li><a href="../?tactic=외통수">외통수 문제 모아 풀기 →</a></li>
+      <li><a href="../guides/janggi-basics/">장기 입문 가이드 →</a></li>
+      <li><a href="/en/janggi/">English: Janggi guide →</a></li>
+    </ul>
+  </aside>
 </section>
 
 <section class="tx-section" aria-labelledby="tx-order">
@@ -544,6 +630,8 @@ h1, .tx-section > h2, .tx-card h3, .tx-card p, .tx-card li, .tx-faq dt, .tx-faq 
     <dd>아니요. 푼 문제와 연속 일수는 브라우저에만 저장되고 서버로 보내지 않습니다. 회원가입도 없습니다.</dd>
     <dt>전술 사전에서 내가 푼 문제 수가 보이나요?</dt>
     <dd>네. 이 페이지는 이 브라우저에 저장된 풀이 기록을 읽어 전술마다 ‘해결/전체’와 진행 막대, 예시 문제의 ✓ 표시를 보여 줍니다. 기록은 새로 보내거나 저장하지 않고 읽기만 하며, 다른 기기나 다른 브라우저에서는 따로 셉니다.</dd>
+    <dt>종목별로 가장 흔한 실수는 무엇인가요?</dt>
+    <dd>바둑은 활로를 세지 않고 모양만 보는 것, 체스는 체크부터 걸고 도망칸을 세지 않는 것, 장기는 장군만 걸고 궁의 도망칸과 막힌 줄을 확인하지 않는 것입니다. 종목별 ‘흔한 실수와 연습 팁’과 연습 코스 바로가기를 각 종목 항목 끝에 정리해 두었습니다.</dd>
   </dl>
   <p class="tx-src">문항과 해설의 규칙 근거는 한국기원 바둑 규칙, FIDE Laws of Chess, 한국 장기 정식 규칙을 따랐습니다.</p>
 </section>
