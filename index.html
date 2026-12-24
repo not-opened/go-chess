@@ -952,7 +952,7 @@ body {
 .title-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px}
 .title-row h1{grid-column:2}
 .title-row .icon-toggle-btn{grid-column:3;position:static;transform:none;width:44px;height:44px}
-@media(max-width:440px){.title-row{grid-template-columns:minmax(0,1fr) 44px}.title-row h1{grid-column:1}.title-row .icon-toggle-btn{grid-column:2}}
+@media(max-width:440px){.title-row{grid-template-columns:minmax(0,1fr) 44px}.title-row h1{grid-column:1;padding:0 8px 0 0}.title-row .icon-toggle-btn{grid-column:2}}
 </style>
 <style id="hub-compact-flow">
 #typeFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
@@ -3096,10 +3096,14 @@ function renderGoBoard(p) {
       pointLabel(svgNS, svg, ax, ay, '정답', '#15803d');
     } else {
       wrongMark(svgNS, svg, pad + played.c * cell, pad + played.r * cell, '#dc2626', 11);
-      moveArrow(svgNS, svg, pad + played.c * cell, pad + played.r * cell, ax, ay,
-        '#22c55e', { dash: '6 5', width: 3, startGap: 18, endGap: 20 });
-      answerMark(svgNS, svg, ax, ay, '#22c55e', true, 16);
-      pointLabel(svgNS, svg, ax, ay, '정답 자리', '#15803d');
+      // 2026-12-24 CBDO: 첫 오답에는 내가 둔 자리(빨간 X)만 표시하고, 초록 '정답 자리' 표시는
+      // 두 번째 오답부터 — 피드백 문구(reveal = wrongTries >= 2)와 같은 기준으로 맞춘다.
+      if (wrongTries >= 2) {
+        moveArrow(svgNS, svg, pad + played.c * cell, pad + played.r * cell, ax, ay,
+          '#22c55e', { dash: '6 5', width: 3, startGap: 18, endGap: 20 });
+        answerMark(svgNS, svg, ax, ay, '#22c55e', true, 16);
+        pointLabel(svgNS, svg, ax, ay, '정답 자리', '#15803d');
+      }
     }
   }
   return svg;
@@ -3191,10 +3195,13 @@ function renderChessBoard(p) {
       answerMark(svgNS, svg, ax, ay, '#16a34a', false, 18);
       pointLabel(svgNS, svg, ax, ay, '정답 수', '#15803d');
     } else {
-      moveArrow(svgNS, svg, cx(mf.c), cy(mf.r), ax, ay, '#22c55e', { dash: '6 5', width: 3.2, startGap: 18, endGap: 22 });
-      answerMark(svgNS, svg, ax, ay, '#22c55e', true, 17);
       wrongMark(svgNS, svg, cx(played.c), cy(played.r), '#dc2626', 10);
-      pointLabel(svgNS, svg, ax, ay, '정답 칸', '#15803d');
+      // 2026-12-24 CBDO: 첫 오답은 내가 둔 칸만, 정답 칸 표시는 두 번째 오답부터.
+      if (wrongTries >= 2) {
+        moveArrow(svgNS, svg, cx(mf.c), cy(mf.r), ax, ay, '#22c55e', { dash: '6 5', width: 3.2, startGap: 18, endGap: 22 });
+        answerMark(svgNS, svg, ax, ay, '#22c55e', true, 17);
+        pointLabel(svgNS, svg, ax, ay, '정답 칸', '#15803d');
+      }
     }
   }
 
@@ -3742,9 +3749,12 @@ function renderJanggiBoard(p) {
           pad + played.c * cell, pad + played.r * cell, '#ef4444', { width: 2.6, startGap: 14, endGap: 14 });
       }
       wrongMark(svgNS, svg, pad + played.c * cell, pad + played.r * cell, '#dc2626', 10);
-      moveArrow(svgNS, svg, fx, fy, ax, ay, '#22c55e', { dash: '6 5', width: 3, startGap: 16, endGap: 18 });
-      answerMark(svgNS, svg, ax, ay, '#22c55e', true, 16);
-      pointLabel(svgNS, svg, ax, ay, '정답 자리', '#15803d');
+      // 2026-12-24 CBDO: 첫 오답은 내가 둔 자리만, 정답 자리 표시는 두 번째 오답부터.
+      if (wrongTries >= 2) {
+        moveArrow(svgNS, svg, fx, fy, ax, ay, '#22c55e', { dash: '6 5', width: 3, startGap: 16, endGap: 18 });
+        answerMark(svgNS, svg, ax, ay, '#22c55e', true, 16);
+        pointLabel(svgNS, svg, ax, ay, '정답 자리', '#15803d');
+      }
     }
   }
   return svg;
@@ -4508,12 +4518,29 @@ function selectIndex(i) {
 }
 
 function retryPuzzle() {
+  // 2026-12-24 CBDO: 오답 뒤 '다시 도전·바로 다시·한 번 더 두기'는 같은 문제의 다음 시도로 센다.
+  // (정답을 본 뒤 다시 도전할 때만 시도 횟수를 0으로 되돌린다 → '2번째 시도에 정답'·두 번째 오답 공개가 살아난다)
+  const wasWrong = !!(played && !played.isCorrect);
   played = null;
-  wrongTries = 0;
+  if (!wasWrong) wrongTries = 0;
   janggiSel = null;
   janggiTargets = [];
   hintShown = false;
   renderPuzzle();
+  // 2026-12-24 CBDO: '다시 도전·바로 다시·한 번 더 두기' 뒤 보드가 화면 위로 잘려 있으면
+  // 보드 카드 맨 위로 되돌리고, 초점을 문제 제목으로 옮겨 키보드로도 바로 이어 둘 수 있게 한다.
+  const wrap = document.getElementById('boardWrap');
+  if (wrap && wrap.getBoundingClientRect) {
+    const rect = wrap.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      const card = document.getElementById('puzzleCard');
+      if (card && card.scrollIntoView) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+  const title = document.getElementById('puzzleTitle');
+  if (title && title.focus) title.focus({ preventScroll: true });
 }
 
 function nextPuzzle() {
