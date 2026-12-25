@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>장기 점수 계산기 & 기물 가치·차림 상성 가이드 | NotOpened 보드</title>
+  <meta name="description" content="한국 장기(대한장기협회 공식 규칙) 잔여 기물 점수 계산기. 차13·포7·마5·상3·사3·졸병2 + 후수(한) 덤 1.5점을 자동 합산해 승패와 빅장 판정을 바로 확인하세요." />
+  <link rel="canonical" href="https://notopened.com/go-chess/janggi-gibo-score-analyzer.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "장기 기물별 공식 점수는 몇 점인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "대한장기협회 공식 점수제 기준 차(車) 13점, 포(包) 7점, 마(馬) 5점, 상(象) 3점, 사(士) 3점, 졸/병(卒/兵) 2점이며, 후수인 한(漢)에게 덤 1.5점이 주어집니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "장기 시작 시 기본 총점은 몇 점인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "초(楚)는 차2(26)+포2(14)+마2(10)+상2(6)+사2(6)+졸5(10) = 72점이며, 한(漢)은 여기에 후수 덤 1.5점이 더해져 73.5점으로 시작합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f5f1e8; --card:#ffffff; --ink:#221c16; --muted:#6b5f52; --cho:#1b5e3a; --han:#b02a2a; --border:#dfd5c5; --accent:#7c4d25; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+    header { background:linear-gradient(135deg,#3e2714,#7c4d25); color:#fff; padding:2.3rem 1.2rem 1.9rem; text-align:center; }
+    header h1 { margin:0 0 .5rem; font-size:clamp(1.5rem,3.4vw,2.15rem); }
+    header p { margin:0 auto; max-width:680px; opacity:.94; font-size:.96rem; }
+    main { max-width:920px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem; margin-bottom:1.3rem; box-shadow:0 4px 12px rgba(62,39,20,.06); }
+    .board-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+    .side-box { border:1.5px solid var(--border); border-radius:12px; padding:1.1rem; }
+    .side-box.cho { border-top:4px solid var(--cho); background:#f6fbf8; }
+    .side-box.han { border-top:4px solid var(--han); background:#fdf7f7; }
+    .side-title { font-size:1.15rem; font-weight:800; margin:0 0 .8rem; display:flex; justify-content:space-between; align-items:center; }
+    .p-row { display:flex; justify-content:space-between; align-items:center; padding:.45rem 0; border-bottom:1px solid rgba(0,0,0,.06); }
+    .p-ctrl { display:flex; align-items:center; gap:.5rem; }
+    .p-btn { width:32px; height:32px; border-radius:8px; border:1px solid #c9beae; background:#fff; font-size:1.1rem; font-weight:700; cursor:pointer; }
+    .p-val { min-width:24px; text-align:center; font-weight:800; }
+    .result-banner { margin-top:1.1rem; padding:1.15rem; border-radius:12px; background:#221c16; color:#fff; text-align:center; }
+    .score-line { font-size:1.55rem; font-weight:800; margin:.25rem 0; }
+    .reset-btn { margin-top:.75rem; background:#fff; color:#221c16; border:none; border-radius:8px; padding:.55rem 1.1rem; font-weight:700; cursor:pointer; }
+    .aff-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1rem; }
+    .aff-btn { flex:1 1 200px; text-align:center; text-decoration:none; background:var(--accent); color:#fff; padding:.78rem 1rem; border-radius:10px; font-weight:700; font-size:.92rem; }
+    .aff-btn.sec { background:#fff; color:var(--accent); border:1.5px solid var(--accent); }
+    table { width:100%; border-collapse:collapse; margin-top:.8rem; font-size:.92rem; }
+    th,td { border-bottom:1px solid var(--border); padding:.6rem .5rem; text-align:left; }
+    th { background:#f3ece0; }
+    .seo-guide h2 { font-size:1.3rem; color:#3e2714; margin-top:1.4rem; }
+    .seo-guide h3 { font-size:1.05rem; margin-top:1.1rem; }
+    footer { text-align:center; padding:1.8rem 1rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+    footer a { color:var(--accent); text-decoration:none; margin:0 .5rem; }
+  </style>
+<style id="seo50-resp-table-style">@media (max-width:640px){table.resp-table{display:block;width:100%;border-collapse:separate}table.resp-table thead{display:none}table.resp-table tbody{display:block}table.resp-table tr{display:block;border:1px solid rgba(127,127,127,.4);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:rgba(127,127,127,.04)}table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed rgba(127,127,127,.3);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}table.resp-table td:last-child{border-bottom:0}table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;opacity:.72;margin-bottom:2px;letter-spacing:.01em}table.resp-table td.hide-sm{display:block!important}}</style>
+<style id="seo50-faq-style">.seo50-faq-list{margin:8px 0 0}.seo50-faq-list dt{font-weight:750;margin:14px 0 4px;font-size:1rem}.seo50-faq-list dt:first-child{margin-top:2px}.seo50-faq-list dd{margin:0;opacity:.92;line-height:1.7}</style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="장기 점수 계산기 & 기물 가치·차림 상성 가이드 | NotOpened 보드">
+<meta property="og:description" content="한국 장기(대한장기협회 공식 규칙) 잔여 기물 점수 계산기. 차13·포7·마5·상3·사3·졸병2 + 후수(한) 덤 1.5점을 자동 합산해 승패와 빅장 판정을 바로 확인하세요.">
+<meta property="og:url" content="https://notopened.com/go-chess/janggi-gibo-score-analyzer.html">
+<meta property="og:image" content="https://notopened.com/go-chess/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="장기 점수 계산기 & 기물 가치·차림 상성 가이드 | NotOpened 보드">
+<meta name="twitter:description" content="한국 장기(대한장기협회 공식 규칙) 잔여 기물 점수 계산기. 차13·포7·마5·상3·사3·졸병2 + 후수(한) 덤 1.5점을 자동 합산해 승패와 빅장 판정을 바로 확인하세요.">
+<meta name="twitter:image" content="https://notopened.com/go-chess/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+</head>
+<body>
+  <header>
+    <h1>장기 점수 계산기 &amp; 기물 가치·차림 분석</h1>
+    <p>반상에 남은 초(楚)·한(漢) 기물 수를 조절하면 공식 점수제(덤 1.5점 포함)로 승패와 점수 차이를 즉시 계산해 드립니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 반상 잔여 기물 점수 계산기</h2>
+      <div class="board-grid">
+        <div class="side-box cho">
+          <div class="side-title" style="color:var(--cho);"><span>초(楚 · 선수)</span><span id="choSum">72.0점</span></div>
+          <div id="choList"></div>
+        </div>
+        <div class="side-box han">
+          <div class="side-title" style="color:var(--han);"><span>한(漢 · 후수 +1.5덤)</span><span id="hanSum">73.5점</span></div>
+          <div id="hanList"></div>
+        </div>
+      </div>
+
+      <div class="result-banner">
+        <div id="verdictTitle" style="font-size:.95rem;opacity:.9;">현재 판정 결과</div>
+        <div class="score-line" id="scoreLine">한(漢) 1.5점 우세</div>
+        <div id="verdictSub" style="font-size:.88rem;opacity:.88;">초 72.0점 vs 한 73.5점 (후수 덤 1.5점 반영)</div>
+        <button class="reset-btn" id="resetBtn" type="button">초기 배치(72 vs 73.5)로 리셋</button>
+      </div>
+
+      <div class="aff-row">
+        <a class="aff-btn" href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진 기보 뷰어로 보기</a>
+        <a class="aff-btn sec" href="/go-chess/janggi-checkmate-puzzles.html">장기 외통수 묘수풀이 도전하기</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 장기 4대 포진(차림) 상성 요약</h2>
+      <div style="overflow-x:auto;">
+        <table class="resp-table">
+          <thead>
+            <tr><th>포진(차림)</th><th>배치 형태</th><th>핵심 특징</th><th>추천 상대 포진</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="포진(차림)"><strong>귀마(貴馬)</strong></td><td data-label="배치 형태">안쪽 마 · 바깥쪽 상</td><td data-label="핵심 특징">가장 균형 잡힌 공수 만능 포진</td><td data-label="추천 상대 포진">모든 포진에 무난</td></tr>
+            <tr><td data-label="포진(차림)"><strong>원앙마(鴛鴦馬)</strong></td><td data-label="배치 형태">양쪽 마가 중앙 인접</td><td data-label="핵심 특징">수비가 단단하고 중반 반격이 강력</td><td data-label="추천 상대 포진">귀마·면상 상대 유리</td></tr>
+            <tr><td data-label="포진(차림)"><strong>마상마상(양귀마 변형)</strong></td><td data-label="배치 형태">좌우 비대칭 공격 배치</td><td data-label="핵심 특징">변칙적인 측면 돌파와 차길 개방</td><td data-label="추천 상대 포진">정석에 익숙한 상대</td></tr>
+            <tr><td data-label="포진(차림)"><strong>양상(면상)</strong></td><td data-label="배치 형태">양쪽 상이 중앙 배치</td><td data-label="핵심 특징">초반 중앙 졸·병 압박 및 속공 특화</td><td data-label="추천 상대 포진">원앙마 상대 압박 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <article class="card seo-guide">
+      <h2>한국 장기 점수제 규칙과 실전 기물 교환 공식</h2>
+      <p>현대 한국 장기(대한장기협회 및 온라인 대국 표준)는 무한 수비나 지루한 빅장을 방지하기 위해 <strong>점수제(기물 합산 승부)</strong>를 채택하고 있습니다. 각 기물의 공식 배점은 <strong>차(車) 13점, 포(包) 7점, 마(馬) 5점, 상(象) 3점, 사(士) 3점, 졸/병(卒/兵) 2점</strong>입니다. 선수인 초(楚)가 먼저 두는 이점을 보정하기 위해 후수인 한(漢)에게 <strong>덤 1.5점</strong>을 부여하므로, 기물을 하나도 교환하지 않은 초기 상태는 초 72점 대 한 73.5점이 됩니다. 따라서 선수를 잡은 초는 반드시 2점 이상(최소 졸/병 1개 이상) 이득을 봐야 점수 승을 거둘 수 있습니다.</p>
+
+      <h3>실전에서 반드시 알아야 할 기물 교환 등가 공식</h3>
+      <p>점수표상 <strong>차(13점) 1개는 포(7점) + 마(5점) = 12점보다 1점 높고, 포 2개(14점)보다는 1점 낮습니다.</strong> 하지만 실제 종반전에서는 반상에 남은 기물 수에 따라 체감 가치가 크게 바뀝니다. 예를 들어 초반에 기물이 빼곡할 때는 포가 다리(포대)를 삼을 기물이 많아 마보다 훨씬 강력하지만, 종반에 기물이 몇 개 남지 않으면 포는 스스로 움직이기 어려워 마(5점)나 심지어 전진한 졸/병 2개보다도 무력해질 수 있습니다. 또한 <strong>사(士) 2개(6점)</strong>는 궁성 수비의 핵심이므로, 점수상 3점에 불과하더라도 상대 차나 포의 침투를 막아내는 가치는 그 이상입니다.</p>
+
+      <h3>빅장(비김)과 점수 판정 주의사항</h3>
+      <p>과거 동네 장기에서는 왕(궁)끼리 마주 보는 빅장을 부르면 무승부가 되었지만, 공식 점수제 대국에서는 빅장이 성립하거나 양측이 총 100수 이상(또는 규정 수순) 진행해 더 이상 외통이 나지 않는 경우 <strong>남은 기물 점수 합산으로 즉시 승패를 가릅니다.</strong> 따라서 자신이 점수상 앞서고 있다면(특히 후수 한이 1.5점 덤을 쥔 상태에서 동형 기물 교환을 유도할 때) 무리하게 공격하다 역전당하기보다 차와 포를 맞교환해 단순한 점수 승 국면으로 유도하는 것이 고수들의 정석 전략입니다.</p>
+    </article>
+  
+<section class="card seo50-faq" aria-labelledby="seo50-faq">
+<h2 id="seo50-faq">자주 묻는 질문 (FAQ)</h2>
+<dl class="seo50-faq-list"><dt>장기 기물별 공식 점수는 몇 점인가요?</dt><dd>대한장기협회 공식 점수제 기준 차(車) 13점, 포(包) 7점, 마(馬) 5점, 상(象) 3점, 사(士) 3점, 졸/병(卒/兵) 2점이며, 후수인 한(漢)에게 덤 1.5점이 주어집니다.</dd><dt>장기 시작 시 기본 총점은 몇 점인가요?</dt><dd>초(楚)는 차2(26)+포2(14)+마2(10)+상2(6)+사2(6)+졸5(10) = 72점이며, 한(漢)은 여기에 후수 덤 1.5점이 더해져 73.5점으로 시작합니다.</dd></dl>
+</section>
+</main>
+
+  <footer>
+    <a href="/go-chess/">NotOpened 보드 홈</a> · <a href="/go-chess/janggi-checkmate-puzzles.html">장기 묘수풀이</a> · <a href="/go-chess/baduk-tsumego-territory-calculator.html">바둑 사활·집 계산기</a>
+  </footer>
+
+  <script>
+    const PIECES = [
+      { id:"cha", name:"차 (車)", pts:13, max:2 },
+      { id:"po",  name:"포 (包)", pts:7,  max:2 },
+      { id:"ma",  name:"마 (馬)", pts:5,  max:2 },
+      { id:"sang",name:"상 (象)", pts:3,  max:2 },
+      { id:"sa",  name:"사 (士)", pts:3,  max:2 },
+      { id:"zol", name:"졸 / 병", pts:2,  max:5 }
+    ];
+
+    const state = {
+      cho: { cha:2, po:2, ma:2, sang:2, sa:2, zol:5 },
+      han: { cha:2, po:2, ma:2, sang:2, sa:2, zol:5 }
+    };
+
+    function renderSide(side) {
+      const wrap = document.getElementById(side + "List");
+      wrap.innerHTML = PIECES.map(p => `
+        <div class="p-row">
+          <span><strong>${p.name}</strong> <small style="color:#6b5f52;">(${p.pts}점)</small></span>
+          <div class="p-ctrl">
+            <button class="p-btn" type="button" onclick="adj('${side}','${p.id}',-1)">−</button>
+            <span class="p-val" id="${side}_${p.id}">${state[side][p.id]}</span>
+            <button class="p-btn" type="button" onclick="adj('${side}','${p.id}',1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function adj(side, id, delta) {
+      const p = PIECES.find(x => x.id === id);
+      const next = Math.max(0, Math.min(p.max, state[side][id] + delta));
+      state[side][id] = next;
+      document.getElementById(`${side}_${id}`).textContent = next;
+      updateScore();
+    }
+
+    function updateScore() {
+      let cho = 0, han = 1.5;
+      PIECES.forEach(p => {
+        cho += state.cho[p.id] * p.pts;
+        han += state.han[p.id] * p.pts;
+      });
+      document.getElementById("choSum").textContent = cho.toFixed(1) + "점";
+      document.getElementById("hanSum").textContent = han.toFixed(1) + "점";
+      const diff = Math.abs(cho - han).toFixed(1);
+      const winner = cho > han ? `초(楚) ${diff}점 우세 (초 승리)` : `한(漢) ${diff}점 우세 (한 승리)`;
+      document.getElementById("scoreLine").textContent = winner;
+      document.getElementById("verdictSub").textContent = `초 ${cho.toFixed(1)}점 vs 한 ${han.toFixed(1)}점 (후수 덤 1.5점 반영)`;
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      PIECES.forEach(p => { state.cho[p.id] = p.max; state.han[p.id] = p.max; });
+      renderSide("cho"); renderSide("han"); updateScore();
+    });
+
+    renderSide("cho"); renderSide("han"); updateScore();
+  </script>
+</body>
+</html>

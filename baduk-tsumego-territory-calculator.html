@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>바둑 집 계산기(계가) & 기초 사활 퀴즈 | NotOpened 보드</title>
+  <meta name="description" content="한국 바둑 규칙(덤 6.5집)과 중국·일본 규칙을 지원하는 무료 바둑 집 계산기(계가 계산기). 흑·백 집과 사석을 입력해 정확한 승패를 계산하고 직사궁·곡사궁·오궁도화 사활 퀴즈도 풀어보세요." />
+  <link rel="canonical" href="https://notopened.com/go-chess/baduk-tsumego-territory-calculator.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "한국 바둑 규칙에서 백의 덤은 몇 집인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "한국기원 공식 규칙 기준 동등한 호선 대국에서 선착(흑)의 이점을 보정하기 위해 백에게 덤 6.5집을 부여합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "바둑 계가 시 사석(잡은 돌)은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "한국·일본식 집 계산에서는 상대에게 잡힌 돌(사석)을 자신의 집 안에 메운 뒤 남은 빈 교차점 수를 세어 비교합니다. 수식으로는 (흑집 - 백이 잡은 흑돌) vs (백집 - 흑이 잡은 백돌 + 덤 6.5집)과 같습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#f4efe4; --card:#ffffff; --ink:#1f1c17; --muted:#685f52; --accent:#2e5a44; --wood:#d8b272; --border:#dfd5c3; --ok:#237a4b; --err:#c0392b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+    header { background:linear-gradient(135deg,#1d2e26,#2e5a44); color:#fff; padding:2.3rem 1.2rem 1.9rem; text-align:center; }
+    header h1 { margin:0 0 .5rem; font-size:clamp(1.5rem,3.4vw,2.15rem); }
+    header p { margin:0 auto; max-width:680px; opacity:.94; font-size:.96rem; }
+    main { max-width:920px; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem; margin-bottom:1.3rem; box-shadow:0 4px 12px rgba(29,46,38,.06); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+    label { display:block; font-weight:700; font-size:.9rem; margin-bottom:.35rem; }
+    input,select { width:100%; padding:.72rem .85rem; border:1px solid #cfc4b0; border-radius:10px; font-size:1rem; background:#fff; }
+    .btn { background:var(--accent); color:#fff; border:none; border-radius:10px; padding:.85rem 1.2rem; font-size:1rem; font-weight:700; width:100%; cursor:pointer; margin-top:1rem; }
+    .res-banner { margin-top:1.1rem; padding:1.2rem; border-radius:12px; background:#1f1c17; color:#fff; text-align:center; }
+    .res-big { font-size:1.7rem; font-weight:800; color:#f2c97d; margin:.25rem 0; }
+    .quiz-box { background:#faf6ee; border:1px solid var(--border); border-radius:12px; padding:1.15rem; }
+    .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.65rem; margin-top:.8rem; }
+    .opt-btn { padding:.78rem .9rem; border:1.5px solid #d4c9b5; border-radius:10px; background:#fff; font-weight:600; cursor:pointer; text-align:left; }
+    .opt-btn.correct { background:#eaf7f0; border-color:var(--ok); color:var(--ok); }
+    .opt-btn.wrong { background:#fdeeee; border-color:var(--err); color:var(--err); }
+    .fb { margin-top:.8rem; padding:.8rem; border-radius:8px; background:#fff; font-size:.92rem; display:none; }
+    .aff-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.1rem; }
+    .aff-btn { flex:1 1 200px; text-align:center; text-decoration:none; background:var(--accent); color:#fff; padding:.78rem 1rem; border-radius:10px; font-weight:700; font-size:.92rem; }
+    .aff-btn.sec { background:#fff; color:var(--accent); border:1.5px solid var(--accent); }
+    .seo-guide h2 { font-size:1.3rem; color:#1d2e26; margin-top:1.4rem; }
+    .seo-guide h3 { font-size:1.05rem; margin-top:1.1rem; }
+    footer { text-align:center; padding:1.8rem 1rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); }
+    footer a { color:var(--accent); text-decoration:none; margin:0 .5rem; }
+  </style>
+<style id="seo50-faq-style">.seo50-faq-list{margin:8px 0 0}.seo50-faq-list dt{font-weight:750;margin:14px 0 4px;font-size:1rem}.seo50-faq-list dt:first-child{margin-top:2px}.seo50-faq-list dd{margin:0;opacity:.92;line-height:1.7}</style>
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="notopened">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="바둑 집 계산기(계가) & 기초 사활 퀴즈 | NotOpened 보드">
+<meta property="og:description" content="한국 바둑 규칙(덤 6.5집)과 중국·일본 규칙을 지원하는 무료 바둑 집 계산기(계가 계산기). 흑·백 집과 사석을 입력해 정확한 승패를 계산하고 직사궁·곡사궁·오궁도화 사활 퀴즈도 풀어보세요.">
+<meta property="og:url" content="https://notopened.com/go-chess/baduk-tsumego-territory-calculator.html">
+<meta property="og:image" content="https://notopened.com/go-chess/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="바둑 집 계산기(계가) & 기초 사활 퀴즈 | NotOpened 보드">
+<meta name="twitter:description" content="한국 바둑 규칙(덤 6.5집)과 중국·일본 규칙을 지원하는 무료 바둑 집 계산기(계가 계산기). 흑·백 집과 사석을 입력해 정확한 승패를 계산하고 직사궁·곡사궁·오궁도화 사활 퀴즈도 풀어보세요.">
+<meta name="twitter:image" content="https://notopened.com/go-chess/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+</head>
+<body>
+  <header>
+    <h1>바둑 집 계산기(계가) &amp; 필수 사활 퀴즈</h1>
+    <p>흑·백의 집 수와 사석(잡힌 돌)을 입력하면 한국·일본·중국 규칙에 맞춰 정확한 반집 승부까지 자동 계산합니다.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 바둑 계가(집) 계산기</h2>
+      <div class="grid">
+        <div>
+          <label for="komi">규칙 및 덤(Komi)</label>
+          <select id="komi">
+            <option value="6.5" selected>한국·일본 표준 (덤 6.5집)</option>
+            <option value="7.5">중국 표준 (덤 7.5집)</option>
+            <option value="0.5">접바둑 (덤 0.5집 · 빅 방지)</option>
+            <option value="0">덤 없음 (0집)</option>
+          </select>
+        </div>
+        <div>
+          <label for="bTerr">흑집 (빈 교차점 수)</label>
+          <input type="number" id="bTerr" value="68" min="0" max="361" />
+        </div>
+        <div>
+          <label for="bDead">흑 사석 (백이 잡은 흑돌)</label>
+          <input type="number" id="bDead" value="4" min="0" max="361" />
+        </div>
+        <div>
+          <label for="wTerr">백집 (빈 교차점 수)</label>
+          <input type="number" id="wTerr" value="60" min="0" max="361" />
+        </div>
+        <div>
+          <label for="wDead">백 사석 (흑이 잡은 백돌)</label>
+          <input type="number" id="wDead" value="3" min="0" max="361" />
+        </div>
+      </div>
+      <button class="btn" id="calcBtn" type="button">계가 결과 계산하기</button>
+
+      <div class="res-banner" id="resBanner">
+        <div style="font-size:.9rem;opacity:.88;">최종 계가 판정</div>
+        <div class="res-big" id="resBig">흑 0.5집 승</div>
+        <div id="resDetail" style="font-size:.88rem;opacity:.9;">흑 순집 64.0집 vs 백 순집 63.5집 (덤 6.5집 포함)</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 급수 필수 바둑 사활(死活) 5문항 퀴즈</h2>
+      <div class="quiz-box">
+        <div id="qMeta" style="font-size:.85rem;color:var(--muted);margin-bottom:.3rem;">사활 1 / 5</div>
+        <div id="qTitle" style="font-weight:700;font-size:1.06rem;"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="fb" id="qFb"></div>
+        <button class="btn" id="nextQ" style="display:none;margin-top:.8rem;" type="button">다음 사활 문제 →</button>
+      </div>
+      <div class="aff-row">
+        <a class="aff-btn" href="/go-chess/tools/go-9x9-life-death/">9×9 바둑 사활 문제 무료로 풀기</a>
+        <a class="aff-btn sec" href="/go-chess/janggi-gibo-score-analyzer.html">장기 점수 계산기 함께 보기</a>
+      </div>
+    </section>
+
+
+    <article class="card seo-guide">
+      <h2>바둑 집 계산(계가) 원리와 필수 기본 사활 정리</h2>
+      <p>바둑에서 대국이 끝난 뒤 승패를 가르는 과정을 <strong>계가(計家)</strong>라고 합니다. 초보자들이 가장 헷갈려하는 부분은 '사석(따낸 돌과 반상 안에 죽어 있는 돌)'의 처리입니다. 한국과 일본에서 쓰는 <strong>집 계산(영토제)</strong>에서는 상대에게 잡힌 내 돌을 내 집 안에 채워 넣은 뒤 남은 빈 교차점(집)을 셉니다. 즉, 상대 돌을 1개 잡으면 내 집이 1집 늘어나는 것이 아니라 상대 집을 1집 줄이는 효과가 있으며, 반상 안에서 죽은 돌을 들어내면 상대 집에서 1집을 메우고 빈자리도 1집 생기므로 실질적으로 2집의 가치가 발생합니다.</p>
+
+      <h3>덤(Komi) 6.5집의 의미와 반집 승부</h3>
+      <p>바둑은 흑이 먼저 착수하는 이점이 매우 크기 때문에, 프로와 아마추어 호선 대국에서는 백에게 <strong>덤 6.5집</strong>(중국 규칙은 7.5집)을 부여합니다. 0.5집이라는 소수점을 두는 이유는 무승부(빅)를 없애고 반드시 승패를 가르기 위해서입니다. 따라서 흑이 집 계산에서 7집을 앞서면 실제로는 <strong>흑 0.5집(반집) 승</strong>이 되며, 6집만 앞서면 백에게 0.5집 차로 패배합니다.</p>
+
+      <h3>실전에서 반드시 외워야 할 기본 사활(궁도)</h3>
+      <p>바둑돌이 살아 있으려면 독립된 두 집(두 눈)이 필요합니다. 궁도의 기본 형태인 <strong>직사궁(일렬 4칸)</strong>과 <strong>곡사궁(구부러진 4칸)</strong>은 상대가 어느 쪽을 치중해도 반대쪽에 두 집을 낼 수 있어 기본적으로 살아 있는 형태입니다. 반대로 <strong>정사궁(2×2 네모 4칸)</strong>은 어느 곳에 두어도 한 집밖에 나지 않아 죽은 형태이며, <strong>오궁도화(5칸)</strong>와 <strong>매화육궁(6칸)</strong>은 급소 한 점에 먼저 두는 쪽이 삶과 죽음을 결정짓는 대표적인 사활 급소입니다. 실전 대국에서 이 기본 궁도만 정확히 구분해도 불필요한 수비수를 줄여 기력이 한 단계 빠르게 상승합니다.</p>
+    </article>
+  
+<section class="card seo50-faq" aria-labelledby="seo50-faq">
+<h2 id="seo50-faq">자주 묻는 질문 (FAQ)</h2>
+<dl class="seo50-faq-list"><dt>한국 바둑 규칙에서 백의 덤은 몇 집인가요?</dt><dd>한국기원 공식 규칙 기준 동등한 호선 대국에서 선착(흑)의 이점을 보정하기 위해 백에게 덤 6.5집을 부여합니다.</dd><dt>바둑 계가 시 사석(잡은 돌)은 어떻게 계산하나요?</dt><dd>한국·일본식 집 계산에서는 상대에게 잡힌 돌(사석)을 자신의 집 안에 메운 뒤 남은 빈 교차점 수를 세어 비교합니다. 수식으로는 (흑집 - 백이 잡은 흑돌) vs (백집 - 흑이 잡은 백돌 + 덤 6.5집)과 같습니다.</dd></dl>
+</section>
+</main>
+
+  <footer>
+    <a href="/go-chess/">NotOpened 보드 홈</a> · <a href="/go-chess/chess-elo-rating-estimator.html">체스 Elo 측정기</a> · <a href="/go-chess/chess-opening-traps-counter-quiz.html">체스 오프닝 함정 퀴즈</a>
+  </footer>
+
+  <script>
+    function calcGo() {
+      const komi = parseFloat(document.getElementById("komi").value);
+      const bTerr = parseFloat(document.getElementById("bTerr").value) || 0;
+      const bDead = parseFloat(document.getElementById("bDead").value) || 0;
+      const wTerr = parseFloat(document.getElementById("wTerr").value) || 0;
+      const wDead = parseFloat(document.getElementById("wDead").value) || 0;
+
+      const bNet = bTerr - bDead;
+      const wNet = wTerr - wDead + komi;
+      const diff = Math.abs(bNet - wNet).toFixed(1);
+      let title = "무승부 (빅)";
+      if (bNet > wNet) title = `흑 ${diff}집 승`;
+      else if (wNet > bNet) title = `백 ${diff}집 승`;
+
+      document.getElementById("resBig").textContent = title;
+      document.getElementById("resDetail").textContent = `흑 순집 ${bNet.toFixed(1)}집 vs 백 순집 ${wNet.toFixed(1)}집 (덤 ${komi}집 포함)`;
+    }
+    document.getElementById("calcBtn").addEventListener("click", calcGo);
+    calcGo();
+
+    const TSUMEGO = [
+      { q:"바둑에서 대마가 완전히 살아 있으려면 최소 몇 개의 독립된 집(눈)이 필요할까요?", o:["1집","2집","3집","4집"], a:1, exp:"독립된 두 집(두 눈)이 있으면 상대가 동시에 두 곳을 메울 수 없어 절대로 잡히지 않습니다." },
+      { q:"변이나 중앙에서 일렬로 4칸이 비어 있는 '직사궁'은 별도의 약점이 없다면 어떤 상태인가요?", o:["무조건 살음","무조건 죽음","패(Ko)가 남","상대가 먼저 두면 죽음"], a:0, exp:"직사궁은 상대가 가운데 두 곳 중 어디를 치중해도 반대쪽에 두 집을 낼 수 있어 살아 있습니다." },
+      { q:"2×2 정사각형 모양으로 4칸이 비어 있는 '정사궁(네모사궁)'의 기본 사활은?", o:["살아 있음","죽어 있음","빅","먼저 두는 쪽이 승리"], a:1, exp:"정사궁은 4칸이지만 어느 한 곳에 두어도 상대가 급소를 치중해 한 집만 남으므로 죽은 형태입니다." },
+      { q:"5칸 궁도인 '오궁도화'에서 공격하는 쪽이 반드시 노려야 할 급소는?", o:["가장자리 모서리","가운데 급소(중앙 1점)","바깥 공배","어디든 상관없음"], a:1, exp:"오궁도화는 가운데 급소(교차점)에 먼저 두는 쪽이 삶(수비) 또는 잡음(공격)을 결정합니다." },
+      { q:"돌 한 점을 서로 번갈아 따내는 무한 반복 형태를 무엇이라고 하며, 바로 되따낼 수 없게 만든 규칙은?", o:["패(Ko)","빅(Seki)","환격","장문"], a:0, exp:"패(Ko) 상황에서는 바로 되따낼 수 없고 다른 곳에 '팻감'을 한 수 쓴 뒤 되따내야 합니다." }
+    ];
+
+    let qi = 0, qScore = 0;
+    function renderQuiz() {
+      const it = TSUMEGO[qi];
+      document.getElementById("qMeta").textContent = `사활 ${qi + 1} / ${TSUMEGO.length}`;
+      document.getElementById("qTitle").textContent = it.q;
+      document.getElementById("qFb").style.display = "none";
+      document.getElementById("nextQ").style.display = "none";
+      const box = document.getElementById("qOpts");
+      box.innerHTML = it.o.map((t, i) => `<button class="opt-btn" data-i="${i}" type="button">${i + 1}. ${t}</button>`).join("");
+      box.querySelectorAll(".opt-btn").forEach(b => b.addEventListener("click", () => {
+        const c = parseInt(b.dataset.i, 10);
+        box.querySelectorAll(".opt-btn").forEach(x => x.disabled = true);
+        if (c === it.a) { qScore++; b.classList.add("correct"); }
+        else { b.classList.add("wrong"); box.querySelectorAll(".opt-btn")[it.a].classList.add("correct"); }
+        const fb = document.getElementById("qFb");
+        fb.innerHTML = `<strong>${c === it.a ? "정답!" : "오답!"}</strong> ${it.exp}`;
+        fb.style.display = "block";
+        const nxt = document.getElementById("nextQ");
+        nxt.textContent = qi < TSUMEGO.length - 1 ? "다음 사활 문제 →" : `결과 보기 (${qScore}/${TSUMEGO.length}) · 처음부터 다시`;
+        nxt.style.display = "block";
+      }));
+    }
+    document.getElementById("nextQ").addEventListener("click", () => {
+      if (qi < TSUMEGO.length - 1) qi++;
+      else { qi = 0; qScore = 0; }
+      renderQuiz();
+    });
+    renderQuiz();
+  </script>
+</body>
+</html>
