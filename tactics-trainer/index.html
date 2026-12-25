@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>장기·체스 전술 트레이너 (60문제) | NotOpened 장기·체스</title>
+  <meta name="description" content="8×8 체스 보드 전술 30문제와 9×10 한국 장기 궁성 SVG 보드 30문제로 총 60문제를 훈련하고 1080×1350 결과 카드 PNG까지 저장하는 무료 웹 트레이너입니다.">
+  <link rel="canonical" href="https://notopened.com/go-chess/tactics-trainer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="장기·체스 전술 트레이너 (60문제)">
+  <meta property="og:description" content="체스 보드 전술 30선 + 9×10 한국 장기 궁성 SVG 보드 30선 무료 훈련 앱.">
+  <meta property="og:url" content="https://notopened.com/go-chess/tactics-trainer/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-gochess-tactics.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="장기·체스 전술 트레이너 (60문제)">
+  <meta name="twitter:description" content="체스 보드 전술 30선 + 9×10 한국 장기 궁성 SVG 보드 30선 무료 훈련 앱.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-gochess-tactics.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "장기·체스 전술 트레이너 (60문제)", "headline": "장기·체스 실전 전술 트레이너: 체스 30선 + 9×10 장기 SVG 보드 30선", "description": "8×8 체스 보드 전술 30문제와 9×10 한국 장기 궁성 SVG 보드 30문제로 총 60문제를 훈련하고 1080×1350 결과 카드 PNG까지 저장하는 무료 웹 트레이너입니다.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/go-chess/tactics-trainer/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "장기·체스 전술 트레이너는 몇 문제로 구성되어 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "8×8 체스 보드가 렌더링되는 체스 전술 30문제와 9×10 한국 장기 궁성 SVG 보드가 렌더링되는 장기 실전 전략 30문제로 총 60문제가 수록되어 있습니다."}}, {"@type": "Question", "name": "체스 보드 기호(Rd8#, Qxf7# 등)나 장기 기보가 낯선 초보자도 풀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 모든 문제에 시각적 보드(8×8 체스 보드 또는 9×10 장기 궁성 보드)와 힌트 보기 버튼이 제공되며, 선택 직후 한글 해설이 바로 표시됩니다."}}, {"@type": "Question", "name": "체스만 따로 풀거나 장기만 따로 풀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 상단 탭에서 '전체 60문제', '체스 전술 30문제', '장기 전략 30문제' 중 원하는 모드를 골라 연습할 수 있습니다."}}, {"@type": "Question", "name": "훈련 결과를 이미지로 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 훈련을 마치면 결과 화면에서 정답률과 최대 콤보, 등급이 담긴 1080×1350 결과 카드 PNG 이미지를 버튼 한 번으로 기기에 저장할 수 있습니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff; --ok:#15803d; --ok-bg:#f0fdf4; --bad:#b91c1c; --bad-bg:#fef2f2; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.92rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:900px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+    .pill { padding:8px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.9rem; font-weight:600; }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:18px; background:#fbfdff; }
+    .hud { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:0.9rem; color:var(--muted); margin-bottom:12px; }
+    .tag-chip { display:inline-block; font-size:0.78rem; font-weight:700; background:var(--accent-soft); color:var(--accent); padding:2px 9px; border-radius:999px; margin-right:6px; }
+    .board-wrap { display:flex; justify-content:center; margin:14px 0 16px; }
+    .chess-board { display:grid; grid-template-columns:repeat(8, 1fr); width:min(100%, 340px); aspect-ratio:1/1; border:2px solid #334155; border-radius:6px; overflow:hidden; user-select:none; }
+    .sq { display:flex; align-items:center; justify-content:center; font-size:clamp(1.25rem, 5.5vw, 1.85rem); line-height:1; position:relative; }
+    .sq.light { background:#f1e4c3; }
+    .sq.dark { background:#b58863; }
+    .sq .coord { position:absolute; font-size:0.58rem; font-weight:700; opacity:0.65; color:#1e293b; }
+    .sq .coord.f { bottom:1px; right:2px; }
+    .sq .coord.r { top:1px; left:2px; }
+    .janggi-svg { width:min(100%, 360px); height:auto; border-radius:8px; box-shadow:0 4px 14px rgba(15,23,42,0.12); user-select:none; }
+    .q-title { font-size:1.1rem; font-weight:700; margin:0 0 14px; line-height:1.5; }
+    .opt-list { display:grid; gap:10px; }
+    .opt-btn { text-align:left; padding:12px 15px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; cursor:pointer; font-size:0.96rem; color:var(--text); }
+    .opt-btn:hover:not(:disabled) { background:var(--accent-soft); border-color:var(--accent); }
+    .opt-btn.correct { background:var(--ok-bg); border-color:var(--ok); color:var(--ok); font-weight:700; }
+    .opt-btn.wrong { background:var(--bad-bg); border-color:var(--bad); color:var(--bad); font-weight:700; }
+    .hint-box { margin-top:12px; padding:10px 14px; background:#fffbeb; border:1px solid #fcd34d; border-radius:9px; font-size:0.9rem; color:#78350f; }
+    .exp-box { margin-top:14px; padding:14px 16px; background:#f1f5f9; border-radius:10px; font-size:0.93rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn-primary { padding:10px 18px; border:none; border-radius:9px; background:var(--accent); color:#fff; font-weight:700; cursor:pointer; }
+    .btn-gold { padding:10px 18px; border:none; border-radius:9px; background:#d97706; color:#fff; font-weight:700; cursor:pointer; }
+    .btn-ghost { padding:9px 14px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; color:var(--text); font-weight:600; cursor:pointer; font-size:0.9rem; }
+    .summary-card { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff; border-radius:14px; padding:24px 20px; text-align:center; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:900px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+    @media (max-width:600px) { article { padding:18px 14px; } }
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NotOpened", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "장기·체스", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "장기·체스 전술 트레이너 (60문제)", "item": "https://notopened.com/go-chess/tactics-trainer/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/">NotOpened 장기·체스</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>장기·체스 실전 전술 트레이너 (60문제)</h1>
+      <div class="meta-row">체스 8&times;8 보드 전술 30선 + 한국 장기 9&times;10 궁성 SVG 보드 30선 &middot; 힌트 &amp; 1080&times;1350 결과 카드 PNG</div>
+
+      <div class="pill-row">
+        <button type="button" class="pill active" id="m-all" onclick="startMode('all')">전체 60문제</button>
+        <button type="button" class="pill" id="m-chess" onclick="startMode('chess')">체스 전술 30문제</button>
+        <button type="button" class="pill" id="m-janggi" onclick="startMode('janggi')">장기 전략 30문제</button>
+      </div>
+
+      <div id="trainer-root"></div>
+
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>장기·체스 전술 트레이너는 몇 문제로 구성되어 있나요?</dt>
+      <dd>8×8 체스 보드가 렌더링되는 체스 전술 30문제와 9×10 한국 장기 궁성 SVG 보드가 렌더링되는 장기 실전 전략 30문제로 총 60문제가 수록되어 있습니다.</dd>
+      <dt>체스 보드 기호(Rd8#, Qxf7# 등)나 장기 기보가 낯선 초보자도 풀 수 있나요?</dt>
+      <dd>네. 모든 문제에 시각적 보드(8×8 체스 보드 또는 9×10 장기 궁성 보드)와 힌트 보기 버튼이 제공되며, 선택 직후 한글 해설이 바로 표시됩니다.</dd>
+      <dt>체스만 따로 풀거나 장기만 따로 풀 수 있나요?</dt>
+      <dd>네. 상단 탭에서 '전체 60문제', '체스 전술 30문제', '장기 전략 30문제' 중 원하는 모드를 골라 연습할 수 있습니다.</dd>
+      <dt>훈련 결과를 이미지로 저장할 수 있나요?</dt>
+      <dd>네. 훈련을 마치면 결과 화면에서 정답률과 최대 콤보, 등급이 담긴 1080×1350 결과 카드 PNG 이미지를 버튼 한 번으로 기기에 저장할 수 있습니다.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스.</span>
+    <div><a href="/go-chess/">홈</a> &middot; <a href="/go-chess/tools/material-calculator/">기물 점수 계산기</a> &middot; <a href="/">NotOpened 메인</a></div>
+  </footer>
+
+<script>
+const PUZZLES = [{"mode": "chess", "tag": "백랭크 메이트", "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1", "turn": "백 차례 (White to move)", "q": "백이 단 1수로 체크메이트(백랭크 메이트)를 만드는 최선의 수는?", "hint": "흑 킹은 자신의 폰 3개(f7, g7, h7)에 갇혀 8랭크 끝줄로 빠져나갈 수 없습니다.", "opts": ["Rd8#", "Rd7", "Re1", "Kf1"], "ans": 0, "exp": "1. Rd8#로 8랭크 끝줄에서 체크를 걸면 흑 킹은 앞의 폰 벽 때문에 도망갈 칸이 없어 즉시 체크메이트입니다."}, {"mode": "chess", "tag": "공짜 기물 포착", "fen": "r3k3/ppp2ppp/8/3q4/8/2N5/PPP2PPP/R3K2R", "turn": "백 차례 (White to move)", "q": "흑 퀸이 d5에 무방비로 나와 있습니다. 백이 즉시 결정적 이득을 얻는 수는?", "hint": "c3 백 나이트가 d5를 직접 노리고 있습니다.", "opts": ["Nxd5 (퀸 획득)", "Nb5", "Ne4", "O-O"], "ans": 0, "exp": "c3의 백 나이트가 d5에 무방비로 놓인 흑 퀸을 바로 잡을 수 있습니다(Nxd5). 실전에서 가장 흔한 실수는 공짜 기물(Hanging Piece)을 놓치는 것입니다."}, {"mode": "chess", "tag": "나이트 침투 포크", "fen": "4k2r/ppp2ppp/8/8/3N4/8/PPP2PPP/4K2R", "turn": "백 차례 (White to move)", "q": "백 나이트가 다음 수 c7 포크를 위협하면서 흑의 a7 폰까지 동시에 압박하는 침투 수는?", "hint": "d4에서 b5로 올라가면 c7과 a7을 동시에 겨눕니다.", "opts": ["Nb5 (c7 포크 위협 및 a7 공격)", "Nf3", "Ne2", "Kd2"], "ans": 0, "exp": "Nb5는 다음 수 Nxc7+로 킹과 주변 기물을 위협하며 a7 폰까지 동시 압박하는 전형적인 나이트 침투 수입니다."}, {"mode": "chess", "tag": "스콜라스 메이트", "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR", "turn": "백 차례 (White to move)", "q": "초보자가 가장 많이 당하는 '스콜라스 메이트(4수 메이트)'를 완성하는 백의 한 수는?", "hint": "f7 폰은 킹 혼자만 지키고 있으며, 백 퀸(h5)과 비숍(c4)이 동시에 f7을 겨누고 있습니다.", "opts": ["Qxf7#", "Qxe5+", "Bxf7+", "Qf3"], "ans": 0, "exp": "Qxf7#는 c4 비숍의 엄호를 받으며 킹 바로 앞에서 체크메이트를 완성합니다. 흑은 애초에 g6나 Qe7로 f7을 지켰어야 합니다."}, {"mode": "chess", "tag": "절대 핀 (Pin)", "fen": "4k3/8/4r3/8/8/8/4R3/4K3", "turn": "백 차례 (White to move)", "q": "e6 흑 룩이 e8 흑 킹 앞에 서 있습니다. 이 상황에서 e6 룩이 e파일 밖으로 못 움직이는 전술적 상태는?", "hint": "앞의 기물이 움직이면 뒤의 킹이 체크에 노출되는 구조입니다.", "opts": ["절대 핀 (Absolute Pin)", "스큐어 (Skewer)", "스테일메이트", "언더프로모션"], "ans": 0, "exp": "e6 흑 룩은 e8 킹을 가리고 있어 e파일 밖으로 움직일 수 없는 '절대 핀' 상태입니다."}, {"mode": "chess", "tag": "스큐어 (Skewer)", "fen": "4k3/8/8/8/4R3/8/4r3/4K3", "turn": "개념 문제", "q": "체스 전술에서 핀(Pin)과 정확히 반대 순서로 작동하는 '스큐어(Skewer)'의 정의로 옳은 것은?", "hint": "가치가 높은 기물이 앞에, 낮은 기물이 뒤에 서 있습니다.", "opts": ["앞의 고가치 기물(킹·퀸)을 공격해 피하게 만든 뒤 뒤의 기물을 따내는 전술", "앞의 폰을 희생해 중앙을 여는 전술", "킹과 룩의 위치를 한 번에 바꾸는 수", "폰을 룩으로 승진시키는 전술"], "ans": 0, "exp": "스큐어(꼬치 꿰기)는 가치가 높은 기물을 앞에 두고 공격해 비키게 만든 뒤, 그 뒤에 서 있는 기물을 공짜로 획득하는 전술입니다."}, {"mode": "chess", "tag": "킹+퀸 메이트", "fen": "7k/5Q2/6K1/8/8/8/8/8", "turn": "백 차례 (White to move)", "q": "흑 킹이 h8 구석에 갇혀 있습니다. 스테일메이트를 피하고 1수로 체크메이트하는 수는?", "hint": "백 킹(g6)이 g7과 h7을 지키고 있습니다. 퀸을 g7에 붙이세요!", "opts": ["Qg7#", "Qf8+", "Qg8+", "Kf7"], "ans": 0, "exp": "Qg7#는 백 킹(g6)의 완벽한 엄호 속에 h8 흑 킹의 모든 탈출구를 막는 1수 체크메이트입니다."}, {"mode": "chess", "tag": "사다리 메이트", "fen": "4k3/8/8/8/8/8/1R6/R3K3", "turn": "백 차례 (White to move)", "q": "백 룩 2개(a1, b2)로 흑 킹을 8랭크에 가두고 다음 수 Ra8#를 준비하는 최선의 수는?", "hint": "먼저 7랭크를 통째로 차단해야 합니다.", "opts": ["Rb7 (7랭크 봉쇄 후 다음 수 Ra8#)", "Ra7", "Rb8+", "Kd2"], "ans": 0, "exp": "Rb7으로 7랭크를 완전히 막아 흑 킹을 8랭크에 가두면, 다음 수 Ra8#로 깔끔하게 사다리 메이트가 완성됩니다."}, {"mode": "chess", "tag": "폰 승진 전술", "fen": "8/4P1k1/8/8/8/8/8/4K3", "turn": "백 차례 (White to move)", "q": "백 e7 폰이 승진 직전입니다. 흑 킹(g7)이 닿지 못하므로 백이 가장 강력하게 이기는 수는?", "hint": "8랭크에 도달한 폰은 퀸으로 승진시킬 수 있습니다.", "opts": ["e8=Q (퀸 승진)", "Kf2", "Kd2", "e8=N"], "ans": 0, "exp": "e8=Q로 퀸을 만들면 킹+퀸 vs 킹 엔드게임이 되어 손쉽게 체크메이트로 승리합니다."}, {"mode": "chess", "tag": "디스커버드 체크", "fen": "4k3/8/8/4B3/8/8/8/4R1K1", "turn": "백 차례 (White to move)", "q": "백 비숍(e5)이 비키면 뒤의 백 룩(e1)이 흑 킹(e8)을 바로 체크합니다. 이런 전술은?", "hint": "앞 기물이 이동하며 뒤의 공격선이 열리는 체크입니다.", "opts": ["디스커버드 체크 (Discovered Check)", "앙파상 (En Passant)", "캐슬링 (Castling)", "스모더드 메이트"], "ans": 0, "exp": "앞 기물(비숍)이 이동하면서 뒤의 장거리 기물(룩)의 체크가 열리는 '디스커버드 체크'는 앞 기물이 자유롭게 상대 기물을 따낼 수 있어 치명적입니다."}, {"mode": "chess", "tag": "스모더드 메이트", "fen": "6rk/5Npp/8/8/8/8/8/6K1", "turn": "체크메이트 완료", "q": "f7 나이트가 h8 흑 킹을 체크했습니다. 흑 킹이 자기 룩(g8)과 폰에 둘러싸여 끝나는 이 메이트의 이름은?", "hint": "질식할 듯 자기 기물에 둘러싸인 메이트입니다.", "opts": ["스모더드 메이트 (Smothered Mate)", "백랭크 메이트", "아라비안 메이트", "보든 메이트"], "ans": 0, "exp": "나이트의 점프 능력만으로 자기 기물에 갇힌 킹을 잡는 전술이 '스모더드 메이트(질식 메이트)'입니다."}, {"mode": "chess", "tag": "배터리 백랭크", "fen": "3r2k1/5ppp/8/8/8/8/3Q1PPP/3R2K1", "turn": "백 차례 (White to move)", "q": "백 퀸(d2)과 백 룩(d1)이 d파일에 일렬로 쌓여 있습니다. 백이 d8 룩을 잡으며 즉시 승리하는 수는?", "hint": "d8은 백 룩이 지키고 있어 흑 킹이 퀸을 잡을 수 없습니다.", "opts": ["Qxd8# (즉시 체크메이트)", "Qe2", "Kf1", "h3"], "ans": 0, "exp": "d1 룩이 d8을 완벽히 엄호하므로 1. Qxd8# 자체가 즉시 체크메이트입니다."}, {"mode": "chess", "tag": "오포지션", "fen": "4k3/8/4K3/4P3/8/8/8/8", "turn": "흑 차례 (Black to move)", "q": "백 킹(e6)과 흑 킹(e8)이 1칸을 두고 마주 본 상태에서 흑 차례입니다. 흑이 비킬 수밖에 없는 이 상태는?", "hint": "킹+폰 엔드게임의 핵심 개념입니다.", "opts": ["백이 오포지션(Opposition)을 잡은 상태", "스테일메이트 무승부", "기물 부족 무승부", "삼중 반복"], "ans": 0, "exp": "둘 차례가 아닌 백이 오포지션을 잡았기 때문에 흑 킹이 옆으로 비켜야 하고, 백은 e폰을 안전하게 퀸으로 승진시킵니다."}, {"mode": "chess", "tag": "백랭크 예방 (Luft)", "fen": "6k1/5ppp/8/8/8/8/5PPP/6K1", "turn": "백 차례 (White to move)", "q": "중반 이후 상대 룩의 백랭크 메이트를 예방하기 위해 킹 앞에 숨구멍(Luft)을 여는 가장 보편적인 수는?", "hint": "킹의 안전을 덜 해치면서 2랭크 탈출구를 만드는 폰입니다.", "opts": ["h3 (또는 g3)", "f3", "Kf1", "Kh1"], "ans": 0, "exp": "h3(또는 g3)로 폰을 한 칸 올려두면 끝줄 체크가 들어와도 킹이 h2로 안전하게 피할 수 있습니다."}, {"mode": "chess", "tag": "기물 교환 계산", "fen": "r2qk2r/ppp2ppp/2n5/3p4/3P4/2N2N2/PPP2PPP/R2QKB1R", "turn": "개념 문제", "q": "내 룩 1개(5점)를 주고 상대 비숍 1개(3점)+나이트 1개(3점)를 얻었다면 기물 가치상 결과는?", "hint": "5점 vs (3점 + 3점)을 비교하세요.", "opts": ["+1점 이득 (비숍+나이트 쌍이 보통 유리)", "-1점 손해", "완벽한 동점 교환", "엔드게임에서는 무조건 손해"], "ans": 0, "exp": "비숍+나이트(6점)는 룩 1개(5점)보다 1점 높을 뿐 아니라, 두 기물이 서로 다른 칸을 동시 통제해 실전에서 유리합니다."}, {"mode": "chess", "tag": "아라비안 메이트", "fen": "7k/7R/5N2/8/8/8/8/6K1", "turn": "체크메이트 패턴", "q": "룩(h7)과 나이트(f6)가 구석의 흑 킹(h8)을 완벽히 가두어 끝내는 고전 체크메이트 패턴의 이름은?", "hint": "나이트가 룩을 지키면서 g8 탈출구도 동시에 막고 있습니다.", "opts": ["아라비안 메이트 (Arabian Mate)", "스콜라스 메이트", "오페라 메이트", "풀스 메이트"], "ans": 0, "exp": "나이트(f6)가 g8을 봉쇄하고 h7 룩을 지키는 조합은 중세 아랍 체스 문헌에서 유래한 '아라비안 메이트'입니다."}, {"mode": "chess", "tag": "오페라 메이트", "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4", "turn": "백 차례 (White to move)", "q": "폴 모피의 유명한 오페라 하우스 대국 패턴! 퀸 희생(Qb8+) 후 다음 수 Rd8#로 이어지는 1수 준비는?", "hint": "흑 나이트(d7)를 b8로 유인해 d8 방어를 끊어내세요!", "opts": ["Qb8+ (Nxb8 강제 후 Rd8#)", "Qxe6+", "Bxd8", "Rd6"], "ans": 0, "exp": "1. Qb8+!!로 퀸을 희생하면 흑은 Nxb8밖에 없고, 2. Rd8#로 g5 비숍의 엄호를 받으며 오페라 메이트가 완성됩니다."}, {"mode": "chess", "tag": "로열 포크 (나이트)", "fen": "4k3/8/3q4/8/4N3/8/8/4K3", "turn": "백 차례 (White to move)", "q": "백 나이트(e4)가 흑 킹(e8)과 흑 퀸(d6) 중 d6 퀸을 직접 잡는 수도 있지만, 만약 흑 퀸이 c7에 있다면 f6/d6 중 킹과 퀸을 동시에 찌르는 '로열 포크' 칸은?", "hint": "현재 보드에서는 Nxd6+로 퀸을 즉시 따내며 체크까지 겁니다!", "opts": ["Nxd6+ (즉시 퀸 획득 + 체크)", "Nf6+", "Nc5", "Ng5"], "ans": 0, "exp": "e4 나이트는 d6 흑 퀸을 직접 잡으면서(Nxd6+) 흑 킹(e8)에게 체크까지 걸 수 있습니다."}, {"mode": "chess", "tag": "비숍 스큐어", "fen": "6k1/8/4q3/8/2B5/8/8/6K1", "turn": "백 차례 (White to move)", "q": "백 비숍(c4)이 e6 흑 퀸을 g8 흑 킹 앞에 고정시켰습니다. 백이 퀸을 공짜로 따내는 수는?", "hint": "e6 흑 퀸은 g8 흑 킹 때문에 대각선을 벗어날 수 없는 절대 핀 상태입니다.", "opts": ["Bxe6+ (핀 걸린 퀸 획득)", "Bb5", "Bd3", "Kf2"], "ans": 0, "exp": "e6 흑 퀸은 g8 킹을 가리고 있어 움직이지 못하므로 백은 Bxe6+로 퀸을 깔끔하게 획득합니다."}, {"mode": "chess", "tag": "더블 체크 (양수 체크)", "fen": "4k3/8/8/4N3/8/8/8/4R1K1", "turn": "백 차례 (White to move)", "q": "백 나이트(e5)가 c6나 f7 등으로 이동하면 나이트와 e1 룩이 동시에 흑 킹을 체크합니다. '더블 체크'를 피하는 유일한 방법은?", "hint": "두 기물의 체크를 동시에 막거나 잡을 수는 없습니다.", "opts": ["반드시 킹이 직접 안전한 칸으로 이동해야 한다", "앞의 기물 하나만 잡으면 된다", "사이에 폰을 끼워 막으면 된다", "캐슬링으로 피한다"], "ans": 0, "exp": "더블 체크는 두 기물이 동시에 킹을 공격하므로, 기물로 막거나 한 기물을 잡는 것이 불가능하며 오직 킹 이동만 합법수입니다."}, {"mode": "chess", "tag": "언더프로모션 (나이트)", "fen": "5k2/4P1q1/8/8/8/8/8/6K1", "turn": "백 차례 (White to move)", "q": "e7 폰이 승진할 때 퀸(e8=Q) 대신 나이트(e8=N+)로 승진시키면 어떤 전술적 이득이 생기나요?", "hint": "e8에서 나이트가 f8·g7을 동시에 겨누는지 보세요!", "opts": ["킹(f8)과 퀸(g7)을 동시에 찌르는 로열 포크 체크", "즉시 체크메이트", "스테일메이트 유도", "아무 이득 없음"], "ans": 0, "exp": "e8=N+로 언더프로모션하면 흑 킹(f8)에게 체크를 걸면서 동시에 g7 흑 퀸을 포크해 따내는 전술이 성립합니다!"}, {"mode": "chess", "tag": "그리스의 선물 (Bxh7+)", "fen": "r1bq1rk1/ppp2ppp/2n1pn2/3p4/3P4/2NBPN2/PPP2PPP/R2QK2R", "turn": "개념 문제", "q": "흑이 킹사이드 캐슬링(O-O)을 했는데 f6 나이트가 사라져 h7 수비가 비었을 때, 백 비숍이 h7 폰을 깨고 들어가는 유명한 희생 전술은?", "hint": "트로이 목마 신화에서 유래한 이름입니다.", "opts": ["그리스의 선물 희생 (Greek Gift, Bxh7+)", "프리드 리버 어택", "퀸스 갬빗", "앙파상 희생"], "ans": 0, "exp": "Bxh7+ Kxh7 Ng5+ 이후 Qh5로 이어지는 전형적인 킹사이드 공격을 '그리스의 선물(Greek Gift)' 희생이라 부릅니다."}, {"mode": "chess", "tag": "앙파상 (En Passant)", "fen": "4k3/8/8/3pP3/8/8/8/4K3", "turn": "백 차례 (직전 흑 d7-d5)", "q": "흑이 방금 d7 폰을 2칸 전진해 d5에 두었습니다. 백 e5 폰이 이 폰을 잡을 수 있는 특수 규칙은?", "hint": "프랑스어로 '지나가면서'라는 뜻입니다.", "opts": ["exd6 (앙파상으로 d5 폰 제거)", "e6", "exd5", "불가능하다"], "ans": 0, "exp": "상대 폰이 처음 2칸 전진해 내 폰 옆에 나란히 선 바로 다음 수에만, 백 e5 폰이 대각선 뒤칸(d6)으로 이동하며 d5 폰을 잡는 앙파상이 가능합니다."}, {"mode": "chess", "tag": "과부하 수비수 (Overloaded)", "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1", "turn": "개념 문제", "q": "하나의 수비 기물이 서로 다른 두 개의 중요한 칸(또는 기물)을 동시에 지켜야 해서 하나를 잡으면 다른 방어가 무너지는 전술 주제는?", "hint": "수비수가 감당할 수 없는 짐을 진 상태입니다.", "opts": ["과부하 (Overloading)", "주그츠방 (Zugzwang)", "포지셔널 희생", "트라이앵귤레이션"], "ans": 0, "exp": "과부하(Overloading)는 수비 기물 하나가 두 임무를 겸할 때 한쪽을 먼저 타격해 다른 쪽 수비를 붕괴시키는 전술입니다."}, {"mode": "chess", "tag": "아나스타샤 메이트", "fen": "5rk1/4Nppp/8/8/8/8/7R/6K1", "turn": "백 차례 (White to move)", "q": "e7 나이트가 g8·g6를 봉쇄하고, 백 룩이 h파일로 들어가 흑 킹을 h파일 끝에서 잡는 1수 메이트는?", "hint": "지금 h2 룩이 h7 폰을 잡으면 어떻게 될까요? (h7이 비었다면 Rh8#)", "opts": ["Rxh7 (다음 수 Rh8# 위협 — h7 폰 제거)", "Ng6", "Rh3", "Kf2"], "ans": 0, "exp": "나이트(e7)가 g8·g6를 막고 있어 룩이 h파일에서 체크를 넣으면 킹이 빠져나갈 수 없는 것이 '아나스타샤 메이트'의 원리입니다."}, {"mode": "chess", "tag": "주그츠방 (Zugzwang)", "fen": "8/8/8/8/8/5k2/5p2/5K2", "turn": "개념 문제", "q": "엔드게임에서 '아무 수도 두지 않고 가만히 있으면 좋은데, 내 차례라서 어쩔 수 없이 수를 두는 순간 불리해지거나 지는 상태'를 뜻하는 독일어 용어는?", "hint": "강제 수(Compulsion to move)라는 뜻입니다.", "opts": ["주그츠방 (Zugzwang)", "츠비쉔추크 (Zwischenzug)", "루프트 (Luft)", "피안케토 (Fianchetto)"], "ans": 0, "exp": "주그츠방은 특히 킹+폰 엔드게임에서 결정적이며, 오포지션을 빼앗긴 쪽이 자주 빠지는 함정입니다."}, {"mode": "chess", "tag": "츠비쉔추크 (중간수)", "fen": "4k3/8/8/8/8/8/8/4K3", "turn": "개념 문제", "q": "상대가 내 기물을 잡았을 때 곧바로 되잡지 않고, 그 사이에 체크나 더 강한 위협을 먼저 끼워 넣어 이득을 보는 전술은?", "hint": "독일어로 '사이에 끼어드는 수'입니다.", "opts": ["츠비쉔추크 (Zwischenzug, 중간수)", "스모더드 메이트", "캐슬링", "프로모션"], "ans": 0, "exp": "중간수(In-between move)는 자동적인 되잡기 습관을 깨고 체크 등으로 템포를 벌어 기물 이득을 만드는 고급 전술입니다."}, {"mode": "chess", "tag": "킹+룩 1수 메이트", "fen": "4k3/8/4K3/8/8/8/8/R7", "turn": "백 차례 (White to move)", "q": "백 킹(e6)이 흑 킹(e8)의 d7·e7·f7 탈출구를 모두 막고 있습니다. 백 룩(a1)의 1수 체크메이트는?", "hint": "8랭크 끝줄로 룩을 올리세요!", "opts": ["Ra8#", "Ra7", "Re1+", "Kd6"], "ans": 0, "exp": "1. Ra8#는 킹+룩 vs 킹 엔드게임의 가장 기본적인 끝줄 체크메이트 마무리입니다."}, {"mode": "chess", "tag": "폰 포크", "fen": "4k3/8/8/2n1b3/8/3P4/8/4K3", "turn": "백 차례 (White to move)", "q": "백의 d3 폰 단 하나로 흑 나이트(c5)와 흑 비숍(e5)을 동시에 공격(포크)하는 수는?", "hint": "폰은 앞 대각선 양쪽을 동시에 공격합니다.", "opts": ["d4 (c5 나이트·e5 비숍 동시 포크)", "Kd2", "Kf2", "Ke2"], "ans": 0, "exp": "1. d4로 전진하면 1점짜리 폰이 3점짜리 기물 둘(c5, e5)을 동시에 공격하므로 최소 1개 기물을 확실히 따냅니다."}, {"mode": "chess", "tag": "스테일메이트 주의", "fen": "7k/5Q2/8/6K1/8/8/8/8", "turn": "백 차례 (White to move)", "q": "백이 압도적으로 유리한 상황에서 'Qg6'을 두면 흑 킹(h8)은 체크가 아닌데 갈 곳이 하나도 없어집니다. 이 결과는?", "hint": "체크가 걸리지 않았는데 합법수가 0개인 상태입니다.", "opts": ["스테일메이트로 즉시 무승부 (치명적 실수)", "백의 체크메이트 승리", "흑의 반칙패", "한수쉼 처리"], "ans": 0, "exp": "체스에서는 체크 없이 상대 합법수가 모두 사라지면 스테일메이트 무승부가 됩니다. 유리할 때는 매 수 체크 또는 탈출구 확인이 필수입니다."}, {"mode": "janggi", "tag": "포진 선택", "jboard": [[0, 0, "h", "車"], [1, 0, "h", "馬"], [2, 0, "h", "象"], [3, 0, "h", "士"], [5, 0, "h", "士"], [6, 0, "h", "象"], [7, 0, "h", "馬"], [8, 0, "h", "車"], [4, 1, "h", "漢"], [1, 2, "h", "包"], [7, 2, "h", "包"], [0, 9, "c", "車"], [1, 9, "c", "象"], [2, 9, "c", "馬"], [3, 9, "c", "士"], [5, 9, "c", "士"], [6, 9, "c", "馬"], [7, 9, "c", "象"], [8, 9, "c", "車"], [4, 8, "c", "楚"], [1, 7, "c", "包"], [7, 7, "c", "包"]], "q": "장기 대국 시작 전 마(馬)와 상(象)의 차림(포진)을 먼저 결정하는 쪽은 누구인가요?", "hint": "먼저 두는 초(선수)에게 약간의 선택권을 보정해 주는 규칙입니다.", "opts": ["후수인 한(漢)이 먼저 차림을 정하고, 선수인 초(楚)가 보고 정한다", "선수인 초(楚)가 먼저 차림을 정한다", "양쪽이 동시에 가리고 정한다", "가위바위보로 차림 순서를 정한다"], "ans": 0, "exp": "전통 및 현대 장기 규칙상 후수(한)가 먼저 마상 차림을 놓으면 선수(초)가 상대 차림을 확인하고 자신의 포진을 선택합니다."}, {"mode": "janggi", "tag": "점수제 계산", "jboard": [[0, 9, "c", "車"], [8, 9, "c", "車"], [1, 7, "c", "包"], [7, 7, "c", "包"], [2, 9, "c", "馬"], [6, 9, "c", "馬"], [1, 9, "c", "象"], [7, 9, "c", "象"], [3, 9, "c", "士"], [5, 9, "c", "士"], [0, 6, "c", "卒"], [2, 6, "c", "卒"], [4, 6, "c", "卒"], [6, 6, "c", "卒"], [8, 6, "c", "卒"], [4, 8, "c", "楚"], [4, 1, "h", "漢"]], "q": "현대 한국장기협회 표준 점수제에서 초기 기물 총점과 후수(한) 덤으로 옳은 것은?", "hint": "차13×2 + 포7×2 + 마5×2 + 상3×2 + 사3×2 + 졸2×5 = 72점입니다.", "opts": ["양쪽 기본 72점 시작, 후수(한)에게 덤 1.5점 추가 (73.5점)", "양쪽 기본 70점 시작, 후수에게 덤 2.5점", "양쪽 기본 72점 시작, 덤 없음", "양쪽 기본 68점 시작, 선수에게 덤 1.5점"], "ans": 0, "exp": "기본 기물 합계는 72점이며, 후수(한)에게 1.5점 덤을 주어 소수점 판정으로 동점 무승부를 방지합니다."}, {"mode": "janggi", "tag": "기물 교환 손익", "jboard": [[4, 1, "h", "漢"], [3, 3, "h", "包"], [5, 3, "h", "馬"], [4, 5, "c", "車"], [4, 8, "c", "楚"]], "q": "장기 중반에 내 차(車) 1개를 주고 상대의 포(包) 1개와 마(馬) 1개를 얻었다면 점수제상 차이는?", "hint": "차=13점, 포=7점, 마=5점입니다.", "opts": ["1점 손해 (13점 vs 12점)", "1점 이득 (13점 vs 14점)", "동점 교환 (13점 vs 13점)", "3점 손해"], "ans": 0, "exp": "차는 13점, 포(7)+마(5)=12점이므로 순수 점수로는 1점 손해입니다. 다만 상대 포·마가 모두 사라져 궁성이 무방비라면 국면에 따라 유리할 수도 있습니다."}, {"mode": "janggi", "tag": "포(包)의 규칙", "jboard": [[4, 1, "h", "漢"], [4, 3, "h", "兵"], [4, 5, "c", "卒"], [4, 7, "c", "包"], [4, 9, "c", "楚"]], "arrow": [4, 7, 4, 3], "q": "장기에서 포(包)가 이동하거나 상대 기물을 잡을 때 반드시 지켜야 하는 핵심 규칙은?", "hint": "포는 혼자서는 한 칸도 움직일 수 없습니다.", "opts": ["반드시 '포가 아닌 다른 기물 1개(다리)'를 뛰어넘어야 하며, 포는 포를 넘거나 잡을 수 없다", "아무 기물이나 2개까지 뛰어넘을 수 있다", "포는 상대 포를 직접 잡을 수 있다", "빈 칸으로는 다리 없이도 한 칸 이동할 수 있다"], "ans": 0, "exp": "포는 피아 구분 없이 포가 아닌 기물 정확히 1개를 다리로 삼아 뛰어넘어야 하며, 포끼리는 넘지도 잡지도 못합니다."}, {"mode": "janggi", "tag": "마(馬)·상(象) 멱", "jboard": [[4, 1, "h", "漢"], [4, 8, "c", "楚"], [4, 6, "c", "馬"], [4, 5, "h", "兵"], [3, 4, "h", "車"]], "q": "그림처럼 마(馬) 바로 앞 칸에 다른 기물이 가로막고 있어 움직이지 못하는 상태를 무엇이라 하나요?", "hint": "초보자가 마·상 계산할 때 가장 자주 놓치는 개념입니다.", "opts": ["멱(길목)이 막혔다", "빅장이 걸렸다", "안궁이 되었다", "양수겸장이다"], "ans": 0, "exp": "마는 직선 1칸 앞, 상은 직선 1칸과 첫 대각선 1칸에 기물이 있으면 멱이 막혀 뛰어넘지 못합니다."}, {"mode": "janggi", "tag": "원앙마 포진", "jboard": [[4, 1, "h", "漢"], [4, 2, "h", "包"], [4, 8, "c", "楚"], [3, 9, "c", "士"], [5, 9, "c", "士"], [3, 7, "c", "馬"], [5, 7, "c", "馬"], [1, 7, "c", "包"], [7, 7, "c", "包"], [2, 6, "c", "卒"], [6, 6, "c", "卒"]], "q": "그림처럼 양쪽 마(馬)가 중앙(3,7 / 5,7)으로 모여 서로를 지켜주며 중앙 면포 공격을 방어하는 포진은?", "hint": "두 마리가 나란히 붙어 있는 새의 이름에서 유래했습니다.", "opts": ["원앙마 포진", "면상 포진", "귀마 포진", "양귀마 포진"], "ans": 0, "exp": "원앙마 포진은 중앙 수비가 매우 견고해 점수제 대국에서 역습을 노리는 수비형 기풍에 인기가 높습니다."}, {"mode": "janggi", "tag": "안궁 (安宮)", "jboard": [[4, 1, "h", "漢"], [4, 2, "h", "包"], [4, 9, "c", "楚"], [3, 8, "c", "士"], [5, 8, "c", "士"], [4, 7, "c", "包"]], "arrow": [4, 8, 4, 9], "q": "초반에 궁(宮)을 바닥 중앙(5궁) 자리로 내리고 사(士)로 좌우를 감싸 안정적인 수비 형태를 갖추는 것은?", "hint": "편안할 안(安) + 궁(宮)입니다.", "opts": ["안궁 (安宮)", "빅장", "외통수", "한수쉼"], "ans": 0, "exp": "안궁을 해두면 상대 면포의 직격탄을 피하고 사의 보호를 받아 궁성 방어력이 크게 올라갑니다."}, {"mode": "janggi", "tag": "빅장 규칙", "jboard": [[4, 1, "h", "漢"], [3, 0, "h", "士"], [5, 0, "h", "士"], [4, 8, "c", "楚"], [3, 9, "c", "士"], [5, 9, "c", "士"]], "arrow": [4, 8, 4, 1], "q": "그림처럼 두 궁(초·한)이 같은 세로줄에서 사이에 아무 기물도 없이 마주 보게 만드는 수(빅장)의 결과는?", "hint": "상대가 빅장을 피하지 않으면 일어나는 일입니다.", "opts": ["상대가 피하지 않으면 무승부(점수제 대국에서는 점수 판정)가 된다", "빅장을 부른 쪽이 즉시 승리한다", "빅장을 부른 쪽이 반칙패한다", "양쪽 궁을 원래 자리로 되돌린다"], "ans": 0, "exp": "빅장을 불러 상대가 궁을 피하거나 기물로 막지 않으면 비김(현대 점수제에서는 남은 기물 점수로 승패 판정)이 됩니다."}, {"mode": "janggi", "tag": "초반 차길 열기", "jboard": [[4, 1, "h", "漢"], [0, 9, "c", "車"], [0, 6, "c", "卒"], [1, 6, "c", "卒"], [8, 9, "c", "車"], [8, 6, "c", "卒"], [4, 8, "c", "楚"]], "arrow": [0, 6, 1, 6], "q": "장기 초반 1~5수 사이에 가장 우선적으로 확보해야 할 핵심 기물의 활동 통로는?", "hint": "13점짜리 가장 강력한 기물입니다.", "opts": ["귀쪽 졸(병)을 안쪽으로 밀어 차(車) 길을 열어주는 것", "상(象)을 1수 만에 적진으로 던지는 것", "사(士)를 궁성 밖으로 빼내는 것", "포(包) 두 개를 나란히 붙여놓는 것"], "ans": 0, "exp": "차가 구석에 갇혀 있으면 13점짜리 전력 손실과 같습니다. 초반에 졸(병)을 안쪽으로 열어 차길을 트는 것이 정석의 기본입니다."}, {"mode": "janggi", "tag": "궁성 대각선", "jboard": [[3, 0, "h", "漢"], [5, 2, "c", "車"], [4, 8, "c", "楚"], [3, 9, "c", "士"]], "arrow": [5, 2, 3, 0], "q": "장기에서 궁성 안의 대각선(간선)을 따라 이동할 수 있는 기물 조합으로 옳은 것은?", "hint": "궁·사·졸(병) 외에 장거리 기물 2개도 궁성 대각선을 탑니다.", "opts": ["궁 · 사 · 졸(병) · 차 · 포 (단, 포는 다리 필요)", "궁 · 사만 가능", "차 · 마 · 상만 가능", "모든 기물이 궁성 대각선을 탈 수 있다"], "ans": 0, "exp": "궁성 안 대각선에서는 궁, 사, 졸(병, 전진 대각선), 차, 포(다리 1개 넘을 때)가 대각선 이동 및 공격이 가능합니다."}, {"mode": "janggi", "tag": "포 vs 마+졸 교환", "jboard": [[4, 1, "h", "漢"], [3, 4, "h", "馬"], [5, 4, "h", "兵"], [4, 6, "c", "包"], [4, 8, "c", "楚"]], "q": "장기에서 내 포(7점) 1개와 상대의 마(5점)+병(2점)을 맞바꾸었다면 점수제상 차이는?", "hint": "7점 vs (5점 + 2점)입니다.", "opts": ["동점 교환 (7점 vs 7점)", "포 쪽이 2점 손해", "포 쪽이 1점 이득", "마+병 쪽이 3점 이득"], "ans": 0, "exp": "포 7점 = 마 5점 + 병 2점으로 정확히 7점 동점입니다. 종반에는 다리가 줄어 마가 유리해지는 경우가 많습니다."}, {"mode": "janggi", "tag": "종반 기물 가치", "jboard": [[4, 1, "h", "漢"], [4, 8, "c", "楚"], [2, 5, "c", "包"], [6, 5, "h", "馬"]], "q": "장기 종반(기물이 대부분 사라진 국면)으로 갈수록 일반적으로 가치가 급격히 떨어지는 기물은?", "hint": "이 기물은 다리가 없으면 아예 움직이지 못합니다.", "opts": ["포 (包) — 다리가 줄어들어 기동력이 급감", "차 (車)", "마 (馬)", "졸 (卒)"], "ans": 0, "exp": "포는 다리가 있어야 움직이므로 기물이 적은 종반에는 활동 반경이 좁아지고, 반대로 마와 차의 위력이 커집니다."}, {"mode": "janggi", "tag": "외통수", "jboard": [[4, 0, "h", "漢"], [3, 0, "h", "士"], [5, 0, "h", "士"], [4, 1, "c", "車"], [4, 3, "c", "卒"], [4, 8, "c", "楚"]], "arrow": [4, 1, 4, 0], "q": "상대에게 장군을 불렀을 때 어떤 수를 두어도 피하거나 막을 수 없어 즉시 대국이 끝나는 상태는?", "hint": "체스의 체크메이트에 해당합니다.", "opts": ["외통수 (외통)", "빅장", "한수쉼", "반칙패"], "ans": 0, "exp": "외통수는 장군을 막을 방법이 전혀 없는 완전한 승리 상태입니다."}, {"mode": "janggi", "tag": "면상 포진", "jboard": [[4, 1, "h", "漢"], [4, 8, "c", "楚"], [2, 9, "c", "象"], [6, 9, "c", "象"], [1, 9, "c", "馬"], [7, 9, "c", "馬"], [4, 6, "c", "卒"]], "arrow": [2, 9, 4, 6], "q": "그림처럼 안쪽에 상(象)을 배치해 중앙 대각선 장거리 공격으로 초반 기습을 노리는 포진은?", "hint": "얼굴 면(面) + 코끼리 상(象)입니다.", "opts": ["면상 포진", "귀마 포진", "원앙마 포진", "양귀마 포진"], "ans": 0, "exp": "면상 포진은 초반 중앙 돌파력이 날카롭지만, 상의 멱이 막히기 쉽고 중앙 수비가 얇아질 수 있어 정확한 수읽기가 필요합니다."}, {"mode": "janggi", "tag": "한수쉼 규칙", "jboard": [[4, 1, "h", "漢"], [3, 0, "h", "士"], [5, 0, "h", "士"], [4, 9, "c", "楚"], [3, 9, "c", "士"], [5, 9, "c", "士"]], "q": "장기에서 마땅히 둘 수가 없거나 현재 진형을 유지하고 싶을 때 자기 차례를 넘기는 고유 규칙은?", "hint": "장군이 걸리지 않은 상태에서만 쓸 수 있습니다.", "opts": ["한수쉼 (장군 상태가 아닐 때 가능)", "빅장", "스테일메이트", "기권"], "ans": 0, "exp": "장기에서는 장군이 걸려 있지 않은 상태에서 자신의 궁을 제자리에 두는 표시로 '한수쉼'을 선언해 차례를 넘길 수 있습니다."}, {"mode": "janggi", "tag": "양수겸장", "jboard": [[4, 1, "h", "漢"], [4, 3, "c", "馬"], [4, 5, "c", "包"], [6, 2, "c", "車"], [4, 8, "c", "楚"]], "arrow": [4, 3, 3, 1], "q": "장기에서 두 기물이 동시에 장군을 부르거나, 장군을 부르면서 동시에 상대 차(車) 등 대마를 노리는 치명적 전술은?", "hint": "두 가지 공격을 한 번에 겸한다는 뜻입니다.", "opts": ["양수겸장 (兩手兼將)", "안궁", "면포", "차대"], "ans": 0, "exp": "양수겸장은 상대가 장군을 막는 동안 다른 한쪽 공격을 피할 수 없게 만드는 실전 최강 전술 중 하나입니다."}, {"mode": "janggi", "tag": "차대 (車對)", "jboard": [[4, 1, "h", "漢"], [2, 4, "h", "車"], [2, 6, "c", "車"], [4, 8, "c", "楚"]], "arrow": [2, 6, 2, 4], "q": "유리한 쪽이 상대의 반격 여지를 없애기 위해 서로의 차(車)를 맞바꾸는 전술 용어는?", "hint": "차(車)를 마주 대어 교환합니다.", "opts": ["차대 (車對)", "포대", "마상대", "졸병대"], "ans": 0, "exp": "점수가 앞서거나 상대 공격이 거셀 때 차대(차 맞교환)를 신청하면 판을 단순화해 승기를 굳힐 수 있습니다."}, {"mode": "janggi", "tag": "귀마 포진", "jboard": [[4, 1, "h", "漢"], [4, 8, "c", "楚"], [1, 9, "c", "象"], [2, 9, "c", "馬"], [6, 9, "c", "象"], [7, 9, "c", "馬"], [1, 7, "c", "包"], [7, 7, "c", "包"]], "q": "마(馬)가 안쪽(귀)에, 상(象)이 바깥쪽에 서는 균형 잡힌 현대 장기 최고 인기 포진은?", "hint": "마가 귀(안쪽)에 자리합니다.", "opts": ["귀마 포진", "원앙마 포진", "면상 포진", "양상 포진"], "ans": 0, "exp": "귀마 포진은 공격과 수비 균형이 가장 뛰어나 프로 기전에서도 가장 높은 승률과 빈도를 보입니다."}, {"mode": "janggi", "tag": "면포 (面包) 공격", "jboard": [[4, 1, "h", "漢"], [4, 3, "h", "兵"], [4, 7, "c", "包"], [4, 8, "c", "楚"]], "arrow": [4, 7, 4, 1], "q": "초반에 포(包)를 중앙 세로줄(5줄)에 배치해 상대 궁과 중앙 졸(병)을 정면으로 압박하는 포진은?", "hint": "얼굴 면(面) + 포(包)입니다.", "opts": ["면포 (중앙포)", "귀포", "변포", "후포"], "ans": 0, "exp": "면포는 중앙 졸병을 다리로 삼아 상대 궁을 직접 겨누므로 초반 주도권을 쥐는 데 매우 강력합니다."}, {"mode": "janggi", "tag": "졸(병)의 이동", "jboard": [[4, 1, "h", "漢"], [4, 4, "c", "卒"], [4, 8, "c", "楚"]], "arrow": [4, 4, 4, 3], "q": "장기에서 졸(卒)·병(兵)의 이동 방향으로 옳은 것은?", "hint": "체스 폰과 달리 좌우로도 갈 수 있지만, 뒤로는 못 갑니다.", "opts": ["앞으로 1칸 또는 좌우로 1칸 (궁성 안에서는 앞 대각선 1칸 가능, 후진 불가)", "앞·뒤·좌·우 모두 1칸 가능", "앞으로만 1칸 가능", "대각선으로만 이동 가능"], "ans": 0, "exp": "졸(병)은 전진·좌·우 1칸 이동이 가능하며, 상대 궁성 안에 진입하면 궁성 대각선(전진 방향)도 탈 수 있습니다."}, {"mode": "janggi", "tag": "사(士)의 활동 범위", "jboard": [[4, 1, "h", "漢"], [4, 9, "c", "楚"], [3, 9, "c", "士"], [5, 9, "c", "士"], [4, 8, "c", "士"]], "q": "장기에서 궁(宮)을 호위하는 사(士)의 이동 규칙으로 옳은 것은?", "hint": "궁과 이동 규칙이 똑같습니다.", "opts": ["궁성(3×3) 안에서만 선(직선·대각선)을 따라 1칸씩 이동", "궁성 밖으로도 1칸 나갈 수 있다", "대각선으로만 이동한다", "차처럼 직선 끝까지 간다"], "ans": 0, "exp": "사는 궁과 마찬가지로 3×3 궁성 밖을 벗어날 수 없으며, 궁성 내 그려진 선을 따라 1칸씩 움직입니다."}, {"mode": "janggi", "tag": "중포 (重包) 주의", "jboard": [[4, 1, "h", "漢"], [4, 5, "c", "包"], [4, 7, "c", "包"], [4, 8, "c", "楚"]], "q": "같은 세로줄에 아군 포 2개가 겹쳐 서 있을 때(중포), 뒤의 포가 앞의 포를 뛰어넘어 장군을 부를 수 있나요?", "hint": "포의 절대 규칙을 떠올리세요.", "opts": ["불가능하다 (포는 아군·적군을 불문하고 포를 넘을 수 없다)", "아군 포는 넘을 수 있다", "장군일 때만 넘을 수 있다", "궁성 안에서는 넘을 수 있다"], "ans": 0, "exp": "포는 피아를 막론하고 다른 포를 다리로 삼아 뛰어넘을 수 없으므로, 포 두 개가 겹치면 서로 길을 막지 않게 주의해야 합니다."}, {"mode": "janggi", "tag": "상(象)의 행마", "jboard": [[4, 1, "h", "漢"], [4, 8, "c", "楚"], [4, 6, "c", "象"]], "arrow": [4, 6, 2, 3], "q": "장기에서 상(象)이 이동하는 정확한 행마 경로는?", "hint": "마(직1+대각1)보다 대각선으로 한 칸 더 멀리 갑니다.", "opts": ["직선 1칸 + 같은 방향 대각선 2칸 (총 3×2 형태, 중간 2곳이 비어야 함)", "직선 2칸 + 대각선 1칸", "대각선으로 끝까지 이동", "직선 1칸 + 대각선 1칸"], "ans": 0, "exp": "상은 직선 1칸 후 대각선 2칸을 이동하며, 지나가는 2개의 길목(멱) 중 하나라도 기물이 있으면 이동할 수 없습니다."}, {"mode": "janggi", "tag": "마(馬) vs 상(象) 가치", "jboard": [[4, 1, "h", "漢"], [3, 5, "c", "馬"], [5, 5, "h", "象"], [4, 8, "c", "楚"]], "q": "장기 점수제에서 마(馬, 5점)가 상(象, 3점)보다 2점 더 높게 평가받는 주된 이유는?", "hint": "멱이 막히는 빈도와 도달할 수 있는 칸의 수를 비교하세요.", "opts": ["마는 멱이 1곳뿐이라 기동력이 높고 보드 모든 칸에 도달할 수 있기 때문", "마는 궁성 대각선을 탈 수 있기 때문", "상은 적진으로 넘어갈 수 없기 때문", "마는 포를 뛰어넘을 수 있기 때문"], "ans": 0, "exp": "상은 멱이 2곳이라 막히기 쉽고 도달할 수 있는 칸도 제한적인 반면, 마는 멱이 1곳뿐이고 모든 칸을 밟을 수 있습니다."}, {"mode": "janggi", "tag": "궁성 외통 패턴 (차+포)", "jboard": [[4, 0, "h", "漢"], [3, 0, "h", "士"], [5, 0, "h", "士"], [4, 2, "c", "卒"], [4, 4, "c", "包"], [2, 0, "c", "車"], [4, 8, "c", "楚"]], "arrow": [2, 0, 3, 0], "q": "그림처럼 한(漢) 궁이 4,0에 갇혀 있고 초 포가 중앙을 꿰고 있을 때, 초 차가 3,0 사를 치며 외통을 노리는 핵심 원리는?", "hint": "포의 장군 라인을 유지하면서 궁의 옆 탈출구를 차로 봉쇄합니다.", "opts": ["포의 원거리 장군(핀)과 차의 근접 봉쇄를 결합한 협공 외통", "빅장 유도", "졸 1개 단독 외통", "한수쉼 방어"], "ans": 0, "exp": "실전 장기에서 가장 강력한 마무리 조합은 '차+포' 협공입니다. 포가 중앙을 묶고 차가 궁성 귀를 타격하면 수비가 무너집니다."}, {"mode": "janggi", "tag": "초반 상(象) 포획 함정", "jboard": [[4, 1, "h", "漢"], [2, 0, "h", "象"], [1, 2, "h", "包"], [2, 3, "h", "兵"], [2, 6, "c", "卒"], [4, 8, "c", "楚"], [7, 7, "c", "包"]], "arrow": [2, 0, 4, 3], "q": "상대가 초반에 중앙 졸(병)을 노리고 상(象)을 깊숙이 진출시켰을 때, 초보자가 가장 주의해야 할 방어 포인트는?", "hint": "상 뒤에 숨은 상대 포나 차의 연계, 또는 내 차·포가 상의 대각선에 걸리지 않는지 보세요.", "opts": ["상의 대각선 착지점과 내 차·포가 일직선/포크에 걸리지 않도록 미리 멱을 막거나 피한다", "무조건 내 궁을 앞으로 올린다", "사(士)를 포기하고 맞공격만 한다", "차길을 닫아둔다"], "ans": 0, "exp": "상은 장거리 대각선으로 의외의 포크를 걸기 쉬우므로, 초반에 상의 착지점(3×2)을 체크하고 멱을 제어하는 습관이 중요합니다."}, {"mode": "janggi", "tag": "장군(將軍)과 멍군", "jboard": [[4, 1, "h", "漢"], [4, 4, "c", "車"], [4, 8, "c", "楚"], [3, 1, "h", "士"]], "arrow": [4, 4, 4, 1], "q": "상대가 '장군'을 불렀을 때, 수비하는 쪽이 장군을 막아내며 외치는 전통 용어는?", "hint": "장군! → (   )!", "opts": ["멍군", "빅장", "외통", "안궁"], "ans": 0, "exp": "장군을 피하거나 기물로 막으며 응수할 때 전통적으로 '멍군(받았다)'이라고 외칩니다."}, {"mode": "janggi", "tag": "졸(병) 뭉치기 (합졸)", "jboard": [[4, 1, "h", "漢"], [4, 8, "c", "楚"], [3, 6, "c", "卒"], [4, 6, "c", "卒"], [5, 6, "c", "卒"]], "q": "초반에 귀쪽이나 중앙의 졸(병)을 옆으로 당겨 두 개 이상 나란히 붙여두는(합졸) 전술적 장점은?", "hint": "혼자 떨어진 졸은 상대 차·마에 공짜로 잡히기 쉽습니다.", "opts": ["서로 지켜주어 공짜로 잡히지 않고, 두터운 중앙 진형과 포 다리를 확보한다", "졸이 대각선으로 날아갈 수 있다", "졸 점수가 2점에서 4점으로 오른다", "상대 궁을 바로 잡을 수 있다"], "ans": 0, "exp": "졸(병)을 옆으로 붙여 합졸하면 차길도 열리고 서로 방어가 되어 중반 전선 유지에 매우 유리합니다."}, {"mode": "janggi", "tag": "사(士) 2개 vs 차 교환", "jboard": [[4, 1, "h", "漢"], [3, 0, "h", "士"], [5, 0, "h", "士"], [4, 2, "c", "車"], [4, 8, "c", "楚"]], "q": "점수제상 사(士) 1개는 3점입니다. 상대 사 2개(6점)와 내 마 1개(5점)를 맞바꾸었다면 점수와 실전 형세는?", "hint": "6점 vs 5점이며, 상대 궁성의 방패가 모두 사라집니다.", "opts": ["점수도 +1점 이득이고, 상대 궁성 방어벽(양사)이 무너져 대단히 유리", "점수상 손해다", "양사가 없어도 방어력은 같다", "무조건 무승부가 된다"], "ans": 0, "exp": "양사(6점)는 궁성 수비의 핵심이므로, 마(5점)나 상(3점)으로 상대 양사를 깨뜨리면 점수와 공격권 모두 크게 앞섭니다."}, {"mode": "janggi", "tag": "점수제 승리 전략", "jboard": [[4, 1, "h", "漢"], [3, 0, "h", "士"], [4, 8, "c", "楚"], [3, 9, "c", "士"], [5, 9, "c", "士"], [2, 7, "c", "車"], [6, 6, "c", "卒"]], "q": "현대 점수제 장기에서 기물 점수가 5점 이상 앞서 있을 때 가장 안전한 승리 전략은?", "hint": "무리한 외통수 모험보다 확실한 기물 정리와 궁성 안전이 중요합니다.", "opts": ["차대 등 큰 기물 교환으로 상대 공격력을 줄이고 궁성을 단단히 지켜 점수승을 굳힌다", "모든 기물을 희생해 도박성 공격을 건다", "일부러 빅장을 피하지 않고 무리하게 전진한다", "사(士)를 먼저 버린다"], "ans": 0, "exp": "점수제 장기에서는 기물을 크게 앞설 때 차대·포대로 판을 단순화하고 안궁을 유지하면 역전 위험 없이 승리할 수 있습니다."}];
+const PIECE_UNI = { K:"♔", Q:"♕", R:"♖", B:"♗", N:"♘", P:"♙", k:"♚", q:"♛", r:"♜", b:"♝", n:"♞", p:"♟" };
+const FILES = "abcdefgh";
+const MODE_LABEL = { all:"장기·체스 전체 60문제", chess:"체스 전술 30문제", janggi:"한국 장기 전략 30문제" };
+
+let curMode = "all", list = [], idx = 0, score = 0, streak = 0, maxStreak = 0, answered = false, showHint = false;
+let lastSummary = null;
+
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderFenBoard(fen) {
+  const rows = fen.split("/");
+  let html = '<div class="board-wrap"><div class="chess-board" aria-label="체스 보드 포지션">';
+  for (let r = 0; r < 8; r++) {
+    let c = 0;
+    for (const ch of rows[r]) {
+      if (ch >= "1" && ch <= "8") {
+        const n = parseInt(ch, 10);
+        for (let k = 0; k < n; k++) {
+          const cls = (r + c) % 2 === 0 ? "light" : "dark";
+          const coordR = c === 0 ? `<span class="coord r">${8-r}</span>` : "";
+          const coordF = r === 7 ? `<span class="coord f">${FILES[c]}</span>` : "";
+          html += `<div class="sq ${cls}">${coordR}${coordF}</div>`;
+          c++;
+        }
+      } else {
+        const cls = (r + c) % 2 === 0 ? "light" : "dark";
+        const coordR = c === 0 ? `<span class="coord r">${8-r}</span>` : "";
+        const coordF = r === 7 ? `<span class="coord f">${FILES[c]}</span>` : "";
+        html += `<div class="sq ${cls}">${coordR}${coordF}${PIECE_UNI[ch] || ""}</div>`;
+        c++;
+      }
+    }
+  }
+  html += "</div></div>";
+  return html;
+}
+
+function renderJanggiSvg(pieces, arrow) {
+  const padX = 28, padY = 28, step = 36;
+  const W = padX * 2 + step * 8;
+  const H = padY * 2 + step * 9;
+  const cx = c => padX + c * step;
+  const cy = r => padY + r * step;
+
+  let lines = "";
+  for (let r = 0; r < 10; r++) {
+    lines += `<line x1="${cx(0)}" y1="${cy(r)}" x2="${cx(8)}" y2="${cy(r)}" stroke="#5c3d1e" stroke-width="1.3"/>`;
+  }
+  for (let c = 0; c < 9; c++) {
+    lines += `<line x1="${cx(c)}" y1="${cy(0)}" x2="${cx(c)}" y2="${cy(9)}" stroke="#5c3d1e" stroke-width="1.3"/>`;
+  }
+  // Palaces (3..5 x 0..2 and 3..5 x 7..9)
+  lines += `<line x1="${cx(3)}" y1="${cy(0)}" x2="${cx(5)}" y2="${cy(2)}" stroke="#5c3d1e" stroke-width="1.4"/>`;
+  lines += `<line x1="${cx(5)}" y1="${cy(0)}" x2="${cx(3)}" y2="${cy(2)}" stroke="#5c3d1e" stroke-width="1.4"/>`;
+  lines += `<line x1="${cx(3)}" y1="${cy(7)}" x2="${cx(5)}" y2="${cy(9)}" stroke="#5c3d1e" stroke-width="1.4"/>`;
+  lines += `<line x1="${cx(5)}" y1="${cy(7)}" x2="${cx(3)}" y2="${cy(9)}" stroke="#5c3d1e" stroke-width="1.4"/>`;
+
+  let arrowSvg = "";
+  if (arrow && arrow.length === 4) {
+    arrowSvg = `<defs><marker id="jarr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#d97706"/></marker></defs>` +
+      `<line x1="${cx(arrow[0])}" y1="${cy(arrow[1])}" x2="${cx(arrow[2])}" y2="${cy(arrow[3])}" stroke="#d97706" stroke-width="3.2" stroke-dasharray="5,3" marker-end="url(#jarr)" opacity="0.9"/>`;
+  }
+
+  let pcs = "";
+  (pieces || []).forEach(p => {
+    const [col, row, side, ch] = p;
+    const isKing = ch === "楚" || ch === "漢";
+    const isSmall = ch === "卒" || ch === "兵" || ch === "士";
+    const r = isKing ? 15.5 : isSmall ? 11.5 : 13.8;
+    const colStroke = side === "c" ? "#15803d" : "#b91c1c";
+    const fsize = isKing ? 15 : isSmall ? 11 : 13;
+    const x = cx(col), y = cy(row);
+    // Octagon approximation via polygon
+    const pts = [];
+    for (let k = 0; k < 8; k++) {
+      const ang = (Math.PI / 8) + k * (Math.PI / 4);
+      pts.push((x + r * Math.cos(ang)).toFixed(1) + "," + (y + r * Math.sin(ang)).toFixed(1));
+    }
+    pcs += `<g><polygon points="${pts.join(" ")}" fill="#fffbeb" stroke="${colStroke}" stroke-width="2"/>` +
+      `<text x="${x}" y="${y + fsize * 0.36}" text-anchor="middle" font-size="${fsize}" font-weight="800" fill="${colStroke}" font-family="'Noto Serif KR','Batang',serif">${ch}</text></g>`;
+  });
+
+  return `<div class="board-wrap"><svg class="janggi-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="한국 장기 9x10 궁성 보드">` +
+    `<rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="#e8c78b" stroke="#854d0e" stroke-width="3"/>` +
+    `<rect x="${cx(3)}" y="${cy(0)}" width="${step*2}" height="${step*2}" fill="rgba(185,28,28,0.06)"/>` +
+    `<rect x="${cx(3)}" y="${cy(7)}" width="${step*2}" height="${step*2}" fill="rgba(21,128,61,0.06)"/>` +
+    lines + arrowSvg + pcs + `</svg></div>`;
+}
+
+function startMode(m) {
+  curMode = m;
+  ["all","chess","janggi"].forEach(k => document.getElementById("m-"+k).classList.toggle("active", k === m));
+  const pool = m === "all" ? PUZZLES : PUZZLES.filter(x => x.mode === m);
+  list = pool.map(item => {
+    const tagged = item.opts.map((t, i) => ({ text: t, ok: i === item.ans }));
+    return { ...item, sOpts: shuffle(tagged) };
+  });
+  idx = 0; score = 0; streak = 0; maxStreak = 0; answered = false; showHint = false;
+  renderQ();
+}
+
+function renderQ() {
+  const p = list[idx];
+  const boardHtml = p.fen ? renderFenBoard(p.fen) : (p.jboard ? renderJanggiSvg(p.jboard, p.arrow) : "");
+  const turnLine = p.turn
+    ? `<div style="text-align:center;font-size:0.86rem;color:#475569;margin-bottom:8px;">${p.turn}</div>`
+    : `<div style="text-align:center;font-size:0.84rem;color:#475569;margin-bottom:8px;">초(楚·하단 녹색) vs 한(漢·상단 적색) · 9&times;10 한국 장기 궁성 보드</div>`;
+  const optsHtml = p.sOpts.map((o, i) =>
+    `<button type="button" class="opt-btn" id="opt-${i}" onclick="choose(${i})">${i+1}. ${o.text}</button>`
+  ).join("");
+  const hintHtml = showHint ? `<div class="hint-box"><strong>힌트:</strong> ${p.hint}</div>` : "";
+
+  document.getElementById("trainer-root").innerHTML = `
+    <div class="panel">
+      <div class="hud">
+        <span><span class="tag-chip">${p.mode==='chess'?'체스':'장기'} · ${p.tag}</span> 문제 ${idx+1} / ${list.length}</span>
+        <span>정답: <strong>${score}</strong> &middot; 콤보: <strong>${streak}</strong></span>
+      </div>
+      ${boardHtml}${turnLine}
+      <div class="q-title">${p.q}</div>
+      <div class="opt-list">${optsHtml}</div>
+      ${hintHtml}
+      <div class="btn-row" id="ctrl-row">
+        ${!showHint ? '<button type="button" class="btn-ghost" onclick="revealHint()">힌트 보기</button>' : ''}
+      </div>
+      <div id="fb"></div>
+    </div>`;
+}
+
+function revealHint() { showHint = true; renderQ(); }
+
+function choose(i) {
+  if (answered) return;
+  answered = true;
+  const p = list[idx];
+  const chosen = p.sOpts[i];
+  p.sOpts.forEach((o, k) => {
+    const b = document.getElementById("opt-" + k);
+    b.disabled = true;
+    if (o.ok) b.classList.add("correct");
+    else if (k === i) b.classList.add("wrong");
+  });
+  if (chosen.ok) { score++; streak++; maxStreak = Math.max(maxStreak, streak); }
+  else { streak = 0; }
+  const isLast = idx === list.length - 1;
+  document.getElementById("ctrl-row").innerHTML = "";
+  document.getElementById("fb").innerHTML = `
+    <div class="exp-box">
+      <strong>${chosen.ok ? '정답입니다!' : '오답입니다.'}</strong><br>
+      ${p.exp}
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="${isLast ? 'renderEnd()' : 'nextP()'}">${isLast ? '훈련 결과 보기' : '다음 문제 →'}</button>
+      </div>
+    </div>`;
+}
+
+function nextP() { idx++; answered = false; showHint = false; renderQ(); }
+
+function renderEnd() {
+  const pct = Math.round((score / list.length) * 100);
+  const rank = pct >= 90 ? "그랜드마스터 (S)" : pct >= 75 ? "고수 (A)" : pct >= 60 ? "중수 (B)" : pct >= 40 ? "입문 (C)" : "수련 중 (D)";
+  lastSummary = { modeLabel: MODE_LABEL[curMode], score, total: list.length, pct, maxStreak, rank };
+
+  document.getElementById("trainer-root").innerHTML = `
+    <div class="summary-card">
+      <div style="font-size:0.9rem;color:#cbd5e1;">${lastSummary.modeLabel} · 훈련 완료</div>
+      <div style="font-size:2.3rem;font-weight:800;margin:8px 0;">${score} / ${list.length} (${pct}%)</div>
+      <div style="font-size:1.05rem;color:#fbbf24;font-weight:700;">등급: ${rank} &middot; 최대 ${maxStreak}콤보</div>
+      <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn-gold" onclick="downloadResultPng()">결과 카드 PNG 저장 (1080&times;1350)</button>
+        <button type="button" class="btn-primary" onclick="startMode(curMode)">다시 도전하기</button>
+      </div>
+    </div>`;
+}
+
+function downloadResultPng() {
+  if (!lastSummary) return;
+  const s = lastSummary;
+  const W = 1080, H = 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, "#0f172a");
+  grad.addColorStop(0.5, "#1e293b");
+  grad.addColorStop(1, "#090d16");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = "#f59e0b";
+  ctx.lineWidth = 6;
+  ctx.strokeRect(46, 46, W - 92, H - 92);
+
+  // Subtle decorative chess/janggi grid emblem
+  ctx.fillStyle = "rgba(245,158,11,0.12)";
+  ctx.beginPath();
+  ctx.arc(W / 2, 470, 145, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "700 28px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  ctx.fillText("NOTOPENED GO-CHESS TACTICS TRAINER", W / 2, 150);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 54px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  ctx.fillText("장기·체스 전술 훈련 리포트", W / 2, 235);
+
+  ctx.fillStyle = "#93c5fd";
+  ctx.font = "600 32px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  ctx.fillText(s.modeLabel, W / 2, 295);
+
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "800 96px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  ctx.fillText(s.pct + "%", W / 2, 505);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "800 52px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  ctx.fillText(s.rank, W / 2, 725);
+
+  // Stat boxes
+  const boxY = 820;
+  [
+    ["정답 수", s.score + " / " + s.total],
+    ["최대 연속", s.maxStreak + "콤보"]
+  ].forEach((pair, idx) => {
+    const bx = idx === 0 ? 120 : 560;
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(bx, boxY, 400, 180);
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(bx, boxY, 400, 180);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "600 28px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+    ctx.fillText(pair[0], bx + 200, boxY + 65);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 48px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+    ctx.fillText(pair[1], bx + 200, boxY + 135);
+  });
+
+  const today = new Date().toISOString().slice(0, 10);
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif";
+  ctx.fillText("훈련일 " + today + "  ·  notopened.com/go-chess/tactics-trainer/", W / 2, 1245);
+
+  const a = document.createElement("a");
+  a.download = "notopened-gochess-tactics-" + s.pct + ".png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
+
+startMode("all");
+</script>
+</body>
+</html>

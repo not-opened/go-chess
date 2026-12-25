@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>체스 킹+폰(K+P vs K) 엔드게임 미니 AI 연습실 | NotOpened 장기·체스·바둑</title>
+  <meta name="description" content="체스 필수 엔드게임 킹+폰(K+P vs K) 핵심 칸·대립·퀸 승진을 대립 수비 미니 AI 상대로 직접 두며 훈련하고 SAN 기보·1080×1350 PNG 리포트를 저장하세요.">
+  <link rel="canonical" href="https://notopened.com/go-chess/tools/chess-kp-endgame/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="체스 킹+폰(K+P vs K) 엔드게임 미니 AI 연습실">
+  <meta property="og:description" content="핵심 칸 선점·대립·퀸 승진까지 대립 수비 AI 상대로 훈련하는 8×8 체스 엔드게임 연습실.">
+  <meta property="og:url" content="https://notopened.com/go-chess/tools/chess-kp-endgame/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-chess-kp-endgame.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="체스 킹+폰(K+P vs K) 엔드게임 미니 AI 연습실">
+  <meta name="twitter:description" content="핵심 칸 선점·대립·퀸 승진까지 대립 수비 AI 상대로 훈련하는 8×8 체스 엔드게임 연습실.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-chess-kp-endgame.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "체스 킹+폰(K+P vs K) 엔드게임 미니 AI 연습실", "headline": "핵심 칸·대립·퀸 승진을 대립 수비 AI 상대로 연습하는 8×8 체스 엔드게임 웹앱", "description": "체스 엔드게임의 기초인 킹+폰(K+P vs K) 승진 전술을 대립 수비 미니 AI 흑 킹을 상대로 직접 두며 연습하고 핵심 칸 힌트와 SAN 기보, PNG 리포트까지 저장하는 무료 연습실입니다.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/go-chess/tools/chess-kp-endgame/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "체스 킹+폰(K+P vs K) 엔드게임에서 핵심 칸(Key Squares)이란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "백 킹이 폰 앞의 특정 핵심 칸을 먼저 차지하면 흑의 응수와 무관하게 폰을 8랭크까지 전진시켜 퀸으로 승진시킬 수 있는 결정적 칸을 뜻합니다."}}, {"@type": "Question", "name": "대립(Opposition)은 왜 중요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "두 킹이 한 칸을 사이에 두고 마주 볼 때, 먼저 움직여야 하는 쪽(비대립)이 옆으로 비켜서야 하므로 상대 킹이 핵심 칸으로 침투할 수 있습니다."}}, {"@type": "Question", "name": "룩폰(a·h 파일 폰)이 왜 무승부가 되기 쉬운가요?", "acceptedAnswer": {"@type": "Answer", "text": "흑 킹이 승진 칸(a8·h8) 구석에 들어가 버티면 백이 흑 킹을 몰아낼 공간이 없어 스테일메이트 무승부가 성립합니다."}}, {"@type": "Question", "name": "폰이 8랭크에 도달하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "자동으로 퀸 승진 성공으로 판정되며 최소 수순 기록이 브라우저에 저장되고 1080×1350 연습 리포트 PNG를 저장할 수 있습니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:12px; font-size:0.88rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:960px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+    .pill { padding:8px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.88rem; font-weight:700; }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .arena { display:grid; grid-template-columns:minmax(280px,430px) 1fr; gap:20px; align-items:start; margin:14px 0 20px; }
+    @media (max-width:760px) { .arena { grid-template-columns:1fr; } }
+    .board-wrap { background:#1e293b; padding:10px; border-radius:12px; }
+    .board { display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:1/1; border:2px solid #0f172a; user-select:none; }
+    .sq { position:relative; display:flex; align-items:center; justify-content:center; font-size:clamp(1.5rem,4.5vw,2.4rem); cursor:pointer; }
+    .sq.light { background:#f1e4c8; }
+    .sq.dark { background:#b58863; }
+    .sq.selected { background:#facc15 !important; }
+    .sq.legal::after { content:""; width:30%; height:30%; border-radius:50%; background:rgba(29,78,216,0.55); position:absolute; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; }
+    .status { padding:12px 14px; border-radius:10px; font-weight:700; margin-bottom:12px; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; }
+    .status.win { background:#f0fdf4; color:#15803d; border-color:#86efac; }
+    .status.draw { background:#fef2f2; color:#b91c1c; border-color:#fecaca; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .btn { padding:9px 13px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-weight:700; font-size:0.86rem; cursor:pointer; }
+    .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn-gold { background:#d97706; color:#fff; border-color:#d97706; }
+    .hint-box { padding:11px 13px; border-radius:9px; background:#fffbeb; border:1px solid #fcd34d; color:#78350f; font-size:0.88rem; margin-bottom:12px; display:none; }
+    .log-box { max-height:160px; overflow-y:auto; background:#fff; border:1px solid var(--border); border-radius:9px; padding:10px; font-family:monospace; font-size:0.84rem; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:960px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  </style>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "go-chess", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "tools", "item": "https://notopened.com/go-chess/tools/"}, {"@type": "ListItem", "position": 4, "name": "체스 킹+폰(K+P vs K) 엔드게임 미니 AI 연습실 | NotOpened 장기·체스·바둑", "item": "https://notopened.com/go-chess/tools/chess-kp-endgame/"}]}
+</script>
+
+<style id="v5-print-style">
+@media print {
+  nav, .topbar, .nav-links, .controls, .move-btns, .cta-box, button { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .card, .item-card, .hub-card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+  a { color: #000000 !important; text-decoration: underline !important; }
+}
+</style>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/hub/">NotOpened 장기·체스·바둑</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>체스 킹+폰(K+P vs K) 엔드게임 미니 AI 연습실</h1>
+      <div class="meta-row">백(♔+♙) vs 대립 수비 흑 킹 AI(♚) · 핵심 칸 힌트 · 퀸 승진 도전 · 1080&times;1350 PNG 저장</div>
+      <div class="pill-row" id="kp-presets">
+        <button type="button" class="pill active" onclick="loadP('key6', this)">초급: 6랭크 핵심 칸</button>
+        <button type="button" class="pill" onclick="loadP('opp', this)">중급: 중앙 폰 대립 돌파</button>
+        <button type="button" class="pill" onclick="loadP('flank', this)">실전: 4랭크 선행 킹</button>
+        <button type="button" class="pill" onclick="loadP('rookpawn', this)">주의: 룩폰(a파일) 무승부 체험</button>
+      </div>
+      <div class="arena">
+        <div class="board-wrap"><div class="board" id="kp-board"></div></div>
+        <div class="panel">
+          <div class="status" id="kp-status">백 차례: 백 킹(♔)을 폰 앞으로 전진시켜 핵심 칸을 차지하세요.</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="showHint()">핵심 칸·대립 힌트</button>
+            <button type="button" class="btn" onclick="resetP()">다시 시작</button>
+            <button type="button" class="btn btn-gold" onclick="savePNG()">PNG 저장</button>
+          </div>
+          <div class="hint-box" id="kp-hint"></div>
+          <div class="log-box" id="kp-log">기보가 여기에 기록됩니다.</div>
+        </div>
+      </div>
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>체스 킹+폰(K+P vs K) 엔드게임에서 핵심 칸(Key Squares)이란 무엇인가요?</dt>
+      <dd>백 킹이 폰 앞의 특정 핵심 칸을 먼저 차지하면 흑의 응수와 무관하게 폰을 8랭크까지 전진시켜 퀸으로 승진시킬 수 있는 결정적 칸을 뜻합니다.</dd>
+      <dt>대립(Opposition)은 왜 중요한가요?</dt>
+      <dd>두 킹이 한 칸을 사이에 두고 마주 볼 때, 먼저 움직여야 하는 쪽(비대립)이 옆으로 비켜서야 하므로 상대 킹이 핵심 칸으로 침투할 수 있습니다.</dd>
+      <dt>룩폰(a·h 파일 폰)이 왜 무승부가 되기 쉬운가요?</dt>
+      <dd>흑 킹이 승진 칸(a8·h8) 구석에 들어가 버티면 백이 흑 킹을 몰아낼 공간이 없어 스테일메이트 무승부가 성립합니다.</dd>
+      <dt>폰이 8랭크에 도달하면 어떻게 되나요?</dt>
+      <dd>자동으로 퀸 승진 성공으로 판정되며 최소 수순 기록이 브라우저에 저장되고 1080×1350 연습 리포트 PNG를 저장할 수 있습니다.</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스·바둑.</span>
+    <div><a href="/go-chess/hub/">통합 허브</a> &middot; <a href="/go-chess/tools/chess-kr-endgame/">체스 킹+룩 AI</a> &middot; <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a></div>
+  </footer>
+<script>
+const FILES = ["a","b","c","d","e","f","g","h"];
+const PRESETS = {
+  key6: { wk:[2,4], wp:[3,4], bk:[0,4] },
+  opp: { wk:[3,4], wp:[4,4], bk:[1,4] },
+  flank: { wk:[4,3], wp:[5,3], bk:[1,3] },
+  rookpawn: { wk:[3,0], wp:[4,0], bk:[0,1] }
+};
+let curP = "key6", st = null, sel = null, legals = [], log = [];
+
+function sqName(r, c) { return FILES[c] + (8 - r); }
+function same(a, b) { return a && b && a[0] === b[0] && a[1] === b[1]; }
+function adj(a, b) { return Math.abs(a[0]-b[0]) <= 1 && Math.abs(a[1]-b[1]) <= 1; }
+
+function pawnAttacks(r, c, wp) {
+  return wp && r === wp[0] - 1 && Math.abs(c - wp[1]) === 1;
+}
+
+function legalWhite(piece) {
+  const res = [];
+  if (piece === "wk") {
+    for (let dr=-1; dr<=1; dr++) for (let dc=-1; dc<=1; dc++) {
+      if (!dr && !dc) continue;
+      const nr = st.wk[0]+dr, nc = st.wk[1]+dc;
+      if (nr<0||nr>7||nc<0||nc>7) continue;
+      if (same([nr,nc], st.wp) || adj([nr,nc], st.bk)) continue;
+      res.push([nr,nc]);
+    }
+  } else if (piece === "wp" && st.wp) {
+    const [r, c] = st.wp;
+    if (r > 0 && !same([r-1,c], st.wk) && !same([r-1,c], st.bk)) {
+      res.push([r-1, c]);
+      if (r === 6 && !same([4,c], st.wk) && !same([4,c], st.bk)) res.push([4, c]);
+    }
+  }
+  return res;
+}
+
+function legalBlack(s) {
+  const res = [];
+  for (let dr=-1; dr<=1; dr++) for (let dc=-1; dc<=1; dc++) {
+    if (!dr && !dc) continue;
+    const nr = s.bk[0]+dr, nc = s.bk[1]+dc;
+    if (nr<0||nr>7||nc<0||nc>7) continue;
+    if (adj([nr,nc], s.wk)) continue;
+    const nextWp = same([nr,nc], s.wp) ? null : s.wp;
+    if (pawnAttacks(nr, nc, nextWp)) continue;
+    res.push([nr,nc]);
+  }
+  return res;
+}
+
+function chooseBlackAI(s) {
+  const mv = legalBlack(s);
+  if (!mv.length) return null;
+  for (const m of mv) if (s.wp && same(m, s.wp)) return m;
+  // Prefer directly in front of pawn / opposition against WK
+  let best = mv[0], bs = -1e9;
+  for (const m of mv) {
+    const pCol = s.wp ? s.wp[1] : 3.5;
+    const pRow = s.wp ? s.wp[0] : 0;
+    const opp = (m[1] === s.wk[1] && Math.abs(m[0] - s.wk[0]) === 2) ? 25 : 0;
+    const blockPawn = (m[1] === pCol && m[0] < pRow) ? 20 : 0;
+    const sc = opp + blockPawn - Math.abs(m[1] - pCol)*8 - Math.abs(m[0] - Math.max(0, pRow-2))*4;
+    if (sc > bs) { bs = sc; best = m; }
+  }
+  return best;
+}
+
+function loadP(k, btn) {
+  curP = k;
+  if (btn) { document.querySelectorAll("#kp-presets .pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+  const p = PRESETS[k];
+  st = { wk:[...p.wk], wp:[...p.wp], bk:[...p.bk], moves:0, over:null };
+  sel = null; legals = []; log = [];
+  document.getElementById("kp-hint").style.display = "none";
+  render();
+}
+function resetP() { loadP(curP, null); }
+
+function onSq(r, c) {
+  if (st.over) return;
+  if (same([r,c], st.wk)) { sel = "wk"; legals = legalWhite("wk"); render(); return; }
+  if (st.wp && same([r,c], st.wp)) { sel = "wp"; legals = legalWhite("wp"); render(); return; }
+  if (sel && legals.some(t => t[0]===r && t[1]===c)) {
+    const san = (sel === "wk" ? "K" : "") + sqName(r, c);
+    if (sel === "wk") st.wk = [r,c]; else st.wp = [r,c];
+    st.moves++; sel = null; legals = [];
+    document.getElementById("kp-hint").style.display = "none";
+    if (st.wp && st.wp[0] === 0) {
+      st.over = "win";
+      log.push(st.moves + ". " + san + "=Q!");
+      render(); return;
+    }
+    const bm = legalBlack(st);
+    if (!bm.length) {
+      st.over = "stalemate";
+      log.push(st.moves + ". " + san + " (1/2)");
+      render(); return;
+    }
+    const ai = chooseBlackAI(st);
+    const cap = st.wp && same(ai, st.wp);
+    if (cap) st.wp = null;
+    st.bk = ai;
+    log.push(st.moves + ". " + san + " K" + (cap?"x":"") + sqName(ai[0], ai[1]));
+    if (!st.wp) st.over = "lost";
+    render();
+  }
+}
+
+function showHint() {
+  const el = document.getElementById("kp-hint");
+  if (!st.wp) return;
+  if (st.wk[0] >= st.wp[0]) el.textContent = "💡 원칙 1: 폰보다 백 킹(♔)이 먼저 앞장서야 합니다! 백 킹을 폰 앞줄로 전진시키세요.";
+  else if (st.wp[1] === 0 || st.wp[1] === 7) el.textContent = "💡 룩폰(a·h 파일)은 흑 킹이 승진 구석(a8/h8)에 들어가면 스테일메이트 무승부가 됩니다.";
+  else el.textContent = "💡 백 킹이 폰 앞 핵심 칸을 차지한 상태에서 흑 킹과 마주 보며 대립(Opposition)을 유도한 뒤 폰을 전진시키세요.";
+  el.style.display = "block";
+}
+
+function render() {
+  const bd = document.getElementById("kp-board");
+  bd.innerHTML = "";
+  for (let r=0; r<8; r++) for (let c=0; c<8; c++) {
+    const sq = document.createElement("div");
+    sq.className = "sq " + ((r+c)%2===0 ? "light" : "dark");
+    if (sel==="wk" && same([r,c], st.wk)) sq.classList.add("selected");
+    if (sel==="wp" && same([r,c], st.wp)) sq.classList.add("selected");
+    if (legals.some(t => t[0]===r && t[1]===c)) sq.classList.add("legal");
+    if (same([r,c], st.wk)) sq.textContent = "♔";
+    else if (st.wp && same([r,c], st.wp)) sq.textContent = "♙";
+    else if (same([r,c], st.bk)) sq.textContent = "♚";
+    sq.onclick = () => onSq(r, c);
+    bd.appendChild(sq);
+  }
+  const sEl = document.getElementById("kp-status");
+  sEl.className = "status";
+  if (st.over === "win") { sEl.classList.add("win"); sEl.textContent = "🎉 퀸 승진 성공! (" + st.moves + "수 만에 돌파)"; }
+  else if (st.over === "stalemate") { sEl.classList.add("draw"); sEl.textContent = "⚠️ 스테일메이트 무승부! 킹을 한 칸 비켜 숨통을 열어준 뒤 승진시키세요."; }
+  else if (st.over === "lost") { sEl.classList.add("draw"); sEl.textContent = "⚠️ 폰을 잡혔습니다(기물 부족 무승부). 백 킹으로 폰을 보호하며 전진하세요."; }
+  else sEl.textContent = "백 차례 (" + st.moves + "수): 백 킹(♔) 또는 백 폰(♙)을 클릭해 이동하세요.";
+  document.getElementById("kp-log").textContent = log.length ? log.join("   ") : "기보가 여기에 기록됩니다.";
+}
+
+function savePNG() {
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#0f172a"); g.addColorStop(1,"#1e3a8a");
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "#60a5fa"; ctx.font = "bold 36px sans-serif";
+  ctx.fillText("NotOpened GO-CHESS · K+P vs K", 72, 120);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 58px sans-serif";
+  ctx.fillText("체스 킹+폰 엔드게임 리포트", 72, 220);
+  ctx.fillStyle = "#4ade80"; ctx.font = "bold 46px sans-serif";
+  ctx.fillText((st.over==="win" ? "퀸 승진 달성!" : "연습 진행 중") + " (" + st.moves + "수)", 72, 320);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "30px sans-serif";
+  ctx.fillText("notopened.com/go-chess/tools/chess-kp-endgame/", 72, 1220);
+  const a = document.createElement("a");
+  a.download = "chess-kp-endgame-report.png"; a.href = cv.toDataURL("image/png"); a.click();
+}
+loadP("key6", null);
+</script>
+</body>
+</html>

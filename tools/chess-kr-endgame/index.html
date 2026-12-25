@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>체스 킹+룩(K+R vs K) 미니 AI 연습실 | NotOpened 장기·체스</title>
+  <meta name="description" content="체스 필수 엔드게임 킹+룩(K+R vs K) 체크메이트를 미니 AI 흑 킹을 상대로 직접 두며 연습하고 컷오프 힌트·SAN 기보·1080×1350 PNG 리포트까지 저장하세요.">
+  <link rel="canonical" href="https://notopened.com/go-chess/tools/chess-kr-endgame/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="체스 킹+룩(K+R vs K) 미니 AI 연습실">
+  <meta property="og:description" content="8×8 실전 보드에서 미니 AI 흑 킹을 구석으로 몰아 체크메이트하는 인터랙티브 체스 엔드게임 연습실.">
+  <meta property="og:url" content="https://notopened.com/go-chess/tools/chess-kr-endgame/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-chess-kr-endgame.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="체스 킹+룩(K+R vs K) 미니 AI 연습실">
+  <meta name="twitter:description" content="8×8 실전 보드에서 미니 AI 흑 킹을 구석으로 몰아 체크메이트하는 인터랙티브 체스 엔드게임 연습실.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-chess-kr-endgame.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "체스 킹+룩(K+R vs K) 미니 AI 연습실", "headline": "8×8 실전 보드 · 컷오프 힌트 · 미니 AI 흑 킹 대국 · 최소 수순 체크메이트 훈련", "description": "체스 필수 엔드게임 킹+룩(K+R vs K) 체크메이트를 내장 미니 AI 흑 킹을 상대로 직접 두며 연습하고 컷오프 힌트, SAN 기보, 1080×1350 리포트 PNG 저장까지 지원하는 무료 웹 연습실입니다.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/go-chess/tools/chess-kr-endgame/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "체스 킹+룩(K+R vs K) 엔드게임의 핵심 원리는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "룩으로 상대 킹이 중앙으로 나오지 못하게 랭크나 파일을 절단(컷오프)한 뒤, 내 킹을 전진시켜 대립(오포지션)을 만들고 상대 킹을 보드 끝줄로 한 칸씩 몰아넣어 체크메이트하는 것이 정석입니다."}}, {"@type": "Question", "name": "스테일메이트(Stalemate) 무승부는 어떻게 피하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상대 킹을 구석으로 몰아넣었을 때 체크가 아닌 상태에서 상대 킹이 갈 수 있는 칸을 모두 막으면 스테일메이트 무승부가 됩니다. 마지막 체크메이트 직전에는 항상 상대 킹에게 최소 한 칸의 숨통을 남겨두거나 직접 체크로 마무리해야 합니다."}}, {"@type": "Question", "name": "미니 AI 흑 킹은 어떤 기준으로 움직이나요?", "acceptedAnswer": {"@type": "Answer", "text": "내장 미니 AI는 무방비 상태인 백 룩을 잡을 수 있으면 즉시 포획하며, 그렇지 않으면 보드 중앙에 최대한 가깝고 백 킹과 거리를 유지하며 체크메이트를 지연시키는 최적의 칸을 실시간 계산해 응수합니다."}}, {"@type": "Question", "name": "연습 기록과 체크메이트 리포트는 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 프리셋별 최소 수순 체크메이트 기록은 브라우저 로컬 저장소에 자동 보관되며, 체크메이트 달성 시 1080×1350 연습 리포트 PNG 카드를 기기에 저장할 수 있습니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:960px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+    .pill { padding:8px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.88rem; font-weight:600; color:var(--text); }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .arena { display:grid; grid-template-columns:minmax(280px,440px) 1fr; gap:20px; align-items:start; margin:14px 0 20px; }
+    @media (max-width:760px) { .arena { grid-template-columns:1fr; } }
+    .board-wrap { background:#1e293b; padding:10px; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,0.12); }
+    .board { display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:1/1; border:2px solid #0f172a; border-radius:4px; overflow:hidden; user-select:none; }
+    .sq { position:relative; display:flex; align-items:center; justify-content:center; font-size:clamp(1.5rem,4.5vw,2.5rem); cursor:pointer; transition:background 0.12s; }
+    .sq.light { background:#f1e4c8; }
+    .sq.dark { background:#b58863; }
+    .sq.selected { background:#facc15 !important; }
+    .sq.legal::after { content:""; width:30%; height:30%; border-radius:50%; background:rgba(29,78,216,0.55); position:absolute; }
+    .sq.last { box-shadow:inset 0 0 0 3px rgba(245,158,11,0.85); }
+    .sq.in-check { background:#ef4444 !important; }
+    .sq .coord-f { position:absolute; bottom:1px; right:3px; font-size:0.65rem; font-weight:700; opacity:0.65; pointer-events:none; }
+    .sq .coord-r { position:absolute; top:1px; left:3px; font-size:0.65rem; font-weight:700; opacity:0.65; pointer-events:none; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; }
+    .status-banner { padding:12px 14px; border-radius:10px; font-weight:700; font-size:0.95rem; margin-bottom:12px; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; }
+    .status-banner.win { background:#f0fdf4; color:#15803d; border-color:#86efac; }
+    .status-banner.draw { background:#fef2f2; color:#b91c1c; border-color:#fecaca; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+    .stat-box { background:#fff; border:1px solid var(--border); border-radius:9px; padding:8px; text-align:center; }
+    .stat-box small { display:block; font-size:0.75rem; color:var(--muted); }
+    .stat-box strong { font-size:1.1rem; color:var(--text); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .btn { padding:9px 14px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; font-weight:600; font-size:0.86rem; cursor:pointer; color:var(--text); }
+    .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .btn-gold { background:#d97706; color:#fff; border-color:#d97706; }
+    .hint-box { padding:11px 13px; border-radius:9px; background:#fffbeb; border:1px solid #fcd34d; color:#78350f; font-size:0.88rem; margin-bottom:12px; display:none; }
+    .log-box { max-height:170px; overflow-y:auto; background:#fff; border:1px solid var(--border); border-radius:9px; padding:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; color:#334155; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:960px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NotOpened", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "장기·체스", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "체스 킹+룩(K+R vs K) 미니 AI 연습실", "item": "https://notopened.com/go-chess/tools/chess-kr-endgame/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/">NotOpened 장기·체스</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>체스 킹+룩(K+R vs K) 미니 AI 연습실</h1>
+      <div class="meta-row">백(♔+♖) 직접 조작 vs 흑 킹(♚) 내장 미니 AI · 컷오프 힌트 · SAN 기보 · 1080&times;1350 PNG 저장</div>
+
+      <div class="pill-row" id="preset-bar">
+        <button type="button" class="pill active" onclick="loadPreset('mate2', this)">초급: 구석 메이트 직전</button>
+        <button type="button" class="pill" onclick="loadPreset('cutoff', this)">중급: 랭크 절단 기본형</button>
+        <button type="button" class="pill" onclick="loadPreset('center', this)">실전: 중앙 흑 킹 몰아넣기</button>
+        <button type="button" class="pill" onclick="loadPreset('random', this)">랜덤 실전 배치</button>
+      </div>
+
+      <div class="arena">
+        <div class="board-wrap">
+          <div class="board" id="chess-board" role="grid" aria-label="체스 킹+룩 연습 보드"></div>
+        </div>
+        <div class="panel">
+          <div class="status-banner" id="status-banner">백 차례: 백 킹(♔) 또는 백 룩(♖)을 클릭해 이동하세요.</div>
+          <div class="stats-row">
+            <div class="stat-box"><small>현재 수순</small><strong id="stat-moves">0수</strong></div>
+            <div class="stat-box"><small>최고 기록</small><strong id="stat-best">-</strong></div>
+            <div class="stat-box"><small>상태</small><strong id="stat-phase">진행 중</strong></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="showHint()">컷오프·대립 힌트</button>
+            <button type="button" class="btn" onclick="undoMove()">무르기</button>
+            <button type="button" class="btn" onclick="resetCurrent()">다시 시작</button>
+            <button type="button" class="btn btn-gold" onclick="downloadReport()">리포트 PNG 저장</button>
+          </div>
+          <div class="hint-box" id="hint-box"></div>
+          <div style="font-size:0.84rem;font-weight:700;color:#475569;margin-bottom:6px;">실시간 기보 (SAN)</div>
+          <div class="log-box" id="move-log">기보가 여기에 기록됩니다.</div>
+        </div>
+      </div>
+
+      <h2>킹+룩 체크메이트 3단계 정석</h2>
+      <ol>
+        <li><strong>1단계 — 박스 절단(Cutoff)</strong>: 룩을 흑 킹 옆 줄이나 칸에 배치해 흑 킹이 중앙으로 돌아오지 못하도록 영역을 좁힙니다.</li>
+        <li><strong>2단계 — 킹 전진과 대립(Opposition)</strong>: 내 킹을 전진시켜 흑 킹과 마주 보게(대립) 만든 뒤, 룩으로 체크를 걸어 흑 킹을 한 줄씩 끝으로 밀어냅니다.</li>
+        <li><strong>3단계 — 스테일메이트 주의 및 마무리</strong>: 흑 킹이 끝줄에 닿으면 대립 상태에서 룩으로 끝줄 체크메이트를 완성합니다.</li>
+      </ol>
+
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>체스 킹+룩(K+R vs K) 엔드게임의 핵심 원리는 무엇인가요?</dt>
+      <dd>룩으로 상대 킹이 중앙으로 나오지 못하게 랭크나 파일을 절단(컷오프)한 뒤, 내 킹을 전진시켜 대립(오포지션)을 만들고 상대 킹을 보드 끝줄로 한 칸씩 몰아넣어 체크메이트하는 것이 정석입니다.</dd>
+      <dt>스테일메이트(Stalemate) 무승부는 어떻게 피하나요?</dt>
+      <dd>상대 킹을 구석으로 몰아넣었을 때 체크가 아닌 상태에서 상대 킹이 갈 수 있는 칸을 모두 막으면 스테일메이트 무승부가 됩니다. 마지막 체크메이트 직전에는 항상 상대 킹에게 최소 한 칸의 숨통을 남겨두거나 직접 체크로 마무리해야 합니다.</dd>
+      <dt>미니 AI 흑 킹은 어떤 기준으로 움직이나요?</dt>
+      <dd>내장 미니 AI는 무방비 상태인 백 룩을 잡을 수 있으면 즉시 포획하며, 그렇지 않으면 보드 중앙에 최대한 가깝고 백 킹과 거리를 유지하며 체크메이트를 지연시키는 최적의 칸을 실시간 계산해 응수합니다.</dd>
+      <dt>연습 기록과 체크메이트 리포트는 저장할 수 있나요?</dt>
+      <dd>네. 프리셋별 최소 수순 체크메이트 기록은 브라우저 로컬 저장소에 자동 보관되며, 체크메이트 달성 시 1080×1350 연습 리포트 PNG 카드를 기기에 저장할 수 있습니다.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스.</span>
+    <div><a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진 뷰어</a> &middot; <a href="/go-chess/tactics-trainer/">전술 트레이너</a> &middot; <a href="/go-chess/guides/chess-endgame-basics/">체스 엔드게임 가이드</a></div>
+  </footer>
+
+<script>
+const FILES = ["a","b","c","d","e","f","g","h"];
+const PRESETS = {
+  mate2: { name:"초급(구석 메이트)", wk:[2,2], wr:[6,0], bk:[0,0] },
+  cutoff: { name:"중급(랭크 절단)", wk:[4,4], wr:[5,0], bk:[2,4] },
+  center: { name:"실전(중앙 흑 킹)", wk:[5,3], wr:[6,7], bk:[3,3] }
+};
+const BEST_KEY = "notopened.chess.kr.best.v1";
+let currentPreset = "mate2";
+let state = null;
+let selected = null;
+let legalTargets = [];
+let historyStack = [];
+let moveLog = [];
+let lastMove = null;
+
+function sqName(r, c) { return FILES[c] + (8 - r); }
+function adj(a, b) { return Math.abs(a[0] - b[0]) <= 1 && Math.abs(a[1] - b[1]) <= 1; }
+function same(a, b) { return a && b && a[0] === b[0] && a[1] === b[1]; }
+
+function isAttackedByWhite(r, c, st) {
+  if (adj([r, c], st.wk)) return true;
+  if (!st.wr) return false;
+  const [rr, rc] = st.wr;
+  if (rr === r && rc === c) return false;
+  if (rr === r) {
+    const step = rc < c ? 1 : -1;
+    for (let x = rc + step; x !== c; x += step) {
+      if (st.wk[0] === r && st.wk[1] === x) return false;
+    }
+    return true;
+  }
+  if (rc === c) {
+    const step = rr < r ? 1 : -1;
+    for (let y = rr + step; y !== r; y += step) {
+      if (st.wk[0] === y && st.wk[1] === c) return false;
+    }
+    return true;
+  }
+  return false;
+}
+
+function getLegalBlackMoves(st) {
+  const res = [];
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      const nr = st.bk[0] + dr, nc = st.bk[1] + dc;
+      if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+      if (adj([nr, nc], st.wk)) continue;
+      const nextSt = { wk: st.wk, wr: same([nr, nc], st.wr) ? null : st.wr, bk: [nr, nc], turn: "w", moves: st.moves };
+      if (!isAttackedByWhite(nr, nc, nextSt)) res.push([nr, nc]);
+    }
+  }
+  return res;
+}
+
+function getLegalWhiteMoves(piece, st) {
+  const res = [];
+  if (piece === "wk") {
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        if (dr === 0 && dc === 0) continue;
+        const nr = st.wk[0] + dr, nc = st.wk[1] + dc;
+        if (nr < 0 || nr > 7 || nc < 0 || nc > 7) continue;
+        if (same([nr, nc], st.wr)) continue;
+        if (adj([nr, nc], st.bk)) continue;
+        res.push([nr, nc]);
+      }
+    }
+  } else if (piece === "wr" && st.wr) {
+    const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+    for (const [dr, dc] of dirs) {
+      let nr = st.wr[0] + dr, nc = st.wr[1] + dc;
+      while (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+        if (same([nr, nc], st.wk) || same([nr, nc], st.bk)) break;
+        res.push([nr, nc]);
+        nr += dr; nc += dc;
+      }
+    }
+  }
+  return res;
+}
+
+function randomPosition() {
+  while (true) {
+    const wk = [Math.floor(Math.random()*8), Math.floor(Math.random()*8)];
+    const wr = [Math.floor(Math.random()*8), Math.floor(Math.random()*8)];
+    const bk = [Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1];
+    if (same(wk, wr) || same(wk, bk) || same(wr, bk) || adj(wk, bk)) continue;
+    const st = { wk, wr, bk, turn: "w", moves: 0, over: null };
+    if (isAttackedByWhite(bk[0], bk[1], st)) continue;
+    return st;
+  }
+}
+
+function loadPreset(key, btn) {
+  currentPreset = key;
+  if (btn) {
+    document.querySelectorAll("#preset-bar .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  if (key === "random") {
+    state = randomPosition();
+  } else {
+    const p = PRESETS[key];
+    state = { wk: [...p.wk], wr: [...p.wr], bk: [...p.bk], turn: "w", moves: 0, over: null };
+  }
+  selected = null; legalTargets = []; historyStack = []; moveLog = []; lastMove = null;
+  document.getElementById("hint-box").style.display = "none";
+  render();
+}
+
+function resetCurrent() { loadPreset(currentPreset, null); }
+
+function undoMove() {
+  if (!historyStack.length) return;
+  const prev = historyStack.pop();
+  state = prev.state;
+  moveLog = prev.log;
+  lastMove = prev.lastMove;
+  selected = null; legalTargets = [];
+  document.getElementById("hint-box").style.display = "none";
+  render();
+}
+
+function chooseBlackAI(st) {
+  const moves = getLegalBlackMoves(st);
+  if (!moves.length) return null;
+  // 1) Always capture undefended rook
+  for (const m of moves) {
+    if (st.wr && same(m, st.wr)) return m;
+  }
+  // 2) Maximize center proximity + distance from edges + distance from WK
+  let best = moves[0], bestScore = -1e9;
+  for (const m of moves) {
+    const edgeDist = Math.min(m[0], 7 - m[0], m[1], 7 - m[1]);
+    const centerDist = Math.abs(m[0] - 3.5) + Math.abs(m[1] - 3.5);
+    const wkDist = Math.abs(m[0] - st.wk[0]) + Math.abs(m[1] - st.wk[1]);
+    const wrDist = st.wr ? (Math.abs(m[0] - st.wr[0]) + Math.abs(m[1] - st.wr[1])) : 0;
+    const score = edgeDist * 14 - centerDist * 5 + wkDist * 2.5 - (wrDist === 1 ? -4 : 0);
+    if (score > bestScore) { bestScore = score; best = m; }
+  }
+  return best;
+}
+
+function onSquareClick(r, c) {
+  if (state.over || state.turn !== "w") return;
+  if (same([r, c], state.wk)) {
+    selected = "wk";
+    legalTargets = getLegalWhiteMoves("wk", state);
+    render(); return;
+  }
+  if (state.wr && same([r, c], state.wr)) {
+    selected = "wr";
+    legalTargets = getLegalWhiteMoves("wr", state);
+    render(); return;
+  }
+  if (selected && legalTargets.some(t => t[0] === r && t[1] === c)) {
+    historyStack.push({
+      state: JSON.parse(JSON.stringify(state)),
+      log: [...moveLog],
+      lastMove: lastMove ? [...lastMove] : null
+    });
+    const fromSq = selected === "wk" ? state.wk : state.wr;
+    const pieceChar = selected === "wk" ? "K" : "R";
+    if (selected === "wk") state.wk = [r, c];
+    else state.wr = [r, c];
+    state.moves += 1;
+    lastMove = [fromSq, [r, c]];
+    selected = null; legalTargets = [];
+    document.getElementById("hint-box").style.display = "none";
+
+    const inCheck = isAttackedByWhite(state.bk[0], state.bk[1], state);
+    const bm = getLegalBlackMoves(state);
+    let san = pieceChar + sqName(r, c);
+    if (!bm.length) {
+      if (inCheck) {
+        san += "#";
+        state.over = "win";
+        saveBest(currentPreset, state.moves);
+      } else {
+        state.over = "stalemate";
+      }
+      moveLog.push(state.moves + ". " + san);
+      render(); return;
+    }
+    if (inCheck) san += "+";
+    if (state.moves >= 50) {
+      state.over = "50move";
+      moveLog.push(state.moves + ". " + san);
+      render(); return;
+    }
+    // Black AI responds
+    const aiMove = chooseBlackAI(state);
+    const cap = state.wr && same(aiMove, state.wr);
+    if (cap) state.wr = null;
+    state.bk = aiMove;
+    const bSan = "K" + (cap ? "x" : "") + sqName(aiMove[0], aiMove[1]);
+    moveLog.push(state.moves + ". " + san + " " + bSan);
+    if (!state.wr) state.over = "rook_lost";
+    render();
+  }
+}
+
+function saveBest(preset, moves) {
+  try {
+    const map = JSON.parse(localStorage.getItem(BEST_KEY) || "{}");
+    if (!map[preset] || moves < map[preset]) {
+      map[preset] = moves;
+      localStorage.setItem(BEST_KEY, JSON.stringify(map));
+    }
+  } catch (e) {}
+}
+
+function getBest(preset) {
+  try {
+    const map = JSON.parse(localStorage.getItem(BEST_KEY) || "{}");
+    return map[preset] ? map[preset] + "수" : "-";
+  } catch (e) { return "-"; }
+}
+
+function showHint() {
+  if (state.over) return;
+  const hb = document.getElementById("hint-box");
+  // Check if any immediate checkmate exists
+  for (const piece of ["wr", "wk"]) {
+    for (const [nr, nc] of getLegalWhiteMoves(piece, state)) {
+      const tmp = JSON.parse(JSON.stringify(state));
+      tmp[piece] = [nr, nc];
+      if (isAttackedByWhite(tmp.bk[0], tmp.bk[1], tmp) && getLegalBlackMoves(tmp).length === 0) {
+        hb.textContent = "💡 체크메이트 기회! " + (piece === "wr" ? "룩(♖)" : "킹(♔)") + "을 " + sqName(nr, nc) + "로 이동하면 즉시 체크메이트입니다.";
+        hb.style.display = "block"; return;
+      }
+    }
+  }
+  const dr = Math.abs(state.wk[0] - state.bk[0]);
+  const dc = Math.abs(state.wk[1] - state.bk[1]);
+  if (dr === 2 && dc === 0) {
+    hb.textContent = "💡 상하 대립(Opposition) 완성! 룩(♖)을 흑 킹과 같은 가로줄(랭크)로 이동해 체크하면 흑 킹을 끝줄로 밀어낼 수 있습니다.";
+  } else if (dc === 2 && dr === 0) {
+    hb.textContent = "💡 좌우 대립(Opposition) 완성! 룩(♖)을 흑 킹과 같은 세로줄(파일)로 이동해 체크하면 흑 킹을 가장자리로 밀어낼 수 있습니다.";
+  } else if (Math.max(dr, dc) > 2) {
+    hb.textContent = "💡 백 킹(♔)을 흑 킹 쪽으로 한 칸 더 전진시켜 대립 거리를 좁히거나, 룩(♖)으로 흑 킹 앞 줄을 막아 중앙 복귀를 차단(컷오프)하세요.";
+  } else {
+    hb.textContent = "💡 룩(♖)으로 1칸 템포 대기수를 두어 흑 킹이 대립 위치로 들어오게 유도하세요. 단, 룩이 흑 킹에게 잡히지 않는 안전한 칸을 고르세요.";
+  }
+  hb.style.display = "block";
+}
+
+function render() {
+  const board = document.getElementById("chess-board");
+  board.innerHTML = "";
+  const bkInCheck = isAttackedByWhite(state.bk[0], state.bk[1], state);
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const sq = document.createElement("div");
+      sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+      if (selected === "wk" && same([r, c], state.wk)) sq.classList.add("selected");
+      if (selected === "wr" && same([r, c], state.wr)) sq.classList.add("selected");
+      if (legalTargets.some(t => t[0] === r && t[1] === c)) sq.classList.add("legal");
+      if (lastMove && (same([r, c], lastMove[0]) || same([r, c], lastMove[1]))) sq.classList.add("last");
+      if (bkInCheck && same([r, c], state.bk)) sq.classList.add("in-check");
+
+      if (same([r, c], state.wk)) sq.textContent = "♔";
+      else if (state.wr && same([r, c], state.wr)) sq.textContent = "♖";
+      else if (same([r, c], state.bk)) sq.textContent = "♚";
+
+      if (r === 7) {
+        const cf = document.createElement("span");
+        cf.className = "coord-f"; cf.textContent = FILES[c]; sq.appendChild(cf);
+      }
+      if (c === 0) {
+        const cr = document.createElement("span");
+        cr.className = "coord-r"; cr.textContent = String(8 - r); sq.appendChild(cr);
+      }
+      sq.onclick = () => onSquareClick(r, c);
+      board.appendChild(sq);
+    }
+  }
+  document.getElementById("stat-moves").textContent = state.moves + "수";
+  document.getElementById("stat-best").textContent = getBest(currentPreset);
+  const banner = document.getElementById("status-banner");
+  const phase = document.getElementById("stat-phase");
+  banner.className = "status-banner";
+  if (state.over === "win") {
+    banner.classList.add("win");
+    banner.textContent = "🎉 체크메이트 성공! 총 " + state.moves + "수 만에 흑 킹을 제압했습니다.";
+    phase.textContent = "승리";
+  } else if (state.over === "stalemate") {
+    banner.classList.add("draw");
+    banner.textContent = "⚠️ 스테일메이트 무승부! 흑 킹이 체크가 아닌데 갈 곳이 없습니다. 무르기 후 다시 시도하세요.";
+    phase.textContent = "무승부";
+  } else if (state.over === "rook_lost") {
+    banner.classList.add("draw");
+    banner.textContent = "⚠️ 흑 킹이 백 룩을 잡았습니다(기물 부족 무승부). 룩을 백 킹으로 보호하거나 멀리 떨어뜨려 두세요.";
+    phase.textContent = "룩 손실";
+  } else if (state.over === "50move") {
+    banner.classList.add("draw");
+    banner.textContent = "⚠️ 50수 규칙 무승부입니다. 컷오프 후 킹을 적극 전진시켜 보세요.";
+    phase.textContent = "50수 무승부";
+  } else {
+    banner.textContent = "백 차례: 백 킹(♔) 또는 백 룩(♖)을 클릭해 이동하세요.";
+    phase.textContent = "진행 중";
+  }
+  document.getElementById("move-log").textContent = moveLog.length ? moveLog.join("   ") : "기보가 여기에 기록됩니다.";
+}
+
+function downloadReport() {
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+  g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e3a8a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#fbbf24"; ctx.font = "bold 36px sans-serif";
+  ctx.fillText("NotOpened GO-CHESS · ENDGAME REPORT", 72, 110);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 62px sans-serif";
+  ctx.fillText("체스 킹+룩 미니 AI 연습", 72, 200);
+  const label = state.over === "win" ? "체크메이트 달성!" : "엔드게임 연습 진행 중";
+  ctx.fillStyle = state.over === "win" ? "#4ade80" : "#93c5fd";
+  ctx.font = "bold 46px sans-serif";
+  ctx.fillText(label + " (" + state.moves + "수)", 72, 285);
+  // Draw board snapshot
+  const bx = 190, by = 340, sq = 88;
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      ctx.fillStyle = (r + c) % 2 === 0 ? "#f1e4c8" : "#b58863";
+      ctx.fillRect(bx + c*sq, by + r*sq, sq, sq);
+      ctx.font = "56px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      if (same([r,c], state.wk)) { ctx.fillStyle="#0f172a"; ctx.fillText("♔", bx+c*sq+sq/2, by+r*sq+sq/2+4); }
+      else if (state.wr && same([r,c], state.wr)) { ctx.fillStyle="#0f172a"; ctx.fillText("♖", bx+c*sq+sq/2, by+r*sq+sq/2+4); }
+      else if (same([r,c], state.bk)) { ctx.fillStyle="#111827"; ctx.fillText("♚", bx+c*sq+sq/2, by+r*sq+sq/2+4); }
+    }
+  }
+  ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "28px sans-serif";
+  ctx.fillText("최고 기록: " + getBest(currentPreset) + "   |   notopened.com/go-chess", 72, 1180);
+  const a = document.createElement("a");
+  a.download = "chess-kr-endgame-report.png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+}
+
+loadPreset("mate2", null);
+</script>
+</body>
+</html>

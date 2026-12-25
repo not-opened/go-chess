@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>장기·체스 기물 점수 &amp; 교환 손익 계산기 | NotOpened 장기·체스</title>
+  <meta name="description" content="한국 장기 점수제(덤 1.5점 포함)와 체스 기물 가치를 실시간 계산하고 실전 교환 프리셋·우세 게이지·1080×1350 형세 카드 PNG까지 저장하는 무료 계산기입니다.">
+  <link rel="canonical" href="https://notopened.com/go-chess/tools/material-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="장기·체스 기물 점수 &amp; 교환 손익 계산기">
+  <meta property="og:description" content="장기 덤 1.5점 점수제 &amp; 체스 기물 교환 손익 실시간 시뮬레이터 + PNG 저장.">
+  <meta property="og:url" content="https://notopened.com/go-chess/tools/material-calculator/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-gochess-tactics.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="장기·체스 기물 점수 &amp; 교환 손익 계산기">
+  <meta name="twitter:description" content="장기 덤 1.5점 점수제 &amp; 체스 기물 교환 손익 실시간 시뮬레이터 + PNG 저장.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-gochess-tactics.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "장기·체스 기물 점수 & 교환 손익 계산기", "headline": "장기 점수제(덤 1.5 포함) · 체스 기물 가치 실시간 계산 및 1080×1350 PNG 저장", "description": "한국 장기 표준 점수제(덤 1.5점 포함)와 체스 기물 가치를 실시간 계산하고 실전 교환 프리셋·우세 게이지·1080×1350 형세 카드 PNG 저장까지 지원하는 무료 웹 계산기입니다.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/go-chess/tools/material-calculator/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "장기 점수제에서 기물별 표준 점수와 후수(한) 덤은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "차 13점, 포 7점, 마 5점, 상 3점, 사 3점, 졸·병 2점이며 초기 합계 72점입니다. 후수인 한(漢)에게 덤 1.5점이 더해져 73.5점으로 시작합니다."}}, {"@type": "Question", "name": "체스 기물의 표준 상대 가치는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "퀸 9점, 룩 5점, 비숍 3점, 나이트 3점, 폰 1점으로 계산하며 초기 합계는 양쪽 모두 39점입니다."}}, {"@type": "Question", "name": "교환 손익 프리셋 버튼은 어떻게 활용하나요?", "acceptedAnswer": {"@type": "Answer", "text": "실전에서 자주 나오는 '차 vs 포+마', '포 vs 마+졸', '룩 vs 비숍+나이트', '퀸 vs 룩 2개' 같은 교환 시나리오를 클릭 한 번으로 불러와 점수 차이와 우세 게이지를 즉시 확인할 수 있습니다."}}, {"@type": "Question", "name": "계산한 형세 결과를 이미지로 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 1080×1350 형세 분석 카드 PNG 저장 버튼을 누르면 현재 기물 점수 비교와 우세 판정이 깔끔한 이미지로 기기에 저장됩니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:900px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.92rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:900px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+    .pill { padding:8px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.9rem; font-weight:600; }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .preset-btn { padding:6px 12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; cursor:pointer; font-size:0.83rem; font-weight:600; color:#334155; }
+    .preset-btn:hover { background:var(--soft); border-color:var(--accent); color:var(--accent); }
+    .score-board { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff; border-radius:14px; padding:20px; margin:14px 0 18px; }
+    .sb-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .sb-side { text-align:center; min-width:120px; }
+    .sb-side strong { font-size:2rem; display:block; color:#fbbf24; }
+    .gauge-wrap { width:100%; height:14px; background:#334155; border-radius:999px; overflow:hidden; margin:14px 0 8px; display:flex; }
+    .gauge-a { background:#22c55e; height:100%; transition:width 0.25s; }
+    .gauge-b { background:#ef4444; height:100%; transition:width 0.25s; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .side-card { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; }
+    .piece-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid #f1f5f9; }
+    .piece-row:last-child { border-bottom:none; }
+    .stepper { display:flex; align-items:center; gap:8px; }
+    .step-btn { width:30px; height:30px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-weight:800; cursor:pointer; }
+    .btn-gold { padding:10px 16px; border:none; border-radius:9px; background:#d97706; color:#fff; font-weight:700; cursor:pointer; font-size:0.9rem; }
+    .btn-ghost { padding:9px 14px; border:1px solid #cbd5e1; border-radius:9px; background:#fff; color:var(--text); font-weight:600; cursor:pointer; font-size:0.88rem; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:900px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NotOpened", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "장기·체스", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "장기·체스 기물 점수 & 교환 손익 계산기", "item": "https://notopened.com/go-chess/tools/material-calculator/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/">NotOpened 장기·체스</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>장기·체스 기물 점수 &amp; 교환 손익 계산기</h1>
+      <div class="meta-row">한국 장기 표준 점수제(덤 1.5 포함) · 체스 상대 가치 · 실전 교환 프리셋 · 1080&times;1350 PNG 저장</div>
+
+      <div class="pill-row">
+        <button type="button" class="pill active" id="tab-janggi" onclick="setGame('janggi')">한국 장기 (덤 1.5 포함)</button>
+        <button type="button" class="pill" id="tab-chess" onclick="setGame('chess')">체스 (Chess)</button>
+      </div>
+
+      <div style="font-size:0.86rem;font-weight:700;color:#475569;margin-bottom:6px;">실전 교환 시나리오 프리셋:</div>
+      <div class="pill-row" id="preset-row"></div>
+
+      <div id="calc-root"></div>
+
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>장기 점수제에서 기물별 표준 점수와 후수(한) 덤은 얼마인가요?</dt>
+      <dd>차 13점, 포 7점, 마 5점, 상 3점, 사 3점, 졸·병 2점이며 초기 합계 72점입니다. 후수인 한(漢)에게 덤 1.5점이 더해져 73.5점으로 시작합니다.</dd>
+      <dt>체스 기물의 표준 상대 가치는 어떻게 계산되나요?</dt>
+      <dd>퀸 9점, 룩 5점, 비숍 3점, 나이트 3점, 폰 1점으로 계산하며 초기 합계는 양쪽 모두 39점입니다.</dd>
+      <dt>교환 손익 프리셋 버튼은 어떻게 활용하나요?</dt>
+      <dd>실전에서 자주 나오는 '차 vs 포+마', '포 vs 마+졸', '룩 vs 비숍+나이트', '퀸 vs 룩 2개' 같은 교환 시나리오를 클릭 한 번으로 불러와 점수 차이와 우세 게이지를 즉시 확인할 수 있습니다.</dd>
+      <dt>계산한 형세 결과를 이미지로 저장할 수 있나요?</dt>
+      <dd>네. 1080×1350 형세 분석 카드 PNG 저장 버튼을 누르면 현재 기물 점수 비교와 우세 판정이 깔끔한 이미지로 기기에 저장됩니다.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스.</span>
+    <div><a href="/go-chess/tactics-trainer/">전술 트레이너</a> &middot; <a href="/go-chess/">장기·체스 홈</a> &middot; <a href="/">NotOpened 메인</a></div>
+  </footer>
+
+<script>
+const CFG = {
+  janggi: {
+    name: "한국 장기 점수제",
+    sideA: "초 (선수)", sideB: "한 (후수 +덤 1.5)",
+    komiB: 1.5,
+    pieces: [
+      { id:"cha", label:"차 (車)", val:13, max:2 },
+      { id:"po", label:"포 (包)", val:7, max:2 },
+      { id:"ma", label:"마 (馬)", val:5, max:2 },
+      { id:"sang", label:"상 (象)", val:3, max:2 },
+      { id:"sa", label:"사 (士)", val:3, max:2 },
+      { id:"jol", label:"졸/병", val:2, max:5 }
+    ],
+    presets: [
+      { label:"초기 배치 (72 vs 73.5)", a:{cha:2,po:2,ma:2,sang:2,sa:2,jol:5}, b:{cha:2,po:2,ma:2,sang:2,sa:2,jol:5} },
+      { label:"차(13) vs 포+마(12) 교환", a:{cha:1,po:2,ma:2,sang:2,sa:2,jol:5}, b:{cha:2,po:1,ma:1,sang:2,sa:2,jol:5} },
+      { label:"포(7) vs 마+병(7) 동점 교환", a:{cha:2,po:1,ma:2,sang:2,sa:2,jol:5}, b:{cha:2,po:2,ma:1,sang:2,sa:2,jol:4} },
+      { label:"마(5) vs 양사(6) 궁성 파괴", a:{cha:2,po:2,ma:1,sang:2,sa:2,jol:5}, b:{cha:2,po:2,ma:2,sang:2,sa:0,jol:5} }
+    ]
+  },
+  chess: {
+    name: "체스 기물 가치",
+    sideA: "백 (White)", sideB: "흑 (Black)",
+    komiB: 0,
+    pieces: [
+      { id:"q", label:"퀸 (Queen)", val:9, max:2 },
+      { id:"r", label:"룩 (Rook)", val:5, max:2 },
+      { id:"b", label:"비숍 (Bishop)", val:3, max:2 },
+      { id:"n", label:"나이트 (Knight)", val:3, max:2 },
+      { id:"p", label:"폰 (Pawn)", val:1, max:8 }
+    ],
+    presets: [
+      { label:"초기 배치 (39 vs 39)", a:{q:1,r:2,b:2,n:2,p:8}, b:{q:1,r:2,b:2,n:2,p:8} },
+      { label:"룩(5) vs 비숍+나이트(6)", a:{q:1,r:1,b:2,n:2,p:8}, b:{q:1,r:2,b:1,n:1,p:8} },
+      { label:"퀸(9) vs 룩 2개(10)", a:{q:0,r:2,b:2,n:2,p:8}, b:{q:1,r:0,b:2,n:2,p:8} },
+      { label:"익스체인지 업 (룩 vs 비숍)", a:{q:1,r:2,b:1,n:2,p:8}, b:{q:1,r:1,b:2,n:2,p:8} }
+    ]
+  }
+};
+
+let game = "janggi";
+let stateA = {}, stateB = {};
+
+function setGame(g) {
+  game = g;
+  ["janggi","chess"].forEach(k => document.getElementById("tab-"+k).classList.toggle("active", k === g));
+  applyPreset(0);
+}
+
+function applyPreset(idx) {
+  const pr = CFG[game].presets[idx];
+  stateA = { ...pr.a };
+  stateB = { ...pr.b };
+  renderPresets();
+  renderCalc();
+}
+
+function renderPresets() {
+  document.getElementById("preset-row").innerHTML = CFG[game].presets.map((p, i) =>
+    `<button type="button" class="preset-btn" onclick="applyPreset(${i})">${p.label}</button>`
+  ).join("");
+}
+
+function adj(side, id, delta) {
+  const pc = CFG[game].pieces.find(x => x.id === id);
+  const target = side === "a" ? stateA : stateB;
+  target[id] = Math.max(0, Math.min(pc.max, (target[id] || 0) + delta));
+  renderCalc();
+}
+
+function calcScores() {
+  const c = CFG[game];
+  let sA = 0, sB = c.komiB;
+  c.pieces.forEach(p => {
+    sA += (stateA[p.id] || 0) * p.val;
+    sB += (stateB[p.id] || 0) * p.val;
+  });
+  return { sA, sB, diff: +(sA - sB).toFixed(1) };
+}
+
+function renderCalc() {
+  const c = CFG[game];
+  const { sA, sB, diff } = calcScores();
+  const total = Math.max(1, sA + sB);
+  const pctA = Math.round((sA / total) * 100);
+  const verdict = diff > 0 ? `${c.sideA} +${diff}점 우세` : diff < 0 ? `${c.sideB} +${Math.abs(diff)}점 우세` : "완벽한 균형 (동점)";
+
+  const sideHtml = (side, title, st, extra) => `
+    <div class="side-card">
+      <div style="font-weight:800;margin-bottom:10px;">${title} ${extra}</div>
+      ${c.pieces.map(p => `
+        <div class="piece-row">
+          <span><strong>${p.label}</strong> <small style="color:#64748b;">(${p.val}점)</small></span>
+          <div class="stepper">
+            <button type="button" class="step-btn" onclick="adj('${side}','${p.id}',-1)">-</button>
+            <strong style="min-width:22px;text-align:center;">${st[p.id] || 0}</strong>
+            <button type="button" class="step-btn" onclick="adj('${side}','${p.id}',1)">+</button>
+          </div>
+        </div>`).join("")}
+    </div>`;
+
+  document.getElementById("calc-root").innerHTML = `
+    <div class="score-board">
+      <div class="sb-top">
+        <div class="sb-side"><small style="color:#86efac;">${c.sideA}</small><strong>${sA}점</strong></div>
+        <div style="text-align:center;">
+          <div style="font-size:0.84rem;color:#cbd5e1;">형세 판정</div>
+          <div style="font-size:1.25rem;font-weight:800;margin-top:4px;">${verdict}</div>
+        </div>
+        <div class="sb-side"><small style="color:#fca5a5;">${c.sideB}</small><strong>${sB}점</strong></div>
+      </div>
+      <div class="gauge-wrap">
+        <div class="gauge-a" style="width:${pctA}%"></div>
+        <div class="gauge-b" style="width:${100-pctA}%"></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="btn-gold" onclick="downloadPng()">형세 분석 PNG 저장 (1080&times;1350)</button>
+        <button type="button" class="btn-ghost" onclick="applyPreset(0)">초기화</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      ${sideHtml("a", c.sideA, stateA, "")}
+      ${sideHtml("b", c.sideB, stateB, c.komiB ? "<small style='color:#b91c1c;'>(덤 +1.5)</small>" : "")}
+    </div>`;
+}
+
+function downloadPng() {
+  const c = CFG[game];
+  const { sA, sB, diff } = calcScores();
+  const verdict = diff > 0 ? c.sideA + " +" + diff + "점 우세" : diff < 0 ? c.sideB + " +" + Math.abs(diff) + "점 우세" : "균형 (동점)";
+  const W = 1080, H = 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#0f172a"); g.addColorStop(1, "#1e293b");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 6; ctx.strokeRect(44, 44, W-88, H-88);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fbbf24"; ctx.font = "700 28px sans-serif";
+  ctx.fillText("NOTOPENED GO-CHESS MATERIAL REPORT", W/2, 145);
+  ctx.fillStyle = "#ffffff"; ctx.font = "800 54px sans-serif";
+  ctx.fillText(c.name + " 형세 분석", W/2, 230);
+
+  ctx.fillStyle = "#93c5fd"; ctx.font = "800 46px sans-serif";
+  ctx.fillText(verdict, W/2, 340);
+
+  // Side boxes
+  [[c.sideA, sA + "점", "#22c55e", 110], [c.sideB, sB + "점", "#ef4444", 560]].forEach(b => {
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(b[3], 420, 410, 210);
+    ctx.fillStyle = b[2]; ctx.font = "700 30px sans-serif";
+    ctx.fillText(b[0], b[3] + 205, 490);
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 72px sans-serif";
+    ctx.fillText(b[1], b[3] + 205, 580);
+  });
+
+  // Piece breakdown
+  ctx.textAlign = "left";
+  let y = 730;
+  c.pieces.forEach(p => {
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "700 30px sans-serif";
+    ctx.fillText(p.label + " (" + p.val + "점)", 120, y);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillText((stateA[p.id] || 0) + "개  vs  " + (stateB[p.id] || 0) + "개", W - 120, y);
+    ctx.textAlign = "left";
+    y += 72;
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#94a3b8"; ctx.font = "500 24px sans-serif";
+  ctx.fillText("notopened.com/go-chess/tools/material-calculator/", W/2, 1255);
+  const a = document.createElement("a");
+  a.download = "notopened-material-" + game + ".png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+}
+
+setGame("janggi");
+</script>
+</body>
+</html>

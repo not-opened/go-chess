@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>9×9 바둑 사활·맥점 트레이너 (50문제) | NotOpened 장기·체스·바둑</title>
+  <meta name="description" content="입문 단수 따내기부터 귀 2의 1 사활·장문·실전 맥점까지 50문제를 9×9 SVG 바둑판에서 직접 착수하며 풀고 1080×1350 리포트 PNG로 저장하세요.">
+  <link rel="canonical" href="https://notopened.com/go-chess/tools/go-9x9-life-death/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="9×9 바둑 사활·맥점 트레이너 (50문제)">
+  <meta property="og:description" content="5단계 50문제 바둑 사활·맥점 트레이너, 9×9 SVG 바둑판 직접 착수 &amp; PNG 리포트 저장.">
+  <meta property="og:url" content="https://notopened.com/go-chess/tools/go-9x9-life-death/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-go-9x9-tsumego.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="9×9 바둑 사활·맥점 트레이너 (50문제)">
+  <meta name="twitter:description" content="5단계 50문제 바둑 사활·맥점 트레이너, 9×9 SVG 바둑판 직접 착수 &amp; PNG 리포트 저장.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-go-9x9-tsumego.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "9×9 바둑 사활·맥점 트레이너 (50문제)", "headline": "입문~실전 5단계 50문제 · 9×9 SVG 바둑판 직접 착수 · 급소 힌트 & PNG 리포트", "description": "입문 단수 따내기부터 귀 2의 1 사활, 장문, 실전 맥점까지 50개 문제를 9×9 SVG 바둑판에서 직접 착수하며 훈련하는 무료 바둑 사활 웹앱입니다.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/go-chess/tools/go-9x9-life-death/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "9×9 바둑 사활·맥점 트레이너는 총 몇 문제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "입문 10문제, 초급 10문제, 중급 10문제, 고급 10문제, 실전 맥점 10문제로 총 50문제가 수록되어 있습니다."}}, {"@type": "Question", "name": "바둑판 위에서 직접 돌을 놓아볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 9×9 SVG 바둑판의 교차점을 클릭하면 흑돌이 즉시 착수되며 정답·오답 판정과 상세 해설을 바로 확인할 수 있습니다."}}, {"@type": "Question", "name": "정답을 모를 때 힌트를 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '급소 힌트 보기' 버튼을 누르면 각 문제의 핵심 격언과 방향 힌트를 확인할 수 있으며, '정답 위치 표시'로 바로 학습할 수도 있습니다."}}, {"@type": "Question", "name": "푼 문제 기록과 리포트는 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 해결한 문제 목록은 브라우저 로컬 저장소에 자동 보관되며 1080×1350 바둑 사활 리포트 PNG 이미지로 저장할 수 있습니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:12px; font-size:0.88rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:960px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+    .pill { padding:8px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.88rem; font-weight:700; }
+    .pill.active { background:#92400e; color:#fff; border-color:#92400e; }
+    .arena { display:grid; grid-template-columns:minmax(280px,430px) 1fr; gap:20px; align-items:start; margin:14px 0 20px; }
+    @media (max-width:760px) { .arena { grid-template-columns:1fr; } }
+    .board-card { background:#deb068; border:3px solid #78350f; border-radius:12px; padding:10px; box-shadow:0 8px 24px rgba(120,53,15,0.16); }
+    .board-card svg { width:100%; height:auto; display:block; cursor:pointer; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; }
+    .status { padding:12px 14px; border-radius:10px; font-weight:700; margin-bottom:12px; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; }
+    .status.ok { background:#f0fdf4; color:#15803d; border-color:#86efac; }
+    .status.bad { background:#fef2f2; color:#b91c1c; border-color:#fecaca; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .btn { padding:9px 13px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font-weight:700; font-size:0.86rem; cursor:pointer; }
+    .btn-primary { background:#92400e; color:#fff; border-color:#92400e; }
+    .btn-gold { background:#d97706; color:#fff; border-color:#d97706; }
+    .hint-box { padding:11px 13px; border-radius:9px; background:#fffbeb; border:1px solid #fcd34d; color:#78350f; font-size:0.88rem; margin-top:10px; display:none; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:960px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  </style>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "go-chess", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "tools", "item": "https://notopened.com/go-chess/tools/"}, {"@type": "ListItem", "position": 4, "name": "9×9 바둑 사활·맥점 트레이너 (50문제) | NotOpened 장기·체스·바둑", "item": "https://notopened.com/go-chess/tools/go-9x9-life-death/"}]}
+</script>
+
+<style id="v5-print-style">
+@media print {
+  nav, .topbar, .nav-links, .controls, .move-btns, .cta-box, button { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .card, .item-card, .hub-card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+  a { color: #000000 !important; text-decoration: underline !important; }
+}
+</style>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/hub/">NotOpened 장기·체스·바둑</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>9&times;9 바둑 사활·맥점 트레이너 (50문제)</h1>
+      <div class="meta-row">입문 10 · 초급 10 · 중급 10 · 고급 10 · 실전 10 &middot; 9&times;9 SVG 바둑판 직접 착수 &amp; 1080&times;1350 PNG 저장</div>
+      <div class="pill-row" id="lv-bar">
+        <button type="button" class="pill active" onclick="setLv('전체', this)">전체 (50)</button>
+        <button type="button" class="pill" onclick="setLv('입문', this)">입문 (10)</button>
+        <button type="button" class="pill" onclick="setLv('초급', this)">초급 (10)</button>
+        <button type="button" class="pill" onclick="setLv('중급', this)">중급 (10)</button>
+        <button type="button" class="pill" onclick="setLv('고급', this)">고급 (10)</button>
+        <button type="button" class="pill" onclick="setLv('실전', this)">실전 (10)</button>
+      </div>
+      <div class="arena">
+        <div class="board-card" id="go-board"></div>
+        <div class="panel">
+          <div style="font-size:0.86rem;color:#475569;margin-bottom:4px;" id="p-progress"></div>
+          <div style="font-size:1.15rem;font-weight:800;margin-bottom:6px;" id="p-title"></div>
+          <div class="status" id="p-status"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="prevP()">◀ 이전</button>
+            <button type="button" class="btn btn-primary" onclick="nextP()">다음 문제 ▶</button>
+            <button type="button" class="btn" onclick="showHint()">급소 힌트</button>
+            <button type="button" class="btn" onclick="revealAns()">정답 보기</button>
+            <button type="button" class="btn btn-gold" onclick="downloadReport()">PNG 리포트</button>
+          </div>
+          <div class="hint-box" id="p-hint"></div>
+        </div>
+      </div>
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>9×9 바둑 사활·맥점 트레이너는 총 몇 문제인가요?</dt>
+      <dd>입문 10문제, 초급 10문제, 중급 10문제, 고급 10문제, 실전 맥점 10문제로 총 50문제가 수록되어 있습니다.</dd>
+      <dt>바둑판 위에서 직접 돌을 놓아볼 수 있나요?</dt>
+      <dd>네. 9×9 SVG 바둑판의 교차점을 클릭하면 흑돌이 즉시 착수되며 정답·오답 판정과 상세 해설을 바로 확인할 수 있습니다.</dd>
+      <dt>정답을 모를 때 힌트를 볼 수 있나요?</dt>
+      <dd>네. '급소 힌트 보기' 버튼을 누르면 각 문제의 핵심 격언과 방향 힌트를 확인할 수 있으며, '정답 위치 표시'로 바로 학습할 수도 있습니다.</dd>
+      <dt>푼 문제 기록과 리포트는 저장되나요?</dt>
+      <dd>네. 해결한 문제 목록은 브라우저 로컬 저장소에 자동 보관되며 1080×1350 바둑 사활 리포트 PNG 이미지로 저장할 수 있습니다.</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스·바둑.</span>
+    <div><a href="/go-chess/hub/">통합 허브</a> &middot; <a href="/go-chess/tools/chess-kp-endgame/">체스 킹+폰 AI</a> &middot; <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a></div>
+  </footer>
+<script>
+const PUZZLES = [{"id": "go01", "lv": "입문", "title": "입문 1. 단수 따내기 (5선 5열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[3, 4], [4, 3], [5, 4]], "w": [[4, 4]], "ans": [4, 5], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(5,5)의 마지막 활로인 (5,6)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go02", "lv": "입문", "title": "입문 2. 단수 따내기 (4선 4열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[2, 3], [3, 2], [4, 3]], "w": [[3, 3]], "ans": [3, 4], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(4,4)의 마지막 활로인 (4,5)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go03", "lv": "입문", "title": "입문 3. 단수 따내기 (6선 6열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[4, 5], [5, 4], [6, 5]], "w": [[5, 5]], "ans": [5, 6], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(6,6)의 마지막 활로인 (6,7)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go04", "lv": "입문", "title": "입문 4. 단수 따내기 (3선 5열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[1, 4], [2, 3], [3, 4]], "w": [[2, 4]], "ans": [2, 5], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(3,5)의 마지막 활로인 (3,6)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go05", "lv": "입문", "title": "입문 5. 단수 따내기 (7선 5열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[5, 4], [6, 3], [7, 4]], "w": [[6, 4]], "ans": [6, 5], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(7,5)의 마지막 활로인 (7,6)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go06", "lv": "입문", "title": "입문 6. 단수 따내기 (5선 3열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[3, 2], [4, 1], [5, 2]], "w": [[4, 2]], "ans": [4, 3], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(5,3)의 마지막 활로인 (5,4)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go07", "lv": "입문", "title": "입문 7. 단수 따내기 (5선 7열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[3, 6], [4, 5], [5, 6]], "w": [[4, 6]], "ans": [4, 7], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(5,7)의 마지막 활로인 (5,8)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go08", "lv": "입문", "title": "입문 8. 단수 따내기 (3선 3열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[1, 2], [2, 1], [3, 2]], "w": [[2, 2]], "ans": [2, 3], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(3,3)의 마지막 활로인 (3,4)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go09", "lv": "입문", "title": "입문 9. 단수 따내기 (7선 7열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[5, 6], [6, 5], [7, 6]], "w": [[6, 6]], "ans": [6, 7], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(7,7)의 마지막 활로인 (7,8)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go10", "lv": "입문", "title": "입문 10. 단수 따내기 (4선 6열)", "goal": "흑선: 활로가 1개 남은 백 돌을 즉시 따내세요.", "b": [[2, 5], [3, 4], [4, 5]], "w": [[3, 5]], "ans": [3, 6], "hint": "백 돌의 상·하·좌가 모두 막혀 있습니다. 열려 있는 마지막 활로를 막으세요.", "exp": "백 돌(4,6)의 마지막 활로인 (4,7)에 착수해 깔끔하게 따내는 단수 기본형입니다."}, {"id": "go11", "lv": "초급", "title": "초급 1. 변 두 집 만들기 급소", "goal": "흑선: 백에 포위된 변 흑 돌을 두 집 내어 살리세요.", "b": [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [8, 1], [8, 5]], "w": [[6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [7, 0], [7, 6], [8, 0], [8, 6]], "ans": [8, 3], "hint": "내부 3칸 공간의 한가운데(중앙 급소)를 차지해야 완벽한 두 집이 납니다.", "exp": "3칸 빈 공간의 중앙 급소를 차지하면 양쪽에 독립된 두 집이 생겨 백이 어느 쪽으로 와도 완생입니다."}, {"id": "go12", "lv": "초급", "title": "초급 2. 변 두 집 만들기 급소", "goal": "흑선: 백에 포위된 변 흑 돌을 두 집 내어 살리세요.", "b": [[7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [8, 2], [8, 6]], "w": [[6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [7, 1], [7, 7], [8, 1], [8, 7]], "ans": [8, 4], "hint": "내부 3칸 공간의 한가운데(중앙 급소)를 차지해야 완벽한 두 집이 납니다.", "exp": "3칸 빈 공간의 중앙 급소를 차지하면 양쪽에 독립된 두 집이 생겨 백이 어느 쪽으로 와도 완생입니다."}, {"id": "go13", "lv": "초급", "title": "초급 3. 변 두 집 만들기 급소", "goal": "흑선: 백에 포위된 변 흑 돌을 두 집 내어 살리세요.", "b": [[7, 3], [7, 4], [7, 5], [7, 6], [7, 7], [8, 3], [8, 7]], "w": [[6, 3], [6, 4], [6, 5], [6, 6], [6, 7], [7, 2], [7, 8], [8, 2], [8, 8]], "ans": [8, 5], "hint": "내부 3칸 공간의 한가운데(중앙 급소)를 차지해야 완벽한 두 집이 납니다.", "exp": "3칸 빈 공간의 중앙 급소를 차지하면 양쪽에 독립된 두 집이 생겨 백이 어느 쪽으로 와도 완생입니다."}, {"id": "go14", "lv": "초급", "title": "초급 4. 변 두 집 만들기 급소", "goal": "흑선: 백에 포위된 변 흑 돌을 두 집 내어 살리세요.", "b": [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [8, 1], [8, 5]], "w": [[6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [7, 0], [7, 6], [8, 0], [8, 6]], "ans": [8, 3], "hint": "내부 3칸 공간의 한가운데(중앙 급소)를 차지해야 완벽한 두 집이 납니다.", "exp": "3칸 빈 공간의 중앙 급소를 차지하면 양쪽에 독립된 두 집이 생겨 백이 어느 쪽으로 와도 완생입니다."}, {"id": "go15", "lv": "초급", "title": "초급 5. 변 두 집 만들기 급소", "goal": "흑선: 백에 포위된 변 흑 돌을 두 집 내어 살리세요.", "b": [[7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [8, 2], [8, 6]], "w": [[6, 2], [6, 3], [6, 4], [6, 5], [6, 6], [7, 1], [7, 7], [8, 1], [8, 7]], "ans": [8, 4], "hint": "내부 3칸 공간의 한가운데(중앙 급소)를 차지해야 완벽한 두 집이 납니다.", "exp": "3칸 빈 공간의 중앙 급소를 차지하면 양쪽에 독립된 두 집이 생겨 백이 어느 쪽으로 와도 완생입니다."}, {"id": "go16", "lv": "초급", "title": "초급 6. 변 치중(치받기) 사활", "goal": "흑선: 백의 궁도 한가운데에 치중해 두 집을 없애세요.", "b": [[0, 2], [0, 8], [1, 2], [1, 8], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7]], "w": [[0, 3], [0, 7], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7]], "ans": [0, 5], "hint": "상대의 급소는 나의 급소! 백 3궁의 중앙에 직접 치중하세요.", "exp": "백 3궁의 중앙 급소에 흑이 먼저 치중하면 백은 한 집밖에 만들지 못해 잡히게 됩니다."}, {"id": "go17", "lv": "초급", "title": "초급 7. 변 치중(치받기) 사활", "goal": "흑선: 백의 궁도 한가운데에 치중해 두 집을 없애세요.", "b": [[0, 0], [0, 6], [1, 0], [1, 6], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5]], "w": [[0, 1], [0, 5], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "ans": [0, 3], "hint": "상대의 급소는 나의 급소! 백 3궁의 중앙에 직접 치중하세요.", "exp": "백 3궁의 중앙 급소에 흑이 먼저 치중하면 백은 한 집밖에 만들지 못해 잡히게 됩니다."}, {"id": "go18", "lv": "초급", "title": "초급 8. 변 치중(치받기) 사활", "goal": "흑선: 백의 궁도 한가운데에 치중해 두 집을 없애세요.", "b": [[0, 1], [0, 7], [1, 1], [1, 7], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6]], "w": [[0, 2], [0, 6], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6]], "ans": [0, 4], "hint": "상대의 급소는 나의 급소! 백 3궁의 중앙에 직접 치중하세요.", "exp": "백 3궁의 중앙 급소에 흑이 먼저 치중하면 백은 한 집밖에 만들지 못해 잡히게 됩니다."}, {"id": "go19", "lv": "초급", "title": "초급 9. 변 치중(치받기) 사활", "goal": "흑선: 백의 궁도 한가운데에 치중해 두 집을 없애세요.", "b": [[0, 2], [0, 8], [1, 2], [1, 8], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7]], "w": [[0, 3], [0, 7], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7]], "ans": [0, 5], "hint": "상대의 급소는 나의 급소! 백 3궁의 중앙에 직접 치중하세요.", "exp": "백 3궁의 중앙 급소에 흑이 먼저 치중하면 백은 한 집밖에 만들지 못해 잡히게 됩니다."}, {"id": "go20", "lv": "초급", "title": "초급 10. 변 치중(치받기) 사활", "goal": "흑선: 백의 궁도 한가운데에 치중해 두 집을 없애세요.", "b": [[0, 0], [0, 6], [1, 0], [1, 6], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5]], "w": [[0, 1], [0, 5], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "ans": [0, 3], "hint": "상대의 급소는 나의 급소! 백 3궁의 중앙에 직접 치중하세요.", "exp": "백 3궁의 중앙 급소에 흑이 먼저 치중하면 백은 한 집밖에 만들지 못해 잡히게 됩니다."}, {"id": "go21", "lv": "중급", "title": "중급 1. 귀 2의 1 치중 급소", "goal": "흑선: 귀 백 집 모양의 급소(2의 1)를 찔러 잡으세요.", "b": [[0, 3], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3]], "w": [[0, 2], [1, 0], [1, 2]], "ans": [1, 1], "hint": "바둑 격언 '귀의 급소는 2의 1'을 떠올려 보세요.", "exp": "귀의 2의 1 자리에 치중하면 백의 안형이 단번에 무너져 옥집이 되며 잡힙니다."}, {"id": "go22", "lv": "중급", "title": "중급 2. 중앙 호구 연결 맥점", "goal": "흑선: 4점이 끊기지 않도록 중앙 급소에 단단히 연결하세요.", "b": [[3, 3], [4, 2], [4, 4], [5, 3]], "w": [[3, 4], [4, 5], [5, 4]], "ans": [4, 3], "hint": "백이 들어오면 양단수가 되는 정중앙 자리를 먼저 메우세요.", "exp": "중앙 급소에 이어두면 흑 4점이 철벽처럼 연결되며 백의 침투를 원천 차단합니다."}, {"id": "go23", "lv": "중급", "title": "중급 3. 귀 2의 1 치중 급소", "goal": "흑선: 귀 백 집 모양의 급소(2의 1)를 찔러 잡으세요.", "b": [[0, 3], [1, 3], [2, 0], [2, 1], [2, 2], [2, 3]], "w": [[0, 2], [1, 0], [1, 2]], "ans": [1, 1], "hint": "바둑 격언 '귀의 급소는 2의 1'을 떠올려 보세요.", "exp": "귀의 2의 1 자리에 치중하면 백의 안형이 단번에 무너져 옥집이 되며 잡힙니다."}, {"id": "go24", "lv": "중급", "title": "중급 4. 중앙 호구 연결 맥점", "goal": "흑선: 4점이 끊기지 않도록 중앙 급소에 단단히 연결하세요.", "b": [[4, 3], [5, 2], [5, 4], [6, 3]], "w": [[4, 4], [5, 5], [6, 4]], "ans": [5, 3], "hint": "백이 들어오면 양단수가 되는 정중앙 자리를 먼저 메우세요.", "exp": "중앙 급소에 이어두면 흑 4점이 철벽처럼 연결되며 백의 침투를 원천 차단합니다."}, {"id": "go25", "lv": "중급", "title": "중급 5. 귀 2의 1 치중 급소", "goal": "흑선: 귀 백 집 모양의 급소(2의 1)를 찔러 잡으세요.", "b": [[0, 5], [1, 5], [2, 5], [2, 6], [2, 7], [2, 8]], "w": [[0, 6], [1, 6], [1, 8]], "ans": [1, 7], "hint": "바둑 격언 '귀의 급소는 2의 1'을 떠올려 보세요.", "exp": "귀의 2의 1 자리에 치중하면 백의 안형이 단번에 무너져 옥집이 되며 잡힙니다."}, {"id": "go26", "lv": "중급", "title": "중급 6. 중앙 호구 연결 맥점", "goal": "흑선: 4점이 끊기지 않도록 중앙 급소에 단단히 연결하세요.", "b": [[5, 3], [6, 2], [6, 4], [7, 3]], "w": [[5, 4], [6, 5], [7, 4]], "ans": [6, 3], "hint": "백이 들어오면 양단수가 되는 정중앙 자리를 먼저 메우세요.", "exp": "중앙 급소에 이어두면 흑 4점이 철벽처럼 연결되며 백의 침투를 원천 차단합니다."}, {"id": "go27", "lv": "중급", "title": "중급 7. 귀 2의 1 치중 급소", "goal": "흑선: 귀 백 집 모양의 급소(2의 1)를 찔러 잡으세요.", "b": [[6, 0], [6, 1], [6, 2], [6, 3], [7, 3], [8, 3]], "w": [[7, 0], [7, 2], [8, 2]], "ans": [7, 1], "hint": "바둑 격언 '귀의 급소는 2의 1'을 떠올려 보세요.", "exp": "귀의 2의 1 자리에 치중하면 백의 안형이 단번에 무너져 옥집이 되며 잡힙니다."}, {"id": "go28", "lv": "중급", "title": "중급 8. 중앙 호구 연결 맥점", "goal": "흑선: 4점이 끊기지 않도록 중앙 급소에 단단히 연결하세요.", "b": [[2, 3], [3, 2], [3, 4], [4, 3]], "w": [[2, 4], [3, 5], [4, 4]], "ans": [3, 3], "hint": "백이 들어오면 양단수가 되는 정중앙 자리를 먼저 메우세요.", "exp": "중앙 급소에 이어두면 흑 4점이 철벽처럼 연결되며 백의 침투를 원천 차단합니다."}, {"id": "go29", "lv": "중급", "title": "중급 9. 귀 2의 1 치중 급소", "goal": "흑선: 귀 백 집 모양의 급소(2의 1)를 찔러 잡으세요.", "b": [[6, 0], [6, 1], [6, 2], [6, 3], [7, 3], [8, 3]], "w": [[7, 0], [7, 2], [8, 2]], "ans": [7, 1], "hint": "바둑 격언 '귀의 급소는 2의 1'을 떠올려 보세요.", "exp": "귀의 2의 1 자리에 치중하면 백의 안형이 단번에 무너져 옥집이 되며 잡힙니다."}, {"id": "go30", "lv": "중급", "title": "중급 10. 중앙 호구 연결 맥점", "goal": "흑선: 4점이 끊기지 않도록 중앙 급소에 단단히 연결하세요.", "b": [[3, 3], [4, 2], [4, 4], [5, 3]], "w": [[3, 4], [4, 5], [5, 4]], "ans": [4, 3], "hint": "백이 들어오면 양단수가 되는 정중앙 자리를 먼저 메우세요.", "exp": "중앙 급소에 이어두면 흑 4점이 철벽처럼 연결되며 백의 침투를 원천 차단합니다."}, {"id": "go31", "lv": "고급", "title": "고급 1. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[2, 2], [2, 4], [3, 1], [3, 5], [4, 2], [4, 3]], "w": [[2, 3], [3, 2], [3, 3]], "ans": [4, 4], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go32", "lv": "고급", "title": "고급 2. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[3, 3], [3, 5], [4, 2], [4, 6], [5, 3], [5, 4]], "w": [[3, 4], [4, 3], [4, 4]], "ans": [5, 5], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go33", "lv": "고급", "title": "고급 3. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[4, 3], [4, 5], [5, 2], [5, 6], [6, 3], [6, 4]], "w": [[4, 4], [5, 3], [5, 4]], "ans": [6, 5], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go34", "lv": "고급", "title": "고급 4. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[1, 4], [1, 6], [2, 3], [2, 7], [3, 4], [3, 5]], "w": [[1, 5], [2, 4], [2, 5]], "ans": [3, 6], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go35", "lv": "고급", "title": "고급 5. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[2, 4], [2, 6], [3, 3], [3, 7], [4, 4], [4, 5]], "w": [[2, 5], [3, 4], [3, 5]], "ans": [4, 6], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go36", "lv": "고급", "title": "고급 6. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[3, 5], [3, 7], [4, 4], [4, 8], [5, 5], [5, 6]], "w": [[3, 6], [4, 5], [4, 6]], "ans": [5, 7], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go37", "lv": "고급", "title": "고급 7. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[4, 5], [4, 7], [5, 4], [5, 8], [6, 5], [6, 6]], "w": [[4, 6], [5, 5], [5, 6]], "ans": [6, 7], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go38", "lv": "고급", "title": "고급 8. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[1, 2], [1, 4], [2, 1], [2, 5], [3, 2], [3, 3]], "w": [[1, 3], [2, 2], [2, 3]], "ans": [3, 4], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go39", "lv": "고급", "title": "고급 9. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[2, 2], [2, 4], [3, 1], [3, 5], [4, 2], [4, 3]], "w": [[2, 3], [3, 2], [3, 3]], "ans": [4, 4], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go40", "lv": "고급", "title": "고급 10. 장문(씌우기) 포위 맥점", "goal": "흑선: 백 3점의 탈출로를 한 수로 봉쇄하는 장문을 씌우세요.", "b": [[3, 3], [3, 5], [4, 2], [4, 6], [5, 3], [5, 4]], "w": [[3, 4], [4, 3], [4, 4]], "ans": [5, 5], "hint": "직접 단수 치기보다 한 칸 띄워 백의 탈출 방향을 감싸 씌우세요.", "exp": "장문(씌우기)으로 탈출구를 막으면 백이 어느 쪽으로 나와도 다음 수에 포위되어 잡힙니다."}, {"id": "go41", "lv": "실전", "title": "실전 1. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[2, 4], [3, 3], [3, 5], [4, 4]], "w": [[2, 5], [3, 4], [3, 6], [4, 5]], "ans": [2, 6], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go42", "lv": "실전", "title": "실전 2. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[3, 2], [4, 1], [4, 3], [5, 2]], "w": [[3, 3], [4, 2], [4, 4], [5, 3]], "ans": [3, 4], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go43", "lv": "실전", "title": "실전 3. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[4, 4], [5, 3], [5, 5], [6, 4]], "w": [[4, 5], [5, 4], [5, 6], [6, 5]], "ans": [4, 6], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go44", "lv": "실전", "title": "실전 4. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[5, 2], [6, 1], [6, 3], [7, 2]], "w": [[5, 3], [6, 2], [6, 4], [7, 3]], "ans": [5, 4], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go45", "lv": "실전", "title": "실전 5. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[1, 4], [2, 3], [2, 5], [3, 4]], "w": [[1, 5], [2, 4], [2, 6], [3, 5]], "ans": [1, 6], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go46", "lv": "실전", "title": "실전 6. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[2, 2], [3, 1], [3, 3], [4, 2]], "w": [[2, 3], [3, 2], [3, 4], [4, 3]], "ans": [2, 4], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go47", "lv": "실전", "title": "실전 7. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[3, 4], [4, 3], [4, 5], [5, 4]], "w": [[3, 5], [4, 4], [4, 6], [5, 5]], "ans": [3, 6], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go48", "lv": "실전", "title": "실전 8. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[4, 2], [5, 1], [5, 3], [6, 2]], "w": [[4, 3], [5, 2], [5, 4], [6, 3]], "ans": [4, 4], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go49", "lv": "실전", "title": "실전 9. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[5, 4], [6, 3], [6, 5], [7, 4]], "w": [[5, 5], [6, 4], [6, 6], [7, 5]], "ans": [5, 6], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}, {"id": "go50", "lv": "실전", "title": "실전 10. 쌍립 끊기·활로 조이기", "goal": "흑선: 백 연결의 급소를 눌러 활로를 조이고 주도권을 잡으세요.", "b": [[1, 2], [2, 1], [2, 3], [3, 2]], "w": [[1, 3], [2, 2], [2, 4], [3, 3]], "ans": [1, 4], "hint": "백 두 돌의 바깥쪽 활로를 동시에 압박하는 자리입니다.", "exp": "실전 전투에서 상대의 연결 맥점을 먼저 제압해 활로를 조이는 고급 수읽기입니다."}];
+const SOLVED_KEY = "notopened.go.tsumego.v1";
+let curLv = "전체";
+let filtered = [...PUZZLES];
+let idx = 0;
+let userMove = null;
+let showAnsMark = false;
+
+function getSolved() {
+  try { return new Set(JSON.parse(localStorage.getItem(SOLVED_KEY) || "[]")); } catch (e) { return new Set(); }
+}
+function markSolved(id) {
+  const s = getSolved(); s.add(id);
+  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...s])); } catch (e) {}
+}
+
+function setLv(lv, btn) {
+  curLv = lv;
+  filtered = lv === "전체" ? [...PUZZLES] : PUZZLES.filter(p => p.lv === lv);
+  idx = 0; userMove = null; showAnsMark = false;
+  if (btn) {
+    document.querySelectorAll("#lv-bar .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  render();
+}
+
+function prevP() { idx = (idx - 1 + filtered.length) % filtered.length; userMove = null; showAnsMark = false; render(); }
+function nextP() { idx = (idx + 1) % filtered.length; userMove = null; showAnsMark = false; render(); }
+
+function showHint() {
+  const p = filtered[idx];
+  const el = document.getElementById("p-hint");
+  el.textContent = "💡 힌트: " + p.hint;
+  el.style.display = "block";
+}
+
+function revealAns() {
+  showAnsMark = true;
+  const p = filtered[idx];
+  const el = document.getElementById("p-hint");
+  el.textContent = "✅ 정답 해설: " + p.exp;
+  el.style.display = "block";
+  renderBoard();
+}
+
+function onPlay(r, c) {
+  const p = filtered[idx];
+  if (p.b.some(s => s[0]===r && s[1]===c) || p.w.some(s => s[0]===r && s[1]===c)) return;
+  userMove = [r, c];
+  const st = document.getElementById("p-status");
+  if (r === p.ans[0] && c === p.ans[1]) {
+    markSolved(p.id);
+    st.className = "status ok";
+    st.textContent = "🎉 정답입니다! " + p.exp;
+  } else {
+    st.className = "status bad";
+    st.textContent = "❌ 아쉽습니다! 다른 급소를 찾아보거나 힌트를 확인해 보세요.";
+  }
+  renderBoard();
+  document.getElementById("p-progress").textContent = `${curLv} ${idx+1} / ${filtered.length} · 누적 해결 ${getSolved().size} / 50`;
+}
+
+function renderBoard() {
+  const p = filtered[idx];
+  const pad = 34, g = 42, W = pad*2 + g*8;
+  let svg = "";
+  for (let i = 0; i < 9; i++) {
+    const pos = pad + i * g;
+    svg += `<line x1="${pos}" y1="${pad}" x2="${pos}" y2="${pad+8*g}" stroke="#451a03" stroke-width="1.5"/>`;
+    svg += `<line x1="${pad}" y1="${pos}" x2="${pad+8*g}" y2="${pos}" stroke="#451a03" stroke-width="1.5"/>`;
+  }
+  for (const [sr, sc] of [[2,2],[2,6],[6,2],[6,6],[4,4]]) {
+    svg += `<circle cx="${pad+sc*g}" cy="${pad+sr*g}" r="4" fill="#451a03"/>`;
+  }
+  for (const [r, c] of p.b) {
+    svg += `<circle cx="${pad+c*g}" cy="${pad+r*g}" r="17" fill="#111827" stroke="#000" stroke-width="1.5"/>`;
+  }
+  for (const [r, c] of p.w) {
+    svg += `<circle cx="${pad+c*g}" cy="${pad+r*g}" r="17" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>`;
+  }
+  if (userMove) {
+    const [r, c] = userMove;
+    const isOk = r === p.ans[0] && c === p.ans[1];
+    svg += `<circle cx="${pad+c*g}" cy="${pad+r*g}" r="17" fill="#111827" stroke="${isOk?'#22c55e':'#ef4444'}" stroke-width="3.5"/>`;
+  }
+  if (showAnsMark) {
+    const [r, c] = p.ans;
+    svg += `<circle cx="${pad+c*g}" cy="${pad+r*g}" r="10" fill="none" stroke="#22c55e" stroke-width="4"/>`;
+  }
+  for (let r = 0; r < 9; r++) {
+    for (let c = 0; c < 9; c++) {
+      svg += `<circle cx="${pad+c*g}" cy="${pad+r*g}" r="18" fill="transparent" onclick="onPlay(${r},${c})"/>`;
+    }
+  }
+  document.getElementById("go-board").innerHTML = `<svg viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
+}
+
+function render() {
+  const p = filtered[idx];
+  document.getElementById("p-progress").textContent = `${curLv} ${idx+1} / ${filtered.length} · 누적 해결 ${getSolved().size} / 50`;
+  document.getElementById("p-title").textContent = p.title;
+  const st = document.getElementById("p-status");
+  st.className = "status"; st.textContent = p.goal;
+  document.getElementById("p-hint").style.display = "none";
+  renderBoard();
+}
+
+function downloadReport() {
+  const solved = getSolved().size;
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#291a0e"); g.addColorStop(1,"#78350f");
+  ctx.fillStyle = g; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 36px sans-serif";
+  ctx.fillText("NotOpened GO-CHESS · TSUMEGO 50", 72, 120);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 62px sans-serif";
+  ctx.fillText("9×9 바둑 사활·맥점 리포트", 72, 220);
+  ctx.fillStyle = "#4ade80"; ctx.font = "bold 110px sans-serif";
+  ctx.fillText(solved + " / 50", 72, 420);
+  ctx.fillStyle = "#fef3c7"; ctx.font = "36px sans-serif";
+  ctx.fillText("완료율 " + Math.round(solved*2) + "% · notopened.com/go-chess", 72, 510);
+  const a = document.createElement("a");
+  a.download = "go-9x9-tsumego-report.png";
+  a.href = cv.toDataURL("image/png"); a.click();
+}
+render();
+</script>
+</body>
+</html>

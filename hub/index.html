@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>장기·체스·바둑 통합 포털 허브 (웹앱 6종 + 가이드 3종) | NotOpened</title>
+  <meta name="description" content="9×9 바둑 사활 50문제, 체스 킹+룩·킹+폰 미니 AI 연습실, 장기 4대 포진 기보 뷰어, 전술 60문제와 전략 가이드를 한곳에서 검색·필터링하세요.">
+  <link rel="canonical" href="https://notopened.com/go-chess/hub/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="장기·체스·바둑 통합 포털 허브">
+  <meta property="og:description" content="인터랙티브 웹앱 6종 + 전략 가이드 3종 실시간 검색·필터 대시보드.">
+  <meta property="og:url" content="https://notopened.com/go-chess/hub/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-go-9x9-tsumego.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="장기·체스·바둑 통합 포털 허브">
+  <meta name="twitter:description" content="인터랙티브 웹앱 6종 + 전략 가이드 3종 실시간 검색·필터 대시보드.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-go-9x9-tsumego.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "NotOpened 장기·체스·바둑 통합 포털 허브", "headline": "바둑 사활 50 · 체스 AI 연습실 2종 · 장기 4대 포진 뷰어 · 전술 60문제 통합 검색 대시보드", "description": "NotOpened 장기·체스·바둑 인터랙티브 웹앱 6종과 전략 가이드 3종을 실시간 검색·종목별 필터·개인 기록 연동으로 한눈에 탐색하세요.", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": "https://notopened.com/go-chess/hub/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "장기·체스·바둑 통합 허브에서 어떤 도구를 이용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "9×9 바둑 사활 50문제, 체스 킹+룩 및 킹+폰 미니 AI 연습실, 장기 4대 포진 기보 뷰어, 전술 트레이너 60문제, 기물 점수 계산기와 핵심 가이드 3종을 한곳에서 검색·필터링할 수 있습니다."}}, {"@type": "Question", "name": "내 연습 기록은 허브에 자동으로 표시되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 브라우저 로컬 저장소에 저장된 바둑 사활 해결 수와 체스 킹+룩 최소 수순 기록이 허브 카드 배지에 실시간으로 연동됩니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; }
+    a { color:var(--accent); text-decoration:none; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:12px; font-size:0.88rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:960px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .search-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .search-bar input { flex:1; min-width:220px; padding:11px 14px; border:1px solid #cbd5e1; border-radius:10px; font-size:0.96rem; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .pill { padding:7px 14px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.86rem; font-weight:700; }
+    .pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .card { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; display:flex; flex-direction:column; justify-content:space-between; }
+    .tag { display:inline-block; font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--soft); color:var(--accent); margin-right:6px; }
+    .prog-tag { display:inline-block; font-size:0.74rem; font-weight:700; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#15803d; }
+    .card h3 { margin:8px 0 6px; font-size:1.04rem; }
+    .card p { margin:0 0 12px; font-size:0.89rem; color:var(--muted); }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:960px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  </style>
+
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "go-chess", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "장기·체스·바둑 통합 포털 허브 (웹앱 6종 + 가이드 3종) | NotOpened", "item": "https://notopened.com/go-chess/hub/"}]}
+</script>
+
+<style id="v5-print-style">
+@media print {
+  nav, .topbar, .nav-links, .controls, .move-btns, .cta-box, button { display: none !important; }
+  body { background: #ffffff !important; color: #000000 !important; }
+  .card, .item-card, .hub-card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+  a { color: #000000 !important; text-decoration: underline !important; }
+}
+</style>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/hub/">NotOpened 장기·체스·바둑</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>장기·체스·바둑 통합 포털 허브</h1>
+      <div class="meta-row">인터랙티브 웹앱 6종 + 전략 가이드 3종 · 실시간 검색 · 내 연습 기록 자동 연동</div>
+      <div class="search-bar">
+        <input type="search" id="hub-q" placeholder="키워드 검색 (예: 바둑, 킹+룩, 원앙마, 기물 계산기...)" oninput="renderHub()">
+      </div>
+      <div class="pill-row" id="hub-tabs">
+        <button type="button" class="pill active" onclick="setF('전체', this)">전체 (9)</button>
+        <button type="button" class="pill" onclick="setF('웹앱', this)">인터랙티브 웹앱 (6)</button>
+        <button type="button" class="pill" onclick="setF('가이드', this)">전략 가이드 (3)</button>
+        <button type="button" class="pill" onclick="setF('체스', this)">체스</button>
+        <button type="button" class="pill" onclick="setF('장기', this)">장기</button>
+        <button type="button" class="pill" onclick="setF('바둑', this)">바둑</button>
+      </div>
+      <div class="card-grid" id="hub-grid"></div>
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>장기·체스·바둑 통합 허브에서 어떤 도구를 이용할 수 있나요?</dt>
+      <dd>9×9 바둑 사활 50문제, 체스 킹+룩 및 킹+폰 미니 AI 연습실, 장기 4대 포진 기보 뷰어, 전술 트레이너 60문제, 기물 점수 계산기와 핵심 가이드 3종을 한곳에서 검색·필터링할 수 있습니다.</dd>
+      <dt>내 연습 기록은 허브에 자동으로 표시되나요?</dt>
+      <dd>네. 브라우저 로컬 저장소에 저장된 바둑 사활 해결 수와 체스 킹+룩 최소 수순 기록이 허브 카드 배지에 실시간으로 연동됩니다.</dd>
+      </dl>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스·바둑.</span>
+    <div><a href="/go-chess/">메인</a> &middot; <a href="/quiz/hub/">퀴즈 허브</a> &middot; <a href="/fortune/hub/">운세 허브</a></div>
+  </footer>
+<script>
+const ITEMS = [{"cat": "바둑", "type": "웹앱", "title": "9×9 바둑 사활·맥점 트레이너 (50문제)", "desc": "입문~실전 5단계 50문제를 9×9 SVG 바둑판에서 직접 착수하며 훈련 + PNG 리포트.", "url": "/go-chess/tools/go-9x9-life-death/", "badgeKey": "go"}, {"cat": "체스", "type": "웹앱", "title": "체스 킹+폰(K+P vs K) 미니 AI 연습실", "desc": "핵심 칸·대립·퀸 승진을 대립 수비 흑 킹 AI 상대로 직접 연습.", "url": "/go-chess/tools/chess-kp-endgame/", "badgeKey": ""}, {"cat": "체스", "type": "웹앱", "title": "체스 킹+룩(K+R vs K) 미니 AI 연습실", "desc": "8×8 실전 보드에서 미니 AI 흑 킹을 구석으로 몰아 체크메이트 훈련.", "url": "/go-chess/tools/chess-kr-endgame/", "badgeKey": "kr"}, {"cat": "장기", "type": "웹앱", "title": "장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어", "desc": "9×10 SVG 장기판에서 4대 포진 실전 10수 진행과 매 수 해설·자동 재생.", "url": "/go-chess/tools/janggi-openings-viewer/", "badgeKey": ""}, {"cat": "체스·장기", "type": "웹앱", "title": "전술 트레이너 (60문제 · 체스 30 + 장기 30)", "desc": "체스 FEN 30문제 + 9×10 한국 장기 30문제 전술 훈련 + PNG 저장.", "url": "/go-chess/tactics-trainer/", "badgeKey": ""}, {"cat": "체스·장기", "type": "웹앱", "title": "장기·체스 기물 점수 & 교환 손익 계산기", "desc": "장기 덤 1.5 점수제·체스 기물 가치·실전 교환 프리셋 8종·우세 게이지.", "url": "/go-chess/tools/material-calculator/", "badgeKey": ""}, {"cat": "장기", "type": "가이드", "title": "한국 장기 4대 포진 핵심 가이드", "desc": "원앙마·귀마·면상·양귀마 기본 원리와 상성 완벽 정리.", "url": "/go-chess/guides/janggi-openings-guide/", "badgeKey": ""}, {"cat": "체스", "type": "가이드", "title": "체스 엔드게임 기초 정석 가이드", "desc": "킹+룩, 킹+폰 대립, 룩 엔드게임 필수 원리 해설.", "url": "/go-chess/guides/chess-endgame-basics/", "badgeKey": ""}, {"cat": "체스", "type": "가이드", "title": "체스 핵심 전술 패턴 총정리", "desc": "포크·핀·스큐어·디스커버드 어택 실전 패턴 가이드.", "url": "/go-chess/guides/chess-tactics-patterns/", "badgeKey": ""}];
+let curF = "전체";
+function setF(f, btn) {
+  curF = f;
+  if (btn) { document.querySelectorAll("#hub-tabs .pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
+  renderHub();
+}
+function getBadge(key) {
+  try {
+    if (key === "go") {
+      const n = JSON.parse(localStorage.getItem("notopened.go.tsumego.v1") || "[]").length;
+      if (n > 0) return `<span class="prog-tag">내 기록: ${n}/50 해결</span>`;
+    }
+    if (key === "kr") {
+      const m = JSON.parse(localStorage.getItem("notopened.chess.kr.best.v1") || "{}");
+      const vals = Object.values(m);
+      if (vals.length) return `<span class="prog-tag">최소 ${Math.min(...vals)}수 메이트</span>`;
+    }
+  } catch (e) {}
+  return "";
+}
+function renderHub() {
+  const q = (document.getElementById("hub-q").value || "").trim().toLowerCase();
+  const list = ITEMS.filter(it => {
+    const matchF = curF === "전체" || it.type === curF || it.cat.includes(curF);
+    const matchQ = !q || (it.title + " " + it.desc + " " + it.cat).toLowerCase().includes(q);
+    return matchF && matchQ;
+  });
+  document.getElementById("hub-grid").innerHTML = list.map(it => `
+    <div class="card">
+      <div>
+        <div><span class="tag">${it.cat} · ${it.type}</span>${getBadge(it.badgeKey)}</div>
+        <h3>${it.title}</h3>
+        <p>${it.desc}</p>
+      </div>
+      <a href="${it.url}" style="font-weight:700;font-size:0.9rem;">바로 열기 &rarr;</a>
+    </div>
+  `).join("") || '<p style="color:#475569;">검색 결과가 없습니다.</p>';
+}
+renderHub();
+</script>
+</body>
+</html>

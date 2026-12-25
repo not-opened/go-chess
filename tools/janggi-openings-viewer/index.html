@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어 | NotOpened 장기·체스</title>
+  <meta name="description" content="한국 장기 4대 포진(원앙마·귀마·면상·양귀마)의 초기 배치와 실전 초반 수순을 9×10 SVG 장기판에서 단계별 해설·자동 재생·PNG 카드로 학습하는 무료 기보 뷰어입니다.">
+  <link rel="canonical" href="https://notopened.com/go-chess/tools/janggi-openings-viewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NotOpened">
+  <meta property="og:title" content="장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어">
+  <meta property="og:description" content="9×10 SVG 장기판에서 원앙마·귀마·면상·양귀마 실전 초반 10수 수순과 해설을 재생하는 무료 웹 뷰어.">
+  <meta property="og:url" content="https://notopened.com/go-chess/tools/janggi-openings-viewer/">
+  <meta property="og:image" content="https://notopened.com/go-chess/og/og-janggi-openings-viewer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어">
+  <meta name="twitter:description" content="9×10 SVG 장기판에서 원앙마·귀마·면상·양귀마 실전 초반 10수 수순과 해설을 재생하는 무료 웹 뷰어.">
+  <meta name="twitter:image" content="https://notopened.com/go-chess/og/og-janggi-openings-viewer.png">
+  <!-- PICKLE_INTEGRATION_NOTE: Preserve shared site AdSense (adsbygoogle.js) and Cloudflare Web Analytics beacon from not-opened/go-chess when deploying. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "한국 장기 4대 포진(원앙마·귀마·면상·양귀마) 인터랙티브 기보 뷰어", "headline": "9×10 SVG 장기판에서 원앙마·귀마·면상·양귀마 4대 포진 실전 초반 수순과 해설을 한눈에", "description": "한국 장기 4대 포진(원앙마, 귀마, 면상, 양귀마)의 초기 상마 배치와 실전 10수 전개 수순을 9×10 SVG 장기판 위에서 단계별·자동 재생으로 학습하는 무료 기보 뷰어입니다.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "ko", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://notopened.com/go-chess/tools/janggi-openings-viewer/", "publisher": {"@type": "Organization", "name": "NotOpened", "url": "https://notopened.com/go-chess/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "한국 장기의 4대 기본 포진(차림)은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "상(象)과 마(馬)의 초기 배치에 따라 원앙마(좌상마·우귀마 또는 좌귀마·우상마), 귀마(양쪽 모두 안쪽 마 배치 변형 포함 기본 귀마), 면상(양상이 중앙을 향함), 양귀마(양쪽 마가 모두 안쪽 3·7열에 배치)의 4대 포진으로 나뉩니다."}}, {"@type": "Question", "name": "입문자에게 가장 추천하는 장기 포진은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "귀마 포진은 중앙 수비와 공격 전환의 균형이 가장 뛰어나 입문자부터 프로 기사까지 가장 널리 사용하는 표준 포진입니다."}}, {"@type": "Question", "name": "원앙마 포진의 강점과 주의할 점은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "원앙마는 중앙 졸·병이 서로 연결되어 두텁고 상대의 면포 공격을 견고히 막아내며 역습력이 뛰어납니다. 다만 초반에 중앙 포·마가 엉키지 않도록 정확한 전개 수순을 익히는 것이 중요합니다."}}, {"@type": "Question", "name": "포진 기보를 자동으로 재생하거나 이미지로 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 자동 재생 버튼으로 9×10 SVG 장기판 위에서 4대 포진의 실전 초반 10수 진행과 매 수 해설을 감상할 수 있으며, 1080×1350 포진 분석 카드 PNG 저장도 지원합니다."}}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#1d4ed8; --soft:#eff6ff; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; line-height:1.7; overflow-x:hidden; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { font-weight:700; font-size:1.05rem; color:var(--text); }
+    .top-nav { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }
+    .top-nav a { color:var(--muted); }
+    main { max-width:960px; margin:24px auto; padding:0 18px 48px; }
+    article { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px; }
+    h1 { font-size:clamp(1.45rem,3.4vw,2rem); margin:0 0 8px; line-height:1.3; }
+    .meta-row { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+    .pill { padding:9px 15px; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; font-size:0.9rem; font-weight:700; color:var(--text); }
+    .pill.active { background:#92400e; color:#fff; border-color:#92400e; }
+    .viewer-grid { display:grid; grid-template-columns:minmax(280px,430px) 1fr; gap:20px; align-items:start; margin:14px 0 22px; }
+    @media (max-width:780px) { .viewer-grid { grid-template-columns:1fr; } }
+    .board-card { background:#d9a662; border:3px solid #78350f; border-radius:12px; padding:10px; box-shadow:0 8px 24px rgba(120,53,15,0.16); }
+    .board-card svg { width:100%; height:auto; display:block; }
+    .panel { border:1px solid var(--border); border-radius:12px; padding:16px; background:#fbfdff; }
+    .ctrl-row { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; }
+    .btn { padding:8px 13px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; cursor:pointer; font-weight:700; font-size:0.86rem; color:var(--text); }
+    .btn-primary { background:#92400e; color:#fff; border-color:#92400e; }
+    .btn-gold { background:#d97706; color:#fff; border-color:#d97706; }
+    .comment-box { background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:14px; margin-bottom:14px; }
+    .comment-title { font-weight:800; color:#78350f; font-size:0.98rem; margin-bottom:4px; }
+    .comment-body { font-size:0.92rem; color:#451a03; margin:0; }
+    .move-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+    .m-chip { padding:5px 9px; border:1px solid #cbd5e1; border-radius:7px; background:#fff; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .m-chip.active { background:#1d4ed8; color:#fff; border-color:#1d4ed8; }
+    .meta-card { background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px 14px; font-size:0.88rem; }
+    .meta-card p { margin:4px 0; }
+    .table-wrap { width:100%; overflow-x:auto; margin:14px 0 20px; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; min-width:520px; }
+    th, td { border:1px solid var(--border); padding:10px 12px; text-align:left; }
+    th { background:#f1f5f9; }
+    h2 { font-size:1.28rem; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    dl.faq dt { font-weight:700; margin-top:14px; }
+    dl.faq dd { margin:5px 0 0; color:#334155; }
+    .site-footer { max-width:960px; margin:0 auto 36px; padding:0 18px; font-size:0.86rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; }
+  
+@media print {
+  .site-header, .top-nav, .site-footer, .pill-row, .btn-row, .ctrl-row, .cta-row, .mode-grid, .month-pills, .filter-pills, button { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  article { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  a { color: #000 !important; text-decoration: underline !important; }
+  table, .panel, .detail-card, .verdict-box, .grade-card, .hero-card, .score-board { break-inside: avoid; page-break-inside: avoid; }
+}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NotOpened", "item": "https://notopened.com/"}, {"@type": "ListItem", "position": 2, "name": "장기·체스", "item": "https://notopened.com/go-chess/"}, {"@type": "ListItem", "position": 3, "name": "장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어", "item": "https://notopened.com/go-chess/tools/janggi-openings-viewer/"}]}</script>
+</head>
+<script defer src="/assets/page-views.js" data-counter="https://notopened-page-views.notopened.workers.dev/count"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/go-chess/">NotOpened 장기·체스</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/go-chess/hub/">통합 허브</a>
+        <a href="/go-chess/tactics-trainer/">전술 60</a>
+        <a href="/go-chess/tools/go-9x9-life-death/">바둑 사활 50</a>
+        <a href="/go-chess/tools/chess-kr-endgame/">킹+룩 AI</a>
+        <a href="/go-chess/tools/chess-kp-endgame/">킹+폰 AI</a>
+        <a href="/go-chess/tools/janggi-openings-viewer/">장기 4대 포진</a>
+        <a href="/go-chess/tools/material-calculator/">기물 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <h1>장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어</h1>
+      <div class="meta-row">9&times;10 SVG 장기판 실시간 렌더링 · 4대 포진 실전 10수 진행 · 자동 재생 &amp; 1080&times;1350 분석 카드 PNG 저장</div>
+
+      <div class="pill-row" id="opening-tabs">
+        <button type="button" class="pill active" onclick="selectOpening('wonangma', this)">1. 원앙마 (鴛鴦馬)</button>
+        <button type="button" class="pill" onclick="selectOpening('gwima', this)">2. 귀마 (歸馬)</button>
+        <button type="button" class="pill" onclick="selectOpening('myeonsang', this)">3. 면상 (面象)</button>
+        <button type="button" class="pill" onclick="selectOpening('yanggwima', this)">4. 양귀마 (兩歸馬)</button>
+      </div>
+
+      <div class="viewer-grid">
+        <div class="board-card" id="janggi-svg-wrap"></div>
+        <div class="panel">
+          <div class="ctrl-row">
+            <button type="button" class="btn" onclick="goStep(0)">⏮ 처음</button>
+            <button type="button" class="btn" onclick="goStep(step-1)">◀ 이전</button>
+            <button type="button" class="btn btn-primary" id="play-btn" onclick="togglePlay()">▶ 자동 재생</button>
+            <button type="button" class="btn" onclick="goStep(step+1)">다음 ▶</button>
+            <button type="button" class="btn" onclick="goStep(currentMoves().length)">끝 ⏭</button>
+            <button type="button" class="btn btn-gold" onclick="downloadCard()">PNG 저장</button>
+          </div>
+          <div class="comment-box">
+            <div class="comment-title" id="c-title">초기 포진 배치</div>
+            <p class="comment-body" id="c-body"></p>
+          </div>
+          <div style="font-size:0.84rem;font-weight:700;color:#475569;margin-bottom:6px;">수순 선택 (클릭 시 이동):</div>
+          <div class="move-chips" id="move-chips"></div>
+          <div class="meta-card" id="opening-meta"></div>
+        </div>
+      </div>
+
+      <h2>한국 장기 4대 포진 한눈에 비교</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>포진명</th><th>초(楚) 상마 배치</th><th>핵심 성향</th><th>장점</th><th>주의할 점</th></tr></thead>
+          <tbody>
+            <tr><td><strong>원앙마</strong></td><td>상-마 / 마-상 (비대칭)</td><td>수비·역습형</td><td>중앙 졸 연결이 탄탄하고 면포 공격 방어 우수</td><td>초반 기물 엉킴 방지를 위한 정확한 수순 필요</td></tr>
+            <tr><td><strong>귀마</strong></td><td>마-상 / 마-상 (표준)</td><td>균형·만능형</td><td>공수 전환이 자연스럽고 실전 변화가 가장 풍부</td><td>상대도 익숙해 중반 정밀한 수읽기 싸움 필수</td></tr>
+            <tr><td><strong>면상</strong></td><td>마-상 / 상-마 (양상 중앙)</td><td>속공·공격형</td><td>양상이 중앙 졸·병을 노려 초반부터 강한 압박</td><td>중앙 수비가 얇아지면 역습에 취약할 수 있음</td></tr>
+            <tr><td><strong>양귀마</strong></td><td>상-마 / 마-상 → 양마 내측</td><td>철벽 수비·후반형</td><td>궁성 앞 방어가 매우 단단해 장기전에 유리</td><td>초반 주도권을 내주기 쉬워 반격 타이밍 중요</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="faq">자주 묻는 질문 (FAQ)</h2>
+      <dl class="faq">
+      <dt>한국 장기의 4대 기본 포진(차림)은 무엇인가요?</dt>
+      <dd>상(象)과 마(馬)의 초기 배치에 따라 원앙마(좌상마·우귀마 또는 좌귀마·우상마), 귀마(양쪽 모두 안쪽 마 배치 변형 포함 기본 귀마), 면상(양상이 중앙을 향함), 양귀마(양쪽 마가 모두 안쪽 3·7열에 배치)의 4대 포진으로 나뉩니다.</dd>
+      <dt>입문자에게 가장 추천하는 장기 포진은 무엇인가요?</dt>
+      <dd>귀마 포진은 중앙 수비와 공격 전환의 균형이 가장 뛰어나 입문자부터 프로 기사까지 가장 널리 사용하는 표준 포진입니다.</dd>
+      <dt>원앙마 포진의 강점과 주의할 점은 무엇인가요?</dt>
+      <dd>원앙마는 중앙 졸·병이 서로 연결되어 두텁고 상대의 면포 공격을 견고히 막아내며 역습력이 뛰어납니다. 다만 초반에 중앙 포·마가 엉키지 않도록 정확한 전개 수순을 익히는 것이 중요합니다.</dd>
+      <dt>포진 기보를 자동으로 재생하거나 이미지로 저장할 수 있나요?</dt>
+      <dd>네. 자동 재생 버튼으로 9×10 SVG 장기판 위에서 4대 포진의 실전 초반 10수 진행과 매 수 해설을 감상할 수 있으며, 1080×1350 포진 분석 카드 PNG 저장도 지원합니다.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 NotOpened 장기·체스.</span>
+    <div><a href="/go-chess/tools/chess-kr-endgame/">체스 킹+룩 AI</a> &middot; <a href="/go-chess/guides/janggi-openings-guide/">장기 포진 가이드</a> &middot; <a href="/go-chess/tactics-trainer/">전술 트레이너</a></div>
+  </footer>
+
+<script>
+// Coordinates: col 0..8 (left to right), row 0..9 (top=Han 0..2, bottom=Cho 7..9)
+function makeBaseBoard(choLayout, hanLayout) {
+  // choLayout/hanLayout: array of 4 chars for cols 1,2,6,7 e.g. ["象","馬","馬","象"]
+  const p = [
+    // Han (red, top)
+    {s:"h",t:"車",r:0,c:0}, {s:"h",t:hanLayout[0],r:0,c:1}, {s:"h",t:hanLayout[1],r:0,c:2},
+    {s:"h",t:"士",r:0,c:3}, {s:"h",t:"士",r:0,c:5},
+    {s:"h",t:hanLayout[2],r:0,c:6}, {s:"h",t:hanLayout[3],r:0,c:7}, {s:"h",t:"車",r:0,c:8},
+    {s:"h",t:"漢",r:1,c:4},
+    {s:"h",t:"包",r:2,c:1}, {s:"h",t:"包",r:2,c:7},
+    {s:"h",t:"兵",r:3,c:0}, {s:"h",t:"兵",r:3,c:2}, {s:"h",t:"兵",r:3,c:4}, {s:"h",t:"兵",r:3,c:6}, {s:"h",t:"兵",r:3,c:8},
+    // Cho (green, bottom)
+    {s:"c",t:"車",r:9,c:0}, {s:"c",t:choLayout[0],r:9,c:1}, {s:"c",t:choLayout[1],r:9,c:2},
+    {s:"c",t:"士",r:9,c:3}, {s:"c",t:"士",r:9,c:5},
+    {s:"c",t:choLayout[2],r:9,c:6}, {s:"c",t:choLayout[3],r:9,c:7}, {s:"c",t:"車",r:9,c:8},
+    {s:"c",t:"楚",r:8,c:4},
+    {s:"c",t:"包",r:7,c:1}, {s:"c",t:"包",r:7,c:7},
+    {s:"c",t:"卒",r:6,c:0}, {s:"c",t:"卒",r:6,c:2}, {s:"c",t:"卒",r:6,c:4}, {s:"c",t:"卒",r:6,c:6}, {s:"c",t:"卒",r:6,c:8}
+  ];
+  return p;
+}
+
+const OPENINGS = {
+  wonangma: {
+    name: "원앙마 포진 (鴛鴦馬)",
+    subtitle: "초(楚) 좌원앙마 vs 한(漢) 귀마 표준 초반 10수",
+    cho: ["象","馬","象","馬"], han: ["馬","象","馬","象"],
+    intro: "초가 왼편을 상-마(귀마), 오른편을 상-마로 배치한 뒤 중앙 졸을 합치고 우마를 중앙으로 진출시켜 두 마가 나란히 서는 원앙마 형태를 구축하는 실전 정석입니다.",
+    strength: "중앙 졸·병 연결력이 매우 단단하고 상대 면포 공격을 완벽히 받아친 뒤 강력한 역습을 노릴 수 있습니다.",
+    matchup: "추천 상성: 귀마·면상 상대로 견고한 카운터 운영에 최적",
+    moves: [
+      { from:[6,4], to:[6,3], label:"1. 초 중앙졸 좌측 합병", note:"중앙 졸을 옆으로 밀어 4열 졸과 합치며 원앙마 진형의 중앙 요새를 준비합니다." },
+      { from:[3,6], to:[3,5], label:"2. 한 7병 중앙 밀기", note:"한도 우측 병을 중앙으로 밀어 차길과 마의 진출 공간을 확보합니다." },
+      { from:[9,2], to:[7,3], label:"3. 초 좌귀마 진출", note:"왼편 귀마가 먼저 올라와 중앙 졸을 든든하게 지킵니다." },
+      { from:[0,6], to:[2,5], label:"4. 한 우귀마 진출", note:"한 역시 우귀마를 올려 중앙 주도권을 맞섭니다." },
+      { from:[7,7], to:[7,4], label:"5. 초 면포 안착", note:"오른쪽 포가 궁성 앞 중앙(면포)으로 이동해 상대 중앙 병을 압박합니다." },
+      { from:[2,1], to:[2,4], label:"6. 한 면포 맞대응", note:"한도 좌포를 중앙에 배치해 면포 대결 구도를 형성합니다." },
+      { from:[9,7], to:[7,6], label:"7. 초 우마 진출 (원앙마 준비)", note:"오른쪽 마가 올라오며 양마가 중앙을 향해 협력하는 원앙마 진형을 갖춥니다." },
+      { from:[0,0], to:[0,1], label:"8. 한 좌차 한 칸 이동", note:"한이 좌차를 측면에서 중앙선 쪽으로 전개할 준비를 합니다." },
+      { from:[6,0], to:[6,1], label:"9. 초 좌변졸 합병 (차길 개방)", note:"좌변 졸을 안쪽으로 밀어 초 좌차의 고속도로를 시원하게 엽니다." },
+      { from:[1,4], to:[0,4], label:"10. 한 안궁 (수비 정비)", note:"한이 궁을 뒤로 내려 면포 공격을 피하고 본격적인 중반전에 돌입합니다." }
+    ]
+  },
+  gwima: {
+    name: "귀마 포진 (歸馬)",
+    subtitle: "초(楚) 표준 귀마 vs 한(漢) 마상(귀마) 실전 정석 10수",
+    cho: ["馬","象","馬","象"], han: ["馬","象","馬","象"],
+    intro: "양쪽 모두 마-상(귀마) 대칭 형태로 출발해 중앙 병·졸을 열고 차길을 빠르게 개방하는 현대 장기 최고 인기 정석입니다.",
+    strength: "공격과 수비의 균형이 가장 이상적이며, 초보자가 장기 기본 감각을 익히기에 가장 좋습니다.",
+    matchup: "추천 상성: 모든 포진을 상대로 무난한 만능 표준 포진",
+    moves: [
+      { from:[6,8], to:[6,7], label:"1. 초 우변졸 안쪽 밀기", note:"우측 차길을 열기 위해 끝졸을 안쪽으로 당기는 가장 교과서적인 첫수입니다." },
+      { from:[3,0], to:[3,1], label:"2. 한 좌변병 안쪽 밀기", note:"한도 대칭으로 좌측 차길을 열어 빠른 전개 속도를 맞춥니다." },
+      { from:[9,6], to:[7,5], label:"3. 초 우귀마 중앙 진출", note:"귀마가 중앙 요충지로 올라와 중앙 졸을 보호하고 공격 준비를 합니다." },
+      { from:[0,2], to:[2,3], label:"4. 한 좌귀마 진출", note:"한의 마가 진출하며 중앙 대치 구도를 형성합니다." },
+      { from:[7,1], to:[7,4], label:"5. 초 좌포 면포 배치", note:"좌포가 중앙으로 넘어와 한의 중앙 병을 직접 압박합니다." },
+      { from:[2,7], to:[2,4], label:"6. 한 우포 면포 응수", note:"한도 면포로 맞서며 중앙 힘겨루기를 이어갑니다." },
+      { from:[9,8], to:[8,8], label:"7. 초 우차 1칸 전진", note:"열린 차길을 통해 우차가 기동 준비를 마칩니다." },
+      { from:[0,0], to:[1,0], label:"8. 한 좌차 1칸 전진", note:"한 좌차도 전진해 차 대 차 기동전 태세를 갖춥니다." },
+      { from:[8,4], to:[9,4], label:"9. 초 안궁 (궁성 수비)", note:"면포 압박에 대비해 궁을 하단 중앙으로 내려 안전을 확보합니다." },
+      { from:[1,4], to:[0,4], label:"10. 한 안궁 완료", note:"양측 모두 안궁을 마치며 균형 잡힌 중반 전투가 시작됩니다." }
+    ]
+  },
+  myeonsang: {
+    name: "면상 포진 (面象)",
+    subtitle: "초(楚) 양면상 속공 vs 한(漢) 귀마 초반 10수",
+    cho: ["馬","象","象","馬"], han: ["馬","象","馬","象"],
+    intro: "양쪽 상(象)이 모두 궁성 안쪽(중앙)을 바라보는 공격 특화 포진입니다. 상이 대각선으로 빠르게 뛰어나가 상대 중앙 병을 직접 타격합니다.",
+    strength: "초반부터 날카로운 중앙 압박과 시원한 기물 교환으로 주도권을 단번에 가져올 수 있습니다.",
+    matchup: "추천 상성: 수비적인 양귀마·안궁 지향 상대를 압박할 때 강력",
+    moves: [
+      { from:[6,4], to:[5,4], label:"1. 초 중앙졸 전진", note:"중앙 졸을 과감히 올려 양면상이 뛰어나갈 통로를 미리 확보합니다." },
+      { from:[3,8], to:[3,7], label:"2. 한 우변병 합병", note:"한은 차길을 열며 안정적으로 응수합니다." },
+      { from:[9,2], to:[6,4], label:"3. 초 좌면상 중앙 도약", note:"면상 포진의 핵심! 상이 중앙 5열로 껑충 뛰어 한의 중앙을 직접 겨냥합니다." },
+      { from:[0,6], to:[2,5], label:"4. 한 우귀마 방어 진출", note:"한은 귀마를 올려 중앙 병을 단단히 보강합니다." },
+      { from:[7,7], to:[7,4], label:"5. 초 우포 면포 합세", note:"면상 뒤에 면포까지 배치해 중앙 화력을 극대화합니다." },
+      { from:[2,1], to:[2,4], label:"6. 한 면포 맞대응", note:"한도 중앙에 포를 세워 맞불을 놓습니다." },
+      { from:[9,6], to:[6,4], label:"7. 초 우면상 진출 대기 (6→4)", note:"실전에서는 좌상 진출 후 우상(6열)은 우측 4열(6,4) 대신 (6,8) 방면으로 전개해 양익을 넓힙니다.", customFrom:[9,6], customTo:[6,8] },
+      { from:[0,8], to:[1,8], label:"8. 한 우차 전진", note:"한은 열린 우측 라인으로 차를 올려 반격을 준비합니다." },
+      { from:[9,0], to:[9,1], label:"9. 초 좌차 중앙 이동", note:"초 좌차가 중앙선으로 합류해 파상공세를 준비합니다." },
+      { from:[1,4], to:[0,4], label:"10. 한 안궁 수비", note:"한의 궁이 뒤로 물러나며 초의 초반 면상 공세를 받아낼 준비를 마칩니다." }
+    ]
+  },
+  yanggwima: {
+    name: "양귀마 포진 (兩歸馬)",
+    subtitle: "초(楚) 철벽 양귀마 vs 한(漢) 면상 초반 10수",
+    cho: ["象","馬","馬","象"], han: ["馬","象","象","馬"],
+    intro: "양쪽 마가 모두 안쪽(3열·7열)에 자리 잡는 극강의 수비형 포진입니다. 궁성 앞 2선 방어가 매우 촘촘해 후반 끝내기 승부에 강합니다.",
+    strength: "상대의 초반 속공과 면포 공격을 완벽하게 흡수하고, 탄탄한 수비 위에서 안정적으로 역전승을 노릴 수 있습니다.",
+    matchup: "추천 상성: 공격적인 면상·속공형 상대의 기세를 꺾는 데 탁월",
+    moves: [
+      { from:[9,2], to:[7,3], label:"1. 초 좌귀마 진출", note:"왼쪽 귀마가 먼저 올라와 좌측 중앙을 철벽처럼 지킵니다." },
+      { from:[3,4], to:[4,4], label:"2. 한 중앙병 전진", note:"면상 포진인 한이 중앙 병을 올려 공격로를 엽니다." },
+      { from:[9,6], to:[7,5], label:"3. 초 우귀마 진출 (양귀마 완성)", note:"오른쪽 귀마까지 나란히 올라오며 양귀마 특유의 견고한 아치형 방어막이 완성됩니다." },
+      { from:[0,2], to:[3,4], label:"4. 한 좌면상 진출", note:"한이 면상을 중앙으로 띄워 압박을 시작합니다." },
+      { from:[8,4], to:[9,4], label:"5. 초 빠른 안궁", note:"양귀마의 정석대로 궁을 빠르게 하단으로 내려 수비를 완성합니다." },
+      { from:[2,7], to:[2,4], label:"6. 한 우포 면포 배치", note:"한이 중앙에 포를 세워 초의 안궁을 겨냥합니다." },
+      { from:[9,3], to:[8,4], label:"7. 초 좌사 중앙 보강", note:"사가 궁성 정중앙(8,4)으로 올라와 포의 공격선을 완벽히 차단합니다." },
+      { from:[0,0], to:[1,0], label:"8. 한 좌차 기동", note:"한이 측면 차를 올려 측면 돌파를 모색합니다." },
+      { from:[6,0], to:[6,1], label:"9. 초 좌변졸 합병", note:"수비를 끝낸 초가 좌측 차길을 열어 반격의 시동을 겁니다." },
+      { from:[1,4], to:[0,4], label:"10. 한 안궁 정비", note:"한도 안궁을 마무리하며 양귀마 대 면상의 본격적인 중반 수싸움이 시작됩니다." }
+    ]
+  }
+};
+
+let curKey = "wonangma";
+let step = 0;
+let playTimer = null;
+
+function currentMoves() { return OPENINGS[curKey].moves; }
+
+function computeBoardAt(n) {
+  const op = OPENINGS[curKey];
+  let pieces = makeBaseBoard(op.cho, op.han);
+  let last = null;
+  for (let i = 0; i < n; i++) {
+    const mv = op.moves[i];
+    const fr = mv.customFrom || mv.from;
+    const to = mv.customTo || mv.to;
+    // Remove captured piece if any
+    pieces = pieces.filter(p => !(p.r === to[0] && p.c === to[1]));
+    const target = pieces.find(p => p.r === fr[0] && p.c === fr[1]);
+    if (target) { target.r = to[0]; target.c = to[1]; }
+    last = [fr, to];
+  }
+  return { pieces, last };
+}
+
+function renderBoardSVG() {
+  const { pieces, last } = computeBoardAt(step);
+  const pad = 34, gw = 44, gh = 44;
+  const W = pad * 2 + gw * 8, H = pad * 2 + gh * 9;
+  let lines = "";
+  for (let c = 0; c < 9; c++) {
+    const x = pad + c * gw;
+    lines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${pad+9*gh}" stroke="#5c3814" stroke-width="1.6"/>`;
+  }
+  for (let r = 0; r < 10; r++) {
+    const y = pad + r * gh;
+    lines += `<line x1="${pad}" y1="${y}" x2="${pad+8*gw}" y2="${y}" stroke="#5c3814" stroke-width="1.6"/>`;
+  }
+  // Palace diagonals
+  const pLines = [
+    [3,0,5,2],[5,0,3,2],[3,7,5,9],[5,7,3,9]
+  ];
+  for (const [c1,r1,c2,r2] of pLines) {
+    lines += `<line x1="${pad+c1*gw}" y1="${pad+r1*gh}" x2="${pad+c2*gw}" y2="${pad+r2*gh}" stroke="#5c3814" stroke-width="1.6"/>`;
+  }
+  // Last move arrow highlight
+  let arrow = "";
+  if (last) {
+    const x1 = pad + last[0][1]*gw, y1 = pad + last[0][0]*gh;
+    const x2 = pad + last[1][1]*gw, y2 = pad + last[1][0]*gh;
+    arrow = `<circle cx="${x1}" cy="${y1}" r="8" fill="rgba(29,78,216,0.35)"/>` +
+            `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d4ed8" stroke-width="4" stroke-dasharray="6,4" opacity="0.8"/>`;
+  }
+  let pSvg = "";
+  for (const p of pieces) {
+    const cx = pad + p.c * gw, cy = pad + p.r * gh;
+    const isKing = p.t === "楚" || p.t === "漢";
+    const rad = isKing ? 19 : (p.t === "卒" || p.t === "兵" || p.t === "士" ? 14 : 16.5);
+    const col = p.s === "c" ? "#166534" : "#b91c1c";
+    const isLastDest = last && last[1][0] === p.r && last[1][1] === p.c;
+    const strokeW = isLastDest ? 3.2 : 2;
+    const strokeCol = isLastDest ? "#1d4ed8" : col;
+    // Octagon path
+    const pts = [];
+    for (let k = 0; k < 8; k++) {
+      const ang = (Math.PI / 8) + k * (Math.PI / 4);
+      pts.push((cx + rad * Math.cos(ang)).toFixed(1) + "," + (cy + rad * Math.sin(ang)).toFixed(1));
+    }
+    pSvg += `<polygon points="${pts.join(" ")}" fill="#fef3c7" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
+    pSvg += `<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="${isKing ? 17 : 14}" font-weight="800" fill="${col}">${p.t}</text>`;
+  }
+  document.getElementById("janggi-svg-wrap").innerHTML =
+    `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한국 장기 9x10 포진 보드">${lines}${arrow}${pSvg}</svg>`;
+}
+
+function renderUI() {
+  const op = OPENINGS[curKey];
+  renderBoardSVG();
+  if (step === 0) {
+    document.getElementById("c-title").textContent = op.name + " — 초기 배치";
+    document.getElementById("c-body").textContent = op.intro;
+  } else {
+    const mv = op.moves[step - 1];
+    document.getElementById("c-title").textContent = mv.label;
+    document.getElementById("c-body").textContent = mv.note;
+  }
+  const chips = document.getElementById("move-chips");
+  chips.innerHTML = `<button type="button" class="m-chip ${step===0?"active":""}" onclick="goStep(0)">초기</button>` +
+    op.moves.map((m, idx) => `<button type="button" class="m-chip ${step===idx+1?"active":""}" onclick="goStep(${idx+1})">${idx+1}수</button>`).join("");
+  document.getElementById("opening-meta").innerHTML =
+    `<p><strong>구성:</strong> ${op.subtitle}</p><p><strong>핵심 강점:</strong> ${op.strength}</p><p><strong>${op.matchup}</strong></p>`;
+}
+
+function selectOpening(key, btn) {
+  stopPlay();
+  curKey = key; step = 0;
+  if (btn) {
+    document.querySelectorAll("#opening-tabs .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  renderUI();
+}
+
+function goStep(n) {
+  const max = currentMoves().length;
+  step = Math.max(0, Math.min(max, n));
+  renderUI();
+}
+
+function stopPlay() {
+  if (playTimer) { clearInterval(playTimer); playTimer = null; }
+  document.getElementById("play-btn").textContent = "▶ 자동 재생";
+}
+
+function togglePlay() {
+  if (playTimer) { stopPlay(); return; }
+  if (step >= currentMoves().length) step = 0;
+  document.getElementById("play-btn").textContent = "⏸ 일시정지";
+  playTimer = setInterval(() => {
+    if (step < currentMoves().length) { step += 1; renderUI(); }
+    else { stopPlay(); }
+  }, 1400);
+}
+
+function downloadCard() {
+  const op = OPENINGS[curKey];
+  const cv = document.createElement("canvas");
+  cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+  g.addColorStop(0, "#291a0e"); g.addColorStop(1, "#78350f");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 34px sans-serif";
+  ctx.fillText("NotOpened GO-CHESS · JANGGI OPENINGS", 72, 110);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 62px sans-serif";
+  ctx.fillText(op.name, 72, 200);
+  ctx.fillStyle = "#fde68a"; ctx.font = "30px sans-serif";
+  ctx.fillText(op.subtitle, 72, 265);
+  ctx.fillStyle = "rgba(255,255,255,0.1)";
+  ctx.fillRect(72, 330, 936, 320);
+  ctx.fillStyle = "#ffffff"; ctx.font = "bold 34px sans-serif";
+  ctx.fillText("현재 수순: " + (step === 0 ? "초기 포진 배치" : op.moves[step-1].label), 108, 400);
+  ctx.fillStyle = "#fef3c7"; ctx.font = "28px sans-serif";
+  const note = step === 0 ? op.intro : op.moves[step-1].note;
+  ctx.fillText(note.slice(0, 34), 108, 470);
+  if (note.length > 34) ctx.fillText(note.slice(34, 68), 108, 515);
+  ctx.fillStyle = "#fcd34d"; ctx.font = "bold 30px sans-serif";
+  ctx.fillText(op.matchup, 108, 600);
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "28px sans-serif";
+  ctx.fillText("notopened.com/go-chess/tools/janggi-openings-viewer/", 72, 1240);
+  const a = document.createElement("a");
+  a.download = "janggi-" + curKey + "-card.png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+}
+
+renderUI();
+</script>
+</body>
+</html>
