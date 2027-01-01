@@ -35,7 +35,7 @@
       "author": { "@type": "Organization", "name": "notopened" },
       "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
       "datePublished": "2026-12-18",
-      "dateModified": "2026-12-24"
+      "dateModified": "2027-01-02"
     },
     {
       "@type": "FAQPage",
@@ -87,19 +87,24 @@ h1, .cb-section > h2, .cb-section h3, .cb-section p, .cb-section li, .cb-faq dt,
 .cb-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 2px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
 .cb-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fffefa; color: var(--green); font-size: .86rem; font-weight: 700; text-decoration: none; }
 .cb-jumps a:hover, .cb-jumps a:focus-visible { border-color: #2f7d54; background: #eef3e8; }
-.cb-table-wrap { margin: 12px 0 6px; }
-.cb-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.cb-table caption { caption-side: top; padding: 0 0 6px; color: var(--muted); font-size: .8rem; text-align: left; }
-.cb-table th, .cb-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.cb-table thead th { background: #eef1e6; font-size: .82rem; color: var(--green); }
-.cb-table tbody th { font-weight: 750; }
-.cb-table tbody tr:last-child th, .cb-table tbody tr:last-child td { border-bottom: 0; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 6px; }
+p.tcap { font-size: .8rem; color: var(--muted); margin: 0 0 6px; word-break: keep-all; }
+table.resp-table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 0; margin: 0; background: #fffefa; border: 1px solid var(--line); }
+table.resp-table th, table.resp-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.resp-table thead th { background: #eef1e6; font-size: .82rem; color: var(--green); }
+table.resp-table tbody th { font-weight: 750; }
+@media (min-width: 641px) {
+  table.resp-table th.nw, table.resp-table td.nw { white-space: nowrap; }
+}
 @media (max-width: 640px) {
-  .cb-table { border: 0; background: transparent; }
-  .cb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .cb-table tbody tr { display: block; margin: 0 0 8px; padding: 8px 11px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; }
-  .cb-table tbody th, .cb-table tbody td { display: block; padding: 3px 0; border: 0; }
-  .cb-table tbody td[data-label]::before { content: attr(data-label) " · "; color: var(--muted); font-size: .78rem; font-weight: 700; }
+  table.resp-table { display: block; width: 100%; border-collapse: separate; border: 0; background: transparent; }
+  table.resp-table thead { display: none; }
+  table.resp-table tbody { display: block; }
+  table.resp-table tr { display: block; margin: 0 0 8px; padding: 8px 11px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; }
+  table.resp-table tbody th { display: block; padding: 3px 0 5px; border: 0; }
+  table.resp-table td { display: block; width: 100%; padding: 6px 0; border: 0; border-bottom: 1px dashed rgba(127,127,127,.3); white-space: normal; }
+  table.resp-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 750; opacity: .72; margin-bottom: 2px; letter-spacing: .01em; }
 }
 .cb-note { margin: 12px 0; padding: 10px 13px; border-left: 4px solid #3d795c; border-radius: 0 10px 10px 0; background: #eef3e8; font-size: .9rem; }
 .cb-list { padding-left: 1.2rem; }
@@ -114,6 +119,7 @@ h1, .cb-section > h2, .cb-section h3, .cb-section p, .cb-section li, .cb-faq dt,
 .cb-next a:hover, .cb-next a:focus-visible { border-color: #2f7d54; background: #f2f7ef; }
 @media (max-width: 520px) { .cb-next { grid-template-columns: 1fr; } }
 </style>
+<meta property="article:modified_time" content="2027-01-02T03:20:00+09:00" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -149,19 +155,19 @@ h1, .cb-section > h2, .cb-section h3, .cb-section p, .cb-section li, .cb-faq dt,
 <section class="cb-section" aria-labelledby="cb-pieces">
   <h2 id="cb-pieces">기물 6종 — 움직이는 길과 값어치</h2>
   <p class="cb-lead">기물은 킹·퀸·룩·비숍·나이트·폰 여섯 종류입니다. 각 기물이 어느 방향으로 몇 칸 갈 수 있는지, 그리고 그 기물을 잃는 것이 얼마만큼 손해인지를 함께 알아 두면 수를 고르는 속도가 달라집니다.</p>
-  <div class="cb-table-wrap">
-    <table class="cb-table">
-      <caption>체스 기물의 움직임과 흔히 쓰는 점수(폰 1점 기준)</caption>
+  <div class="table-wrap">
+    <p class="tcap">표 1. 체스 기물의 움직임과 흔히 쓰는 점수(폰 1점 기준)</p>
+    <table class="resp-table">
       <thead>
         <tr><th scope="col">기물</th><th scope="col">움직임</th><th scope="col">점수</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">킹</th><td data-label="움직임">어느 방향이든 한 칸. 단, 상대 공격이 닿는 칸으로는 갈 수 없음</td><td data-label="점수">점수 없음(잃으면 바로 패배)</td></tr>
-        <tr><th scope="row">퀸</th><td data-label="움직임">가로·세로·대각선 어느 쪽이든 막히지 않는 데까지</td><td data-label="점수">9점</td></tr>
-        <tr><th scope="row">룩</th><td data-label="움직임">가로·세로로 막히지 않는 데까지</td><td data-label="점수">5점</td></tr>
-        <tr><th scope="row">비숍</th><td data-label="움직임">대각선으로 막히지 않는 데까지. 색이 다른 칸으로는 넘어가지 못함</td><td data-label="점수">3점</td></tr>
-        <tr><th scope="row">나이트</th><td data-label="움직임">한 방향으로 두 칸, 옆으로 한 칸(ㄱ자). 기물을 뛰어넘을 수 있음</td><td data-label="점수">3점</td></tr>
-        <tr><th scope="row">폰</th><td data-label="움직임">앞으로 한 칸(첫 이동만 두 칸), 잡을 때는 대각선 한 칸</td><td data-label="점수">1점</td></tr>
+        <tr><th scope="row" class="nw">킹</th><td data-label="움직임">어느 방향이든 한 칸. 단, 상대 공격이 닿는 칸으로는 갈 수 없음</td><td class="nw" data-label="점수">점수 없음(잃으면 바로 패배)</td></tr>
+        <tr><th scope="row" class="nw">퀸</th><td data-label="움직임">가로·세로·대각선 어느 쪽이든 막히지 않는 데까지</td><td class="nw" data-label="점수">9점</td></tr>
+        <tr><th scope="row" class="nw">룩</th><td data-label="움직임">가로·세로로 막히지 않는 데까지</td><td class="nw" data-label="점수">5점</td></tr>
+        <tr><th scope="row" class="nw">비숍</th><td data-label="움직임">대각선으로 막히지 않는 데까지. 색이 다른 칸으로는 넘어가지 못함</td><td class="nw" data-label="점수">3점</td></tr>
+        <tr><th scope="row" class="nw">나이트</th><td data-label="움직임">한 방향으로 두 칸, 옆으로 한 칸(ㄱ자). 기물을 뛰어넘을 수 있음</td><td class="nw" data-label="점수">3점</td></tr>
+        <tr><th scope="row" class="nw">폰</th><td data-label="움직임">앞으로 한 칸(첫 이동만 두 칸), 잡을 때는 대각선 한 칸</td><td class="nw" data-label="점수">1점</td></tr>
       </tbody>
     </table>
   </div>
@@ -214,17 +220,17 @@ h1, .cb-section > h2, .cb-section h3, .cb-section p, .cb-section li, .cb-faq dt,
 <section class="cb-section" aria-labelledby="cb-pattern">
   <h2 id="cb-pattern">자주 나오는 체크메이트 패턴 네 가지</h2>
   <p class="cb-lead">메이트는 매번 새로 만드는 것이 아니라 몇 가지 모양을 알아보는 것입니다. 이 사이트의 체스 문제도 이 네 가지 틀에서 나옵니다.</p>
-  <div class="cb-table-wrap">
-    <table class="cb-table">
-      <caption>메이트 모양과 판에서 먼저 볼 것</caption>
+  <div class="table-wrap">
+    <p class="tcap">표 2. 메이트 모양과 판에서 먼저 볼 것</p>
+    <table class="resp-table">
       <thead>
         <tr><th scope="col">모양</th><th scope="col">생기는 자리</th><th scope="col">먼저 볼 것</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">백랭크 메이트</th><td data-label="자리">킹이 캐슬링한 뒤 앞 폰 세 개에 갇혀 있을 때</td><td data-label="먼저 볼 것">마지막 줄(1번·8번 줄)을 지키는 기물이 있는지, 룩이나 퀸이 그 줄에 들어올 길이 있는지</td></tr>
-        <tr><th scope="row">스모더드 메이트</th><td data-label="자리">킹이 자기 기물에 둘러싸여 도망칸이 없을 때</td><td data-label="먼저 볼 것">나이트가 c7·f7 등에서 줄 수 있는 체크 자리와, 킹 주변 빈칸</td></tr>
-        <tr><th scope="row">퀸과 킹의 메이트</th><td data-label="자리">종반에 퀸 하나만 남았을 때</td><td data-label="먼저 볼 것">킹과 퀸 사이 거리. 퀸을 너무 붙이면 스테일메이트가 됨</td></tr>
-        <tr><th scope="row">두 비숍의 메이트</th><td data-label="자리">대각선 두 줄을 동시에 좁혀 갈 때</td><td data-label="먼저 볼 것">비숍 두 개가 서로 다른 색 칸을 지키며 킹을 구석으로 미는 순서</td></tr>
+        <tr><th scope="row" class="nw">백랭크 메이트</th><td data-label="생기는 자리">킹이 캐슬링한 뒤 앞 폰 세 개에 갇혀 있을 때</td><td data-label="먼저 볼 것">마지막 줄(1번·8번 줄)을 지키는 기물이 있는지, 룩이나 퀸이 그 줄에 들어올 길이 있는지</td></tr>
+        <tr><th scope="row" class="nw">스모더드 메이트</th><td data-label="생기는 자리">킹이 자기 기물에 둘러싸여 도망칸이 없을 때</td><td data-label="먼저 볼 것">나이트가 c7·f7 등에서 줄 수 있는 체크 자리와, 킹 주변 빈칸</td></tr>
+        <tr><th scope="row" class="nw">퀸과 킹의 메이트</th><td data-label="생기는 자리">종반에 퀸 하나만 남았을 때</td><td data-label="먼저 볼 것">킹과 퀸 사이 거리. 퀸을 너무 붙이면 스테일메이트가 됨</td></tr>
+        <tr><th scope="row" class="nw">두 비숍의 메이트</th><td data-label="생기는 자리">대각선 두 줄을 동시에 좁혀 갈 때</td><td data-label="먼저 볼 것">비숍 두 개가 서로 다른 색 칸을 지키며 킹을 구석으로 미는 순서</td></tr>
       </tbody>
     </table>
   </div>

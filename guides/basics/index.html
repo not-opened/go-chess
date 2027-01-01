@@ -35,7 +35,7 @@
       "author": { "@type": "Organization", "name": "notopened" },
       "publisher": { "@type": "Organization", "name": "notopened", "sameAs": "https://www.youtube.com/@notopened" },
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-24"
+      "dateModified": "2027-01-02"
     },
     {
       "@type": "FAQPage",
@@ -87,19 +87,24 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
 .bs-jumps { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 2px; padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
 .bs-jumps a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fffefa; color: var(--green); font-size: .86rem; font-weight: 700; text-decoration: none; }
 .bs-jumps a:hover, .bs-jumps a:focus-visible { border-color: #2f7d54; background: #eef3e8; }
-.bs-table-wrap { margin: 12px 0 6px; }
-.bs-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .88rem; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.bs-table caption { caption-side: top; padding: 0 0 6px; color: var(--muted); font-size: .8rem; text-align: left; }
-.bs-table th, .bs-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.bs-table thead th { background: #eef1e6; font-size: .82rem; color: var(--green); }
-.bs-table tbody th { font-weight: 750; }
-.bs-table tbody tr:last-child th, .bs-table tbody tr:last-child td { border-bottom: 0; }
+.table-wrap { width: 100%; overflow-x: auto; margin: 12px 0 6px; }
+p.tcap { font-size: .8rem; color: var(--muted); margin: 0 0 6px; word-break: keep-all; }
+table.resp-table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 0; margin: 0; background: #fffefa; border: 1px solid var(--line); }
+table.resp-table th, table.resp-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.resp-table thead th { background: #eef1e6; font-size: .82rem; color: var(--green); }
+table.resp-table tbody th { font-weight: 750; }
+@media (min-width: 641px) {
+  table.resp-table th.nw, table.resp-table td.nw { white-space: nowrap; }
+}
 @media (max-width: 640px) {
-  .bs-table { border: 0; background: transparent; }
-  .bs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bs-table tbody tr { display: block; margin: 0 0 8px; padding: 8px 11px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; }
-  .bs-table tbody th, .bs-table tbody td { display: block; padding: 3px 0; border: 0; }
-  .bs-table tbody td[data-label]::before { content: attr(data-label) " · "; color: var(--muted); font-size: .78rem; font-weight: 700; }
+  table.resp-table { display: block; width: 100%; border-collapse: separate; border: 0; background: transparent; }
+  table.resp-table thead { display: none; }
+  table.resp-table tbody { display: block; }
+  table.resp-table tr { display: block; margin: 0 0 8px; padding: 8px 11px; background: #fffefa; border: 1px solid var(--line); border-radius: 12px; }
+  table.resp-table tbody th { display: block; padding: 3px 0 5px; border: 0; }
+  table.resp-table td { display: block; width: 100%; padding: 6px 0; border: 0; border-bottom: 1px dashed rgba(127,127,127,.3); white-space: normal; }
+  table.resp-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 750; opacity: .72; margin-bottom: 2px; letter-spacing: .01em; }
 }
 .bs-note { margin: 12px 0; padding: 10px 13px; border-left: 4px solid #3d795c; border-radius: 0 10px 10px 0; background: #eef3e8; font-size: .9rem; }
 .bs-list { padding-left: 1.2rem; }
@@ -124,6 +129,7 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
 .bs-glance .bs-glance-links a { font-weight: 750; }
 @media (max-width: 430px) { .bs-glance { padding: 12px 13px; } }
 </style>
+<meta property="article:modified_time" content="2027-01-02T03:20:00+09:00" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8827877441685174" crossorigin="anonymous"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2bf72b9207cb4808ae2c8fa004cc5ec0"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -171,19 +177,19 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
 <section class="bs-section" aria-labelledby="bs-diff">
   <h2 id="bs-diff">결정적 차이 — 집 계산인가, 킹·궁 잡기인가</h2>
   <p class="bs-lead">가장 큰 갈림길은 승부가 나는 방식입니다. 바둑은 마지막에 둘러싼 빈 점(집)을 세고, 체스는 상대 킹을 피할 수 없게 만들며, 장기는 상대 궁을 궁성 안에서 외통수로 몰아넣습니다.</p>
-  <div class="bs-table-wrap">
-    <table class="bs-table">
-      <caption>2026-12-17 기준, 세 종목 입문 비교</caption>
+  <div class="table-wrap">
+    <p class="tcap">표 1. 2026-12-17 기준, 세 종목 입문 비교</p>
+    <table class="resp-table">
       <thead>
         <tr><th scope="col">구분</th><th scope="col">바둑</th><th scope="col">체스</th><th scope="col">장기</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">판과 말</th><td data-label="바둑">19×19 교차점(입문은 9×9). 흑·백 돌 하나로 종류가 없음</td><td data-label="체스">8×8 칸. 킹·퀸·룩·비숍·나이트·폰 여섯 종류</td><td data-label="장기">9×10 교차점. 궁·차·포·마·상·사·졸(병) 일곱 종류</td></tr>
-        <tr><th scope="row">이기는 법</th><td data-label="바둑">돌로 둘러싼 빈 교차점(집)을 더 많이 만드는 쪽</td><td data-label="체스">상대 킹이 피할 수 없게 체크메이트</td><td data-label="장기">상대 궁이 피할 수 없게 외통수</td></tr>
-        <tr><th scope="row">게임의 흐름</th><td data-label="바둑">돌을 놓아 영역을 나누고, 살아남은 돌과 집을 마지막에 계산</td><td data-label="체스">기물을 전개해 킹을 공격하고, 잡은 기물의 이득을 메이트로 전환</td><td data-label="장기">포·차·마로 궁성을 압박하고, 막힌 도망칸을 확인해 외통수</td></tr>
-        <tr><th scope="row">선후수</th><td data-label="바둑">흑이 먼저 두고, 백에게 덤(공제 집)을 줌</td><td data-label="체스">백이 먼저 둠</td><td data-label="장기">초(楚)가 먼저 두고 한(漢)이 나중에 둠(추첨·합의로 바꾸기도 함)</td></tr>
-        <tr><th scope="row">무승부·반복</th><td data-label="바둑">반 집 덤으로 무승부가 드묾. 패의 즉시 되따내기 금지, 삼패·장생 반복은 무승부·재대국 처리</td><td data-label="체스">스테일메이트, 반복·50수 규칙, 기물 부족, 합의 무승부</td><td data-label="장기">빅장(궁 마주보기) 미해소, 동일 수 반복·만년장 제한</td></tr>
-        <tr><th scope="row">처음 걸리는 점</th><td data-label="바둑">집 계산이 마지막에야 눈에 보임</td><td data-label="체스">기물마다 움직이는 길이 다름</td><td data-label="장기">포의 넘기 규칙과 궁성·빅장이 낯섦</td></tr>
+        <tr><th scope="row" class="nw">판과 말</th><td data-label="바둑">19×19 교차점(입문은 9×9). 흑·백 돌 하나로 종류가 없음</td><td data-label="체스">8×8 칸. 킹·퀸·룩·비숍·나이트·폰 여섯 종류</td><td data-label="장기">9×10 교차점. 궁·차·포·마·상·사·졸(병) 일곱 종류</td></tr>
+        <tr><th scope="row" class="nw">이기는 법</th><td data-label="바둑">돌로 둘러싼 빈 교차점(집)을 더 많이 만드는 쪽</td><td data-label="체스">상대 킹이 피할 수 없게 체크메이트</td><td data-label="장기">상대 궁이 피할 수 없게 외통수</td></tr>
+        <tr><th scope="row" class="nw">게임의 흐름</th><td data-label="바둑">돌을 놓아 영역을 나누고, 살아남은 돌과 집을 마지막에 계산</td><td data-label="체스">기물을 전개해 킹을 공격하고, 잡은 기물의 이득을 메이트로 전환</td><td data-label="장기">포·차·마로 궁성을 압박하고, 막힌 도망칸을 확인해 외통수</td></tr>
+        <tr><th scope="row" class="nw">선후수</th><td data-label="바둑">흑이 먼저 두고, 백에게 덤(공제 집)을 줌</td><td data-label="체스">백이 먼저 둠</td><td data-label="장기">초(楚)가 먼저 두고 한(漢)이 나중에 둠(추첨·합의로 바꾸기도 함)</td></tr>
+        <tr><th scope="row" class="nw">무승부·반복</th><td data-label="바둑">반 집 덤으로 무승부가 드묾. 패의 즉시 되따내기 금지, 삼패·장생 반복은 무승부·재대국 처리</td><td data-label="체스">스테일메이트, 반복·50수 규칙, 기물 부족, 합의 무승부</td><td data-label="장기">빅장(궁 마주보기) 미해소, 동일 수 반복·만년장 제한</td></tr>
+        <tr><th scope="row" class="nw">처음 걸리는 점</th><td data-label="바둑">집 계산이 마지막에야 눈에 보임</td><td data-label="체스">기물마다 움직이는 길이 다름</td><td data-label="장기">포의 넘기 규칙과 궁성·빅장이 낯섦</td></tr>
       </tbody>
     </table>
   </div>
@@ -210,17 +216,17 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
 <section class="bs-section" aria-labelledby="bs-choose">
   <h2 id="bs-choose">처음 시작하는 사람에게 맞는 종목 고르기</h2>
   <p class="bs-lead">어느 종목이 ‘더 쉽다’고 한 가지로 말하기는 어렵습니다. 내가 어떤 놀이에서 재미를 느끼는지로 고르면 오래 갑니다.</p>
-  <div class="bs-table-wrap">
-    <table class="bs-table">
-      <caption>이런 사람은 이 종목부터</caption>
+  <div class="table-wrap">
+    <p class="tcap">표 2. 이런 사람은 이 종목부터</p>
+    <table class="resp-table">
       <thead>
         <tr><th scope="col">이런 점이 끌린다</th><th scope="col">추천 종목</th><th scope="col">첫 코스</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">규칙을 거의 모른다 · 정해진 자리에서 말을 움직이고 싶다</th><td data-label="추천 종목">장기</td><td data-label="첫 코스"><a href="../../janggi-beginner/">장기 입문 5수</a> → <a href="../../janggi-defense/">내 궁 살리기 5수</a></td></tr>
-        <tr><th scope="row">외울 규칙은 적고, 내 돌로 영역을 만들어 보고 싶다</th><td data-label="추천 종목">바둑</td><td data-label="첫 코스"><a href="../../go-practice/">바둑 공격·수비 10수</a> → 이 사이트의 바둑 19문항</td></tr>
-        <tr><th scope="row">기물 이동을 조금 알고, 체크메이트·전술을 좋아한다</th><td data-label="추천 종목">체스</td><td data-label="첫 코스"><a href="../../chess-practice/">체스 공격·수비 10수</a> → 체크메이트·포크 문제</td></tr>
-        <tr><th scope="row">아이와 함께 짧은 설명으로 시작하고 싶다</th><td data-label="추천 종목">장기 → 바둑</td><td data-label="첫 코스">장기 입문 5수로 ‘내 말 지키기’를 먼저 익힌 뒤 바둑 따내기로</td></tr>
+        <tr><th scope="row">규칙을 거의 모른다 · 정해진 자리에서 말을 움직이고 싶다</th><td class="nw" data-label="추천 종목">장기</td><td data-label="첫 코스"><a href="../../janggi-beginner/">장기 입문 5수</a> → <a href="../../janggi-defense/">내 궁 살리기 5수</a></td></tr>
+        <tr><th scope="row">외울 규칙은 적고, 내 돌로 영역을 만들어 보고 싶다</th><td class="nw" data-label="추천 종목">바둑</td><td data-label="첫 코스"><a href="../../go-practice/">바둑 공격·수비 10수</a> → 이 사이트의 바둑 19문항</td></tr>
+        <tr><th scope="row">기물 이동을 조금 알고, 체크메이트·전술을 좋아한다</th><td class="nw" data-label="추천 종목">체스</td><td data-label="첫 코스"><a href="../../chess-practice/">체스 공격·수비 10수</a> → 체크메이트·포크 문제</td></tr>
+        <tr><th scope="row">아이와 함께 짧은 설명으로 시작하고 싶다</th><td class="nw" data-label="추천 종목">장기 → 바둑</td><td data-label="첫 코스">장기 입문 5수로 ‘내 말 지키기’를 먼저 익힌 뒤 바둑 따내기로</td></tr>
       </tbody>
     </table>
   </div>
@@ -230,18 +236,18 @@ h1, .bs-section > h2, .bs-section h3, .bs-section p, .bs-section li, .bs-faq dt,
 <section class="bs-section" aria-labelledby="bs-puzzle">
   <h2 id="bs-puzzle">한 수 퍼즐과 실전 대국의 차이</h2>
   <p class="bs-lead">이 사이트의 57문항은 실제 대국에서 갈림길이 되는 ‘한 수’만 잘라 놓은 연습입니다. 퍼즐과 실전은 무엇이 같고 무엇이 다를까요?</p>
-  <div class="bs-table-wrap">
-    <table class="bs-table">
-      <caption>한 수 퍼즐 vs 실전 대국</caption>
+  <div class="table-wrap">
+    <p class="tcap">표 3. 한 수 퍼즐 vs 실전 대국</p>
+    <table class="resp-table">
       <thead>
         <tr><th scope="col">구분</th><th scope="col">한 수 퍼즐</th><th scope="col">실전 대국</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">판의 범위</th><td data-label="퍼즐">결론이 나는 국면만 축소판으로 제시</td><td data-label="실전">초반 전개부터 중반 싸움, 종반 계가·메이트까지 한 판 전체</td></tr>
-        <tr><th scope="row">정답의 수</th><td data-label="퍼즐">대개 한 수, 길어도 세 수 안에 결론</td><td data-label="실전">정답이 하나로 정해지지 않고, 여러 후보 중 더 나은 쪽을 고름</td></tr>
-        <tr><th scope="row">상대의 응수</th><td data-label="퍼즐">강제수 위주라 상대 답이 거의 하나로 좁혀짐</td><td data-label="실전">상대도 나를 속이려 하는 여러 선택지를 가짐</td></tr>
-        <tr><th scope="row">실패의 대가</th><td data-label="퍼즐">틀려도 힌트와 해설을 읽고 다시 풀 수 있음</td><td data-label="실전">한 수 실수가 판 전체의 흐름을 바꿈</td></tr>
-        <tr><th scope="row">익히는 것</th><td data-label="퍼즐">전술 패턴과 수읽기 순서</td><td data-label="실전">시간 배분, 기세, 상대의 성향 읽기, 무승부·계가 관리</td></tr>
+        <tr><th scope="row" class="nw">판의 범위</th><td data-label="한 수 퍼즐">결론이 나는 국면만 축소판으로 제시</td><td data-label="실전 대국">초반 전개부터 중반 싸움, 종반 계가·메이트까지 한 판 전체</td></tr>
+        <tr><th scope="row" class="nw">정답의 수</th><td data-label="한 수 퍼즐">대개 한 수, 길어도 세 수 안에 결론</td><td data-label="실전 대국">정답이 하나로 정해지지 않고, 여러 후보 중 더 나은 쪽을 고름</td></tr>
+        <tr><th scope="row" class="nw">상대의 응수</th><td data-label="한 수 퍼즐">강제수 위주라 상대 답이 거의 하나로 좁혀짐</td><td data-label="실전 대국">상대도 나를 속이려 하는 여러 선택지를 가짐</td></tr>
+        <tr><th scope="row" class="nw">실패의 대가</th><td data-label="한 수 퍼즐">틀려도 힌트와 해설을 읽고 다시 풀 수 있음</td><td data-label="실전 대국">한 수 실수가 판 전체의 흐름을 바꿈</td></tr>
+        <tr><th scope="row" class="nw">익히는 것</th><td data-label="한 수 퍼즐">전술 패턴과 수읽기 순서</td><td data-label="실전 대국">시간 배분, 기세, 상대의 성향 읽기, 무승부·계가 관리</td></tr>
       </tbody>
     </table>
   </div>
