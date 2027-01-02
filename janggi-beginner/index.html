@@ -25,6 +25,19 @@
 .static-guide .move-table th,.static-guide .move-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:keep-all}
 .static-guide .move-table th{background:#f3efe2;font-weight:750;white-space:nowrap}
 .static-guide .move-table td:first-child{font-weight:750;white-space:nowrap}
+
+/* 2027-01-03 resp-table 카드형 (<=640px) */
+@media (max-width: 640px) {
+  table.resp-table, table.resp-table.move-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  table.resp-table caption, table.resp-table.move-table caption { display: block; width: 100%; }
+  table.resp-table thead, table.resp-table.move-table thead { display: none; }
+  table.resp-table tbody, table.resp-table.move-table tbody { display: block; }
+  table.resp-table tr, table.resp-table.move-table tr { display: block; border: 1px solid var(--line, var(--border, #e2e8f0)); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: #fffefa; }
+  table.resp-table td, table.resp-table.move-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed rgba(127,127,127,.3); padding: 8px 0; white-space: normal; }
+  table.resp-table td:first-child, table.resp-table.move-table td:first-child { white-space: normal; }
+  table.resp-table td:last-child, table.resp-table.move-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before, table.resp-table.move-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 750; opacity: .72; margin-bottom: 2px; letter-spacing: .01em; }
+}
 </style>
 </head>
 <body>
@@ -159,17 +172,17 @@
   </ol>
   <h3>기물별 핵심 역할·초반 수 비교표</h3>
   <div class="table-wrap">
-  <table class="move-table">
+  <table class="resp-table move-table">
     <caption>일곱 가지 말의 움직임과 초반에 맡는 역할</caption>
     <thead><tr><th scope="col">기물</th><th scope="col">움직임</th><th scope="col">핵심 역할·초반 수</th></tr></thead>
     <tbody>
-      <tr><td>궁</td><td>궁성 안 한 칸. 상대 공격 칸·비장 금지</td><td>궁성에 버티며 지킴. 첫 수에 궁성을 떠나지 않음.</td></tr>
-      <tr><td>사</td><td>궁성 안 한 칸 (대각선 포함)</td><td>궁을 지키는 수비 담당. 궁성 대각선이 장군을 피하는 길이 됨.</td></tr>
-      <tr><td>차</td><td>가로·세로로 거리 제한 없음. 궁성 대각선도 탈 수 있음</td><td>길을 열고 줄을 장악. 입문에서는 길을 여는 수가 정답이 되기 쉬움.</td></tr>
-      <tr><td>포</td><td>다른 말 하나를 넘어 이동·잡기. 포는 넘거나 잡지 못함</td><td>디딤돌이 있어야 움직임. 초반엔 넘을 말이 있는 줄에 둠.</td></tr>
-      <tr><td>마</td><td>직진 한 칸 뒤 대각 한 칸. 첫 길목(멱)이 막히면 불가</td><td>길목이 열려야 뛰는 주력. 초반에 길을 여는 역할.</td></tr>
-      <tr><td>상</td><td>직진 한 칸 뒤 대각 두 칸. 지나는 두 길목이 비어야 함</td><td>판 전체를 다니지만 길목 두 개가 열려 있어야 함.</td></tr>
-      <tr><td>졸·병</td><td>앞·옆 한 칸. 뒤로 못 감. 상대 궁성 안에서는 대각선 앞도 가능</td><td>한 번 나가면 되돌아오지 못함. 길을 열며 나아감.</td></tr>
+      <tr><td data-label="기물">궁</td><td data-label="움직임">궁성 안 한 칸. 상대 공격 칸·비장 금지</td><td data-label="핵심 역할·초반 수">궁성에 버티며 지킴. 첫 수에 궁성을 떠나지 않음.</td></tr>
+      <tr><td data-label="기물">사</td><td data-label="움직임">궁성 안 한 칸 (대각선 포함)</td><td data-label="핵심 역할·초반 수">궁을 지키는 수비 담당. 궁성 대각선이 장군을 피하는 길이 됨.</td></tr>
+      <tr><td data-label="기물">차</td><td data-label="움직임">가로·세로로 거리 제한 없음. 궁성 대각선도 탈 수 있음</td><td data-label="핵심 역할·초반 수">길을 열고 줄을 장악. 입문에서는 길을 여는 수가 정답이 되기 쉬움.</td></tr>
+      <tr><td data-label="기물">포</td><td data-label="움직임">다른 말 하나를 넘어 이동·잡기. 포는 넘거나 잡지 못함</td><td data-label="핵심 역할·초반 수">디딤돌이 있어야 움직임. 초반엔 넘을 말이 있는 줄에 둠.</td></tr>
+      <tr><td data-label="기물">마</td><td data-label="움직임">직진 한 칸 뒤 대각 한 칸. 첫 길목(멱)이 막히면 불가</td><td data-label="핵심 역할·초반 수">길목이 열려야 뛰는 주력. 초반에 길을 여는 역할.</td></tr>
+      <tr><td data-label="기물">상</td><td data-label="움직임">직진 한 칸 뒤 대각 두 칸. 지나는 두 길목이 비어야 함</td><td data-label="핵심 역할·초반 수">판 전체를 다니지만 길목 두 개가 열려 있어야 함.</td></tr>
+      <tr><td data-label="기물">졸·병</td><td data-label="움직임">앞·옆 한 칸. 뒤로 못 감. 상대 궁성 안에서는 대각선 앞도 가능</td><td data-label="핵심 역할·초반 수">한 번 나가면 되돌아오지 못함. 길을 열며 나아감.</td></tr>
     </tbody>
   </table>
   </div>

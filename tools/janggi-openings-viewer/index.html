@@ -92,6 +92,19 @@
 .ko-deep .corner-links a{display:inline-block;padding:7px 12px;border:1px solid var(--border,#e2e8f0);border-radius:999px;font-size:.88rem;font-weight:700;text-decoration:none;}
 .seo50-faq-list{margin:8px 0 0}.seo50-faq-list dt{font-weight:750;margin:14px 0 4px;font-size:1rem}.seo50-faq-list dt:first-child{margin-top:2px}.seo50-faq-list dd{margin:0;opacity:.92;line-height:1.7}
 @media (max-width:640px){.ko-deep table.resp-table{display:block;width:100%;border-collapse:separate}.ko-deep table.resp-table thead{display:none}.ko-deep table.resp-table tbody{display:block}.ko-deep table.resp-table tr{display:block;border:1px solid rgba(127,127,127,.4);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:rgba(127,127,127,.04)}.ko-deep table.resp-table td{display:block;width:100%;border:0;border-bottom:1px dashed rgba(127,127,127,.3);padding:8px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}.ko-deep table.resp-table td:last-child{border-bottom:0}.ko-deep table.resp-table td::before{content:attr(data-label);display:block;font-size:.76em;font-weight:750;opacity:.72;margin-bottom:2px;letter-spacing:.01em}}
+
+/* 2027-01-03 resp-table 카드형 (<=640px) */
+@media (max-width: 640px) {
+  table.resp-table, table.resp-table.move-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  table.resp-table caption, table.resp-table.move-table caption { display: block; width: 100%; }
+  table.resp-table thead, table.resp-table.move-table thead { display: none; }
+  table.resp-table tbody, table.resp-table.move-table tbody { display: block; }
+  table.resp-table tr, table.resp-table.move-table tr { display: block; border: 1px solid var(--line, var(--border, #e2e8f0)); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: #fffefa; }
+  table.resp-table td, table.resp-table.move-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed rgba(127,127,127,.3); padding: 8px 0; white-space: normal; }
+  table.resp-table td:first-child, table.resp-table.move-table td:first-child { white-space: normal; }
+  table.resp-table td:last-child, table.resp-table.move-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before, table.resp-table.move-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 750; opacity: .72; margin-bottom: 2px; letter-spacing: .01em; }
+}
 </style>
   <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "name": "장기 4대 포진(원앙마·귀마·면상·양귀마) 기보 뷰어 | NotOpened 장기·체스", "url": "https://notopened.com/go-chess/tools/janggi-openings-viewer/", "inLanguage": "ko", "dateModified": "2026-12-28", "isPartOf": {"@type": "WebSite", "name": "notopened", "url": "https://notopened.com/"}, "author": {"@type": "Organization", "name": "notopened"}, "publisher": {"@type": "Organization", "name": "notopened"}}
@@ -152,13 +165,13 @@
 
       <h2>한국 장기 4대 포진 한눈에 비교</h2>
       <div class="table-wrap">
-        <table>
+        <table class="resp-table">
           <thead><tr><th>포진명</th><th>초(楚) 상마 배치</th><th>핵심 성향</th><th>장점</th><th>주의할 점</th></tr></thead>
           <tbody>
-            <tr><td><strong>원앙마</strong></td><td>상-마 / 마-상 (비대칭)</td><td>수비·역습형</td><td>중앙 졸 연결이 탄탄하고 면포 공격 방어 우수</td><td>초반 기물 엉킴 방지를 위한 정확한 수순 필요</td></tr>
-            <tr><td><strong>귀마</strong></td><td>마-상 / 마-상 (표준)</td><td>균형·만능형</td><td>공수 전환이 자연스럽고 실전 변화가 가장 풍부</td><td>상대도 익숙해 중반 정밀한 수읽기 싸움 필수</td></tr>
-            <tr><td><strong>면상</strong></td><td>마-상 / 상-마 (양상 중앙)</td><td>속공·공격형</td><td>양상이 중앙 졸·병을 노려 초반부터 강한 압박</td><td>중앙 수비가 얇아지면 역습에 취약할 수 있음</td></tr>
-            <tr><td><strong>양귀마</strong></td><td>상-마 / 마-상 → 양마 내측</td><td>철벽 수비·후반형</td><td>궁성 앞 방어가 매우 단단해 장기전에 유리</td><td>초반 주도권을 내주기 쉬워 반격 타이밍 중요</td></tr>
+            <tr><td data-label="포진명"><strong>원앙마</strong></td><td data-label="초(楚) 상마 배치">상-마 / 마-상 (비대칭)</td><td data-label="핵심 성향">수비·역습형</td><td data-label="장점">중앙 졸 연결이 탄탄하고 면포 공격 방어 우수</td><td data-label="주의할 점">초반 기물 엉킴 방지를 위한 정확한 수순 필요</td></tr>
+            <tr><td data-label="포진명"><strong>귀마</strong></td><td data-label="초(楚) 상마 배치">마-상 / 마-상 (표준)</td><td data-label="핵심 성향">균형·만능형</td><td data-label="장점">공수 전환이 자연스럽고 실전 변화가 가장 풍부</td><td data-label="주의할 점">상대도 익숙해 중반 정밀한 수읽기 싸움 필수</td></tr>
+            <tr><td data-label="포진명"><strong>면상</strong></td><td data-label="초(楚) 상마 배치">마-상 / 상-마 (양상 중앙)</td><td data-label="핵심 성향">속공·공격형</td><td data-label="장점">양상이 중앙 졸·병을 노려 초반부터 강한 압박</td><td data-label="주의할 점">중앙 수비가 얇아지면 역습에 취약할 수 있음</td></tr>
+            <tr><td data-label="포진명"><strong>양귀마</strong></td><td data-label="초(楚) 상마 배치">상-마 / 마-상 → 양마 내측</td><td data-label="핵심 성향">철벽 수비·후반형</td><td data-label="장점">궁성 앞 방어가 매우 단단해 장기전에 유리</td><td data-label="주의할 점">초반 주도권을 내주기 쉬워 반격 타이밍 중요</td></tr>
           </tbody>
         </table>
       </div>

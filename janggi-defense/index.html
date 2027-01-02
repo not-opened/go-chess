@@ -25,6 +25,19 @@
 .static-guide .move-table th,.static-guide .move-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:keep-all}
 .static-guide .move-table th{background:#f3efe2;font-weight:750;white-space:nowrap}
 .static-guide .move-table td:first-child{font-weight:750;white-space:nowrap}
+
+/* 2027-01-03 resp-table 카드형 (<=640px) */
+@media (max-width: 640px) {
+  table.resp-table, table.resp-table.move-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  table.resp-table caption, table.resp-table.move-table caption { display: block; width: 100%; }
+  table.resp-table thead, table.resp-table.move-table thead { display: none; }
+  table.resp-table tbody, table.resp-table.move-table tbody { display: block; }
+  table.resp-table tr, table.resp-table.move-table tr { display: block; border: 1px solid var(--line, var(--border, #e2e8f0)); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: #fffefa; }
+  table.resp-table td, table.resp-table.move-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed rgba(127,127,127,.3); padding: 8px 0; white-space: normal; }
+  table.resp-table td:first-child, table.resp-table.move-table td:first-child { white-space: normal; }
+  table.resp-table td:last-child, table.resp-table.move-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before, table.resp-table.move-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 750; opacity: .72; margin-bottom: 2px; letter-spacing: .01em; }
+}
 </style>
 </head>
 <body>
@@ -146,14 +159,14 @@
   </ol>
   <h3>장군 풀기 네 가지 방법 비교표</h3>
   <div class="table-wrap">
-  <table class="move-table">
+  <table class="resp-table move-table">
     <caption>장군을 푸는 방법과 통하는 장군, 확인할 점</caption>
     <thead><tr><th scope="col">방법</th><th scope="col">통하는 장군</th><th scope="col">확인할 점</th></tr></thead>
     <tbody>
-      <tr><td>피하기</td><td>모든 장군 (차·포·마·사)</td><td>궁성 안에서만 이동. 차·사의 궁성 대각선 공격과 빅장 금지까지 확인.</td></tr>
-      <tr><td>막기</td><td>차·포처럼 줄을 따라 겨누는 장군</td><td>마·상은 건너뛰어 공격하므로 막기 불가. 한 칸만 채워도 차의 줄은 끊김.</td></tr>
-      <tr><td>잡기</td><td>공격하는 말이 내 말에 잡힐 때</td><td>잡은 자리에 남은 내 말이 다른 상대 말의 공격을 받지 않는지 확인.</td></tr>
-      <tr><td>포다리</td><td>포의 장군</td><td>디딤돌이 사라지면 그 줄은 풀리지만, 포가 다른 줄에서 다시 장군을 걸 수 있음.</td></tr>
+      <tr><td data-label="방법">피하기</td><td data-label="통하는 장군">모든 장군 (차·포·마·사)</td><td data-label="확인할 점">궁성 안에서만 이동. 차·사의 궁성 대각선 공격과 빅장 금지까지 확인.</td></tr>
+      <tr><td data-label="방법">막기</td><td data-label="통하는 장군">차·포처럼 줄을 따라 겨누는 장군</td><td data-label="확인할 점">마·상은 건너뛰어 공격하므로 막기 불가. 한 칸만 채워도 차의 줄은 끊김.</td></tr>
+      <tr><td data-label="방법">잡기</td><td data-label="통하는 장군">공격하는 말이 내 말에 잡힐 때</td><td data-label="확인할 점">잡은 자리에 남은 내 말이 다른 상대 말의 공격을 받지 않는지 확인.</td></tr>
+      <tr><td data-label="방법">포다리</td><td data-label="통하는 장군">포의 장군</td><td data-label="확인할 점">디딤돌이 사라지면 그 줄은 풀리지만, 포가 다른 줄에서 다시 장군을 걸 수 있음.</td></tr>
     </tbody>
   </table>
   </div>

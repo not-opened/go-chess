@@ -33,6 +33,19 @@
 .static-guide .move-table th,.static-guide .move-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:keep-all}
 .static-guide .move-table th{background:#f3efe2;font-weight:750;white-space:nowrap}
 .static-guide .move-table td:first-child{font-weight:750;white-space:nowrap}
+
+/* 2027-01-03 resp-table 카드형 (<=640px) */
+@media (max-width: 640px) {
+  table.resp-table, table.resp-table.move-table { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  table.resp-table caption, table.resp-table.move-table caption { display: block; width: 100%; }
+  table.resp-table thead, table.resp-table.move-table thead { display: none; }
+  table.resp-table tbody, table.resp-table.move-table tbody { display: block; }
+  table.resp-table tr, table.resp-table.move-table tr { display: block; border: 1px solid var(--line, var(--border, #e2e8f0)); border-radius: 10px; margin: 0 0 10px; padding: 6px 12px; background: #fffefa; }
+  table.resp-table td, table.resp-table.move-table td { display: block; width: 100%; border: 0; border-bottom: 1px dashed rgba(127,127,127,.3); padding: 8px 0; white-space: normal; }
+  table.resp-table td:first-child, table.resp-table.move-table td:first-child { white-space: normal; }
+  table.resp-table td:last-child, table.resp-table.move-table td:last-child { border-bottom: 0; }
+  table.resp-table td::before, table.resp-table.move-table td::before { content: attr(data-label); display: block; font-size: .76em; font-weight: 750; opacity: .72; margin-bottom: 2px; letter-spacing: .01em; }
+}
 </style>
 </head>
 <body data-topic="go">
@@ -131,17 +144,17 @@
   </ol>
   <h3>바둑 핵심 개념 비교표 — 활로·단수·집·패·사활</h3>
   <div class="table-wrap">
-  <table class="move-table">
+  <table class="resp-table move-table">
     <caption>이 코스와 실전에서 구분하는 바둑의 기본 개념</caption>
     <thead><tr><th scope="col">개념</th><th scope="col">뜻</th><th scope="col">확인할 점</th></tr></thead>
     <tbody>
-      <tr><td>활로</td><td>돌에 맞닿은 빈 교차점, 돌의 숨구멍</td><td>돌 하나에 둘 이상이면 살아 있음. 수를 두기 전 양쪽 돌의 활로를 센다.</td></tr>
-      <tr><td>단수</td><td>활로가 하나만 남은 상태</td><td>상대를 단수로 몰아도 연결·도망으로 살 수 있음. 내 돌이 단수면 수비가 먼저.</td></tr>
-      <tr><td>따내기</td><td>활로가 0이 된 돌을 판에서 들어냄</td><td>잡은 자리에 남은 내 돌의 활로가 0이면 자충수.</td></tr>
-      <tr><td>연결</td><td>한 칸 붙여 내 돌끼리 이어 활로를 함께 늘림</td><td>멀리 도망가는 수와 구분 — 연결이 더 많은 활로를 남긴다.</td></tr>
-      <tr><td>집</td><td>내 돌로 둘러싼 빈 자리</td><td>판이 끝나면 집 크기와 따낸 돌 수로 겨룸. 입문 단계는 활로·연결 먼저.</td></tr>
-      <tr><td>패</td><td>같은 모양이 되풀이되는 자리</td><td>바로 되따내지 않고 한 수 쉬어야 함.</td></tr>
-      <tr><td>사활</td><td>돌 무리가 살아남을지 잡힐지를 가리는 문제</td><td>전술 사전의 바둑 항목에서 정의와 예시 문제를 함께 확인.</td></tr>
+      <tr><td data-label="개념">활로</td><td data-label="뜻">돌에 맞닿은 빈 교차점, 돌의 숨구멍</td><td data-label="확인할 점">돌 하나에 둘 이상이면 살아 있음. 수를 두기 전 양쪽 돌의 활로를 센다.</td></tr>
+      <tr><td data-label="개념">단수</td><td data-label="뜻">활로가 하나만 남은 상태</td><td data-label="확인할 점">상대를 단수로 몰아도 연결·도망으로 살 수 있음. 내 돌이 단수면 수비가 먼저.</td></tr>
+      <tr><td data-label="개념">따내기</td><td data-label="뜻">활로가 0이 된 돌을 판에서 들어냄</td><td data-label="확인할 점">잡은 자리에 남은 내 돌의 활로가 0이면 자충수.</td></tr>
+      <tr><td data-label="개념">연결</td><td data-label="뜻">한 칸 붙여 내 돌끼리 이어 활로를 함께 늘림</td><td data-label="확인할 점">멀리 도망가는 수와 구분 — 연결이 더 많은 활로를 남긴다.</td></tr>
+      <tr><td data-label="개념">집</td><td data-label="뜻">내 돌로 둘러싼 빈 자리</td><td data-label="확인할 점">판이 끝나면 집 크기와 따낸 돌 수로 겨룸. 입문 단계는 활로·연결 먼저.</td></tr>
+      <tr><td data-label="개념">패</td><td data-label="뜻">같은 모양이 되풀이되는 자리</td><td data-label="확인할 점">바로 되따내지 않고 한 수 쉬어야 함.</td></tr>
+      <tr><td data-label="개념">사활</td><td data-label="뜻">돌 무리가 살아남을지 잡힐지를 가리는 문제</td><td data-label="확인할 점">전술 사전의 바둑 항목에서 정의와 예시 문제를 함께 확인.</td></tr>
     </tbody>
   </table>
   </div>
